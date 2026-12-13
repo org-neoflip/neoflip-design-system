@@ -1,0 +1,6 @@
+{
+  "name": "@neoflip/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Uma história por componente, nos dois temas, com teste axe. Configurado junto do primeiro componente."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@neoflip/tokens",
+  "version": "0.0.0",
+  "description": "Tokens do design system NeoFlip (--nf-*), gerados de tokens.json do repositório de standards. Não editar à mão.",
+  "type": "module",
+  "files": ["dist", "tokens.json"],
+  "exports": {
+    "./css": "./dist/tokens.css",
+    "./tokens.json": "./tokens.json"
+  },
+  "publishConfig": { "registry": "https://npm.pkg.github.com", "access": "restricted" }
+}
