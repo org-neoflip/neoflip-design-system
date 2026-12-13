@@ -1,0 +1,20 @@
+/* Checkbox do design system NeoFlip. */
+.nf-check { display: inline-flex; align-items: center; gap: var(--nf-s2); cursor: pointer; color: var(--nf-text); font: 400 var(--nf-fs-14) / 1.4 var(--nf-font); }
+.nf-check__box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--nf-s5);
+  height: var(--nf-s5);
+  padding: 0;
+  border: 1px solid var(--nf-text2);
+  border-radius: var(--nf-r-sm);
+  background: var(--nf-surface);
+  color: var(--nf-on-primary);
+  cursor: inherit;
+}
+.nf-check__box[data-checked],
+.nf-check__box[data-indeterminate] { background: var(--nf-primary); border-color: var(--nf-primary); }
+.nf-check__box:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+.nf-check__box[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+.nf-check__mark { display: grid; place-items: center; }

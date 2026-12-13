@@ -1,0 +1,55 @@
+/* Select do design system NeoFlip. */
+.nf-select {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nf-s2);
+  width: 100%;
+  height: var(--nf-size-control-md);
+  padding: 0 var(--nf-s3);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-r-md);
+  background: var(--nf-surface);
+  color: var(--nf-text);
+  font: 400 var(--nf-fs-14) / 1.4 var(--nf-font);
+  text-align: left;
+  cursor: pointer;
+}
+.nf-select[data-size='sm'] { height: var(--nf-size-control-sm); padding: 0 var(--nf-s2); font-size: var(--nf-fs-13); }
+.nf-select:hover { border-color: var(--nf-text2); }
+.nf-select:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; border-color: var(--nf-primary); }
+.nf-select[data-invalid] { border-color: var(--nf-err); }
+.nf-select[data-disabled] { opacity: 0.5; cursor: not-allowed; background: var(--nf-surface2); }
+.nf-select__value[data-placeholder] { color: var(--nf-muted); }
+.nf-select__icon { flex: none; display: grid; color: var(--nf-text2); }
+.nf-select__positioner { z-index: 1000; }
+.nf-select__popup {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  max-height: var(--available-height);
+  overflow: auto;
+  padding: var(--nf-s1);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-r-md);
+  background: var(--nf-surface);
+  box-shadow: var(--nf-shadow-md);
+}
+.nf-select__list { display: flex; flex-direction: column; gap: 2px; }
+.nf-select__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nf-s3);
+  min-height: var(--nf-size-control-sm);
+  padding: 0 var(--nf-s2);
+  border-radius: var(--nf-r-sm);
+  color: var(--nf-text);
+  font: 400 var(--nf-fs-14) / 1.3 var(--nf-font);
+  cursor: pointer;
+  user-select: none;
+}
+.nf-select__item[data-highlighted] { background: var(--nf-surface2); }
+.nf-select__item[data-selected] { font-weight: 600; }
+.nf-select__item[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+.nf-select__check { display: grid; color: var(--nf-primary-text); }
