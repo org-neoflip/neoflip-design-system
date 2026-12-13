@@ -13,7 +13,7 @@
 }
 .nf-hint__btn:hover { color: var(--nf-primary-text); background: var(--nf-surface2); }
 .nf-hint__btn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
-.nf-hint__positioner { z-index: 1100; }
+.nf-hint__positioner { z-index: 1250; }
 .nf-hint {
   box-sizing: border-box;
   max-width: calc(var(--nf-s12) * 8);

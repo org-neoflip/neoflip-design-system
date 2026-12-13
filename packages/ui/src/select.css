@@ -23,7 +23,7 @@
 .nf-select[data-disabled] { opacity: 0.5; cursor: not-allowed; background: var(--nf-surface2); }
 .nf-select__value[data-placeholder] { color: var(--nf-muted); }
 .nf-select__icon { flex: none; display: grid; color: var(--nf-text2); }
-.nf-select__positioner { z-index: 1000; }
+.nf-select__positioner { z-index: 1250; }
 .nf-select__popup {
   box-sizing: border-box;
   min-width: var(--anchor-width);
