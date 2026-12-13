@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { ThemeSwitch, type ThemePreference } from '@neoflip/ui'
+import { ThemeSwitch, type ThemePreference } from '@org-neoflip/ui'
 
 const meta = { title: 'ThemeSwitch', component: ThemeSwitch, args: { value: 'auto', onValueChange: () => {}, 'aria-label': 'Tema' } } satisfies Meta<typeof ThemeSwitch>
 export default meta

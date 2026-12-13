@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Download, Printer } from 'lucide-react'
-import { Button } from '@neoflip/ui'
+import { Button } from '@org-neoflip/ui'
 
 const meta = { title: 'Button', component: Button, args: { children: 'Extrair arquivos e tokens' } } satisfies Meta<typeof Button>
 export default meta

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Blocks, Bot, Home, Palette, Users, Wallet } from 'lucide-react'
 import { useState } from 'react'
-import { ProfileMenu, Sidebar, type SidebarGroup, type ThemePreference } from '@neoflip/ui'
+import { ProfileMenu, Sidebar, type SidebarGroup, type ThemePreference } from '@org-neoflip/ui'
 
 const meta = { title: 'Sidebar', component: Sidebar, parameters: { layout: 'fullscreen' }, args: { groups: [], collapsed: false, onCollapsedChange: () => {} } } satisfies Meta<typeof Sidebar>
 export default meta

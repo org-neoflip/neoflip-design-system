@@ -1,5 +1,5 @@
 name: publish
-# Publica @neoflip/tokens, @neoflip/ui e @neoflip/brands no GitHub Packages privado da organização.
+# Publica @org-neoflip/tokens, @org-neoflip/ui e @org-neoflip/brands no GitHub Packages privado da organização.
 # Dispara por tag `v*` ou manualmente. A versão vem do package.json de cada pacote (suba antes de publicar).
 on:
   workflow_dispatch:
@@ -17,14 +17,14 @@ jobs:
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
-          scope: '@neoflip'
+          scope: '@org-neoflip'
       - run: npm ci
       - run: npm run tokens:build
       - run: npm run tokens:check
-      - run: npm -w @neoflip/ui run typecheck
-      - run: npm -w @neoflip/ui test
-      - run: npm -w @neoflip/ui run build
-      - run: npm -w @neoflip/brands test
+      - run: npm -w @org-neoflip/ui run typecheck
+      - run: npm -w @org-neoflip/ui test
+      - run: npm -w @org-neoflip/ui run build
+      - run: npm -w @org-neoflip/brands test
       - name: Publicar (pula versões já publicadas)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -14,9 +14,9 @@ jobs:
       - run: npm ci
       - run: npm run tokens:build
       - run: npm run tokens:check
-      - run: npm -w @neoflip/ui run typecheck
-      - run: npm -w @neoflip/ui test
-      - run: npm -w @neoflip/ui run build
-      - run: npm -w @neoflip/brands test
-      - run: npm -w @neoflip/storybook run typecheck
-      - run: npm -w @neoflip/storybook run build
+      - run: npm -w @org-neoflip/ui run typecheck
+      - run: npm -w @org-neoflip/ui test
+      - run: npm -w @org-neoflip/ui run build
+      - run: npm -w @org-neoflip/brands test
+      - run: npm -w @org-neoflip/storybook run typecheck
+      - run: npm -w @org-neoflip/storybook run build

@@ -9,8 +9,8 @@ const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   core: { disableTelemetry: true },
   viteFinal: (cfg) => {
-    // Em desenvolvimento as histórias leem o código-fonte do @neoflip/ui, sem precisar do build.
-    cfg.resolve = { ...cfg.resolve, alias: { ...(cfg.resolve?.alias as object), '@neoflip/ui': ui('index.ts') } }
+    // Em desenvolvimento as histórias leem o código-fonte do @org-neoflip/ui, sem precisar do build.
+    cfg.resolve = { ...cfg.resolve, alias: { ...(cfg.resolve?.alias as object), '@org-neoflip/ui': ui('index.ts') } }
     return cfg
   },
 }
