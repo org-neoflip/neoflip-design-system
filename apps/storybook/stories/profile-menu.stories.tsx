@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Shield } from 'lucide-react'
 import { useState } from 'react'
-import { ProfileMenu, type ThemePreference } from '@neoflip/ui'
+import { ProfileMenu, type ThemePreference } from '@org-neoflip/ui'
 
 const meta = { title: 'ProfileMenu', component: ProfileMenu, args: { name: 'Adriano Dias', onSignOut: () => {} } } satisfies Meta<typeof ProfileMenu>
 export default meta

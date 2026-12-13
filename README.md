@@ -4,12 +4,12 @@ Pacotes de código do design system NeoFlip. A **norma** (regras, `tokens.json`,
 
 | Pacote | O que é | Estado |
 |---|---|---|
-| `@neoflip/tokens` | CSS `--nf-*` (claro, escuro, automático) gerado de `tokens.json` | estrutura pronta |
-| `@neoflip/ui` | Componentes React: Base UI + Lucide, CSS com tokens | primeiro corte completo (Button, Badge, Tabs, ThemeSwitch, ProfileMenu e Sidebar); demais componentes por demanda |
-| `@neoflip/brands` | Logos e marcas dos produtos (fora do Lucide) | vazio |
-| `apps/storybook` | Uma história por componente, tema no seletor da barra, painel de acessibilidade (axe) | pronto: `npm -w @neoflip/storybook run dev` |
+| `@org-neoflip/tokens` | CSS `--nf-*` (claro, escuro, automático) gerado de `tokens.json` | estrutura pronta |
+| `@org-neoflip/ui` | Componentes React: Base UI + Lucide, CSS com tokens | primeiro corte completo (Button, Badge, Tabs, ThemeSwitch, ProfileMenu e Sidebar); demais componentes por demanda |
+| `@org-neoflip/brands` | Logos e marcas dos produtos (fora do Lucide) | vazio |
+| `apps/storybook` | Uma história por componente, tema no seletor da barra, painel de acessibilidade (axe) | pronto: `npm -w @org-neoflip/storybook run dev` |
 
-Decisões (dono do `@neoflip/ui`: Adriano): Base UI, azul `#1E6BFF`, GitHub Packages privado. Proposta completa: `docs/PROPOSTA_REPOSITORIO_DESIGN_SYSTEM.md` no repositório `neoflip-hub`.
+Decisões (dono do `@org-neoflip/ui`: Adriano): Base UI, azul `#1E6BFF`, GitHub Packages privado. Proposta completa: `docs/PROPOSTA_REPOSITORIO_DESIGN_SYSTEM.md` no repositório `neoflip-hub`.
 
 ## Comandos
 
@@ -24,3 +24,7 @@ npm run tokens:check                                         # barra hex, rgb e 
 ## Registro de pacotes
 
 GitHub Packages privado (`.npmrc`). Defina `NODE_AUTH_TOKEN` com um token de leitura no ambiente; nunca grave token no repositório.
+
+## Nome dos pacotes
+
+O escopo é `@org-neoflip` (e não `@neoflip`, como na ADR-0007) porque o GitHub Packages exige que o escopo npm seja igual ao nome do dono da organização (`org-neoflip`). Decisão de Adriano em 12/12/2026; reverter se o registro mudar.

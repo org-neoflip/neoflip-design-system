@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Badge } from '@neoflip/ui'
+import { Badge } from '@org-neoflip/ui'
 
 const meta = { title: 'Badge', component: Badge, args: { children: 'Aprovado' } } satisfies Meta<typeof Badge>
 export default meta

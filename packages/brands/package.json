@@ -1,5 +1,5 @@
 {
-  "name": "@neoflip/brands",
+  "name": "@org-neoflip/brands",
   "version": "0.1.0",
   "description": "Logos e marcas dos produtos NeoFlip (lockup e mark). Ficam fora do Lucide; cores de marca não vêm dos tokens.",
   "publishConfig": {

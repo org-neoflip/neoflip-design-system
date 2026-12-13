@@ -2,7 +2,7 @@
   "name": "neoflip-design-system",
   "private": true,
   "version": "0.0.0",
-  "description": "Design system NeoFlip: @neoflip/tokens, @neoflip/ui e marcas.",
+  "description": "Design system NeoFlip: @org-neoflip/tokens, @org-neoflip/ui e marcas.",
   "workspaces": ["packages/*", "apps/*"],
   "engines": { "node": ">=20" },
   "scripts": {

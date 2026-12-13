@@ -1,4 +1,4 @@
-/* Button do design system NeoFlip. Só tokens --nf-* (de @neoflip/tokens/css). */
+/* Button do design system NeoFlip. Só tokens --nf-* (de @org-neoflip/tokens/css). */
 .nf-btn {
   display: inline-flex;
   align-items: center;

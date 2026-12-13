@@ -8,7 +8,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
-    "paths": { "@neoflip/ui": ["../../packages/ui/src/index.ts"] }
+    "paths": { "@org-neoflip/ui": ["../../packages/ui/src/index.ts"] }
   },
   "include": ["stories", ".storybook"]
 }

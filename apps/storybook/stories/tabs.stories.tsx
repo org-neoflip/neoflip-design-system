@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Tab, TabPanel, Tabs, TabsList } from '@neoflip/ui'
+import { Tab, TabPanel, Tabs, TabsList } from '@org-neoflip/ui'
 
 const meta = { title: 'Tabs', component: Tabs } satisfies Meta<typeof Tabs>
 export default meta

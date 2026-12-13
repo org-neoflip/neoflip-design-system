@@ -1,9 +1,9 @@
 {
-  "name": "@neoflip/storybook",
+  "name": "@org-neoflip/storybook",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Uma história por componente do @neoflip/ui, nos dois temas, com verificação de acessibilidade (addon a11y/axe).",
+  "description": "Uma história por componente do @org-neoflip/ui, nos dois temas, com verificação de acessibilidade (addon a11y/axe).",
   "scripts": {
     "dev": "storybook dev -p 6006",
     "build": "storybook build -o storybook-static",

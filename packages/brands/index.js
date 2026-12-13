@@ -1,5 +1,5 @@
 // Mapa de logos e marcas. Os caminhos são URLs de arquivo; o produto copia ou serve os arquivos
-// (por exemplo, import do caminho `@neoflip/brands/assets/...` pelo bundler).
+// (por exemplo, import do caminho `@org-neoflip/brands/assets/...` pelo bundler).
 const u = (p) => new URL(p, import.meta.url).href
 
 export const products = ['flipguard', 'flipmine', 'flipops', 'neoflip-framework', 'neoflip-hub']
