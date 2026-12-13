@@ -1,7 +1,6 @@
 {
   "name": "@neoflip/brands",
   "version": "0.1.0",
-  "private": false,
   "description": "Logos e marcas dos produtos NeoFlip (lockup e mark). Ficam fora do Lucide; cores de marca não vêm dos tokens.",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -24,5 +23,10 @@
   ],
   "scripts": {
     "test": "node --test \"test/*.test.js\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/org-neoflip/neoflip-design-system.git",
+    "directory": "packages/brands"
   }
 }
