@@ -1,5 +1,5 @@
 /* Tooltip do design system NeoFlip. */
-.nf-tooltip__positioner { z-index: 1100; }
+.nf-tooltip__positioner { z-index: 1250; }
 .nf-tooltip {
   max-width: calc(var(--nf-s12) * 6);
   padding: var(--nf-s1) var(--nf-s2);
