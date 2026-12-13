@@ -1,0 +1,35 @@
+/* ThemeSwitch: três opções em ícones (Automático, Claro, Escuro). Selecionada: fundo + borda (não só cor). */
+.nf-theme-switch {
+  display: inline-flex;
+  gap: var(--nf-s1);
+  padding: var(--nf-s1);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-r-full);
+  background: var(--nf-surface);
+}
+.nf-theme-switch__opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nf-size-control-sm);
+  height: var(--nf-size-control-sm);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--nf-r-full);
+  background: transparent;
+  color: var(--nf-text2);
+  cursor: pointer;
+  transition: background var(--nf-t-fast) var(--nf-ease), color var(--nf-t-fast) var(--nf-ease);
+}
+.nf-theme-switch__opt:hover { background: var(--nf-surface2); color: var(--nf-text); }
+.nf-theme-switch__opt[aria-checked='true'] {
+  background: var(--nf-info-bg);
+  color: var(--nf-primary-text);
+  border-color: var(--nf-primary-text);
+}
+.nf-theme-switch__opt:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+.nf-theme-switch__opt[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-theme-switch__opt { transition: none; }
+}
