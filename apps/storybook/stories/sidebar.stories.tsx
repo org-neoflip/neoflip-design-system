@@ -22,7 +22,7 @@ export const Padrao: S = {
       { key: 'v', label: 'Visão', items: [item('inicio', 'Início', Home)] },
       { key: 'g', label: 'Gestão', items: [{ ...item('clientes', 'Clientes', Users), children: [{ key: 'proj', label: 'Projetos', href: '#proj', active: cur === 'proj', onSelect: (e: { preventDefault(): void }) => { e.preventDefault(); setCur('proj') } }] }, item('fin', 'Financeiro', Wallet)] },
       { key: 'ia', label: 'Ecossistema de IA', items: [item('ia', 'Catálogo de IA', Bot)] },
-      { key: 'k', label: 'Conhecimento', items: [item('guia', 'Guia de Marcas', Palette), item('arq', 'Arquitetura do Ecossistema', Blocks)] },
+      { key: 'k', label: 'Conhecimento', items: [item('guia', 'Guia de Marcas', Palette), item('arq', 'Arquitetura do Ecossistema', Blocks), item('long', 'Um nome de item bem longo que precisa quebrar em duas linhas', Blocks)] },
     ]
     return (
       <div style={{ height: '100vh' }}>
