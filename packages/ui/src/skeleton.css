@@ -1,0 +1,10 @@
+/* Skeleton e Spinner do design system NeoFlip. */
+.nf-skeleton { background: var(--nf-surface2); border-radius: var(--nf-r-sm); animation: nf-pulse 1.4s var(--nf-ease) infinite; }
+.nf-skeleton[data-shape='text'] { height: var(--nf-s4); width: 100%; }
+.nf-skeleton[data-shape='rect'] { height: var(--nf-s12); width: 100%; border-radius: var(--nf-r-md); }
+.nf-skeleton[data-shape='circle'] { width: var(--nf-s10); height: var(--nf-s10); border-radius: var(--nf-r-full); }
+@keyframes nf-pulse { 50% { opacity: 0.5; } }
+.nf-spinner { display: inline-grid; place-items: center; color: var(--nf-text2); }
+.nf-spinner svg { animation: nf-spinner-turn 0.8s linear infinite; }
+@keyframes nf-spinner-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .nf-skeleton, .nf-spinner svg { animation: none; } }

@@ -5,7 +5,7 @@ Pacotes de código do design system NeoFlip. A **norma** (regras, `tokens.json`,
 | Pacote | O que é | Estado |
 |---|---|---|
 | `@org-neoflip/tokens` | CSS `--nf-*` (claro, escuro, automático) gerado de `tokens.json` | estrutura pronta |
-| `@org-neoflip/ui` | Componentes React: Base UI + Lucide, CSS com tokens | Button, Badge, Tabs, ThemeSwitch, ProfileMenu, Sidebar e, na onda 1, FormField, Input, Textarea, Select, Checkbox e Switch, e na onda 2 Alert, Tooltip, Dialog e Toast, e na onda 3 Card, DataTable e Pagination; demais componentes por demanda |
+| `@org-neoflip/ui` | Componentes React: Base UI + Lucide, CSS com tokens | Button, Badge, Tabs, ThemeSwitch, ProfileMenu, Sidebar e, na onda 1, FormField, Input, Textarea, Select, Checkbox e Switch, e na onda 2 Alert, Tooltip, Dialog e Toast, e na onda 3 Card, DataTable e Pagination, e na onda 4 PageHeader, Kpi, EmptyState, InfoHint, Skeleton e Spinner; demais componentes por demanda |
 | `@org-neoflip/brands` | Logos e marcas dos produtos (fora do Lucide) | vazio |
 | `apps/storybook` | Uma história por componente, tema no seletor da barra, painel de acessibilidade (axe) | pronto: `npm -w @org-neoflip/storybook run dev` |
 
