@@ -18,3 +18,5 @@ jobs:
       - run: npm -w @neoflip/ui test
       - run: npm -w @neoflip/ui run build
       - run: npm -w @neoflip/brands test
+      - run: npm -w @neoflip/storybook run typecheck
+      - run: npm -w @neoflip/storybook run build

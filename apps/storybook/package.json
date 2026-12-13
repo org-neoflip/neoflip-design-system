@@ -2,5 +2,22 @@
   "name": "@neoflip/storybook",
   "version": "0.0.0",
   "private": true,
-  "description": "Uma história por componente, nos dois temas, com teste axe. Configurado junto do primeiro componente."
+  "type": "module",
+  "description": "Uma história por componente do @neoflip/ui, nos dois temas, com verificação de acessibilidade (addon a11y/axe).",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build -o storybook-static",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
 }

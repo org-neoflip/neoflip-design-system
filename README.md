@@ -7,7 +7,7 @@ Pacotes de código do design system NeoFlip. A **norma** (regras, `tokens.json`,
 | `@neoflip/tokens` | CSS `--nf-*` (claro, escuro, automático) gerado de `tokens.json` | estrutura pronta |
 | `@neoflip/ui` | Componentes React: Base UI + Lucide, CSS com tokens | primeiro corte completo (Button, Badge, Tabs, ThemeSwitch, ProfileMenu e Sidebar); demais componentes por demanda |
 | `@neoflip/brands` | Logos e marcas dos produtos (fora do Lucide) | vazio |
-| `apps/storybook` | Uma história por componente, dois temas, teste axe | a configurar com o primeiro componente |
+| `apps/storybook` | Uma história por componente, tema no seletor da barra, painel de acessibilidade (axe) | pronto: `npm -w @neoflip/storybook run dev` |
 
 Decisões (dono do `@neoflip/ui`: Adriano): Base UI, azul `#1E6BFF`, GitHub Packages privado. Proposta completa: `docs/PROPOSTA_REPOSITORIO_DESIGN_SYSTEM.md` no repositório `neoflip-hub`.
 
