@@ -1,0 +1,28 @@
+/* InfoHint do design system NeoFlip. */
+.nf-hint__btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--nf-size-control-sm);
+  height: var(--nf-size-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nf-r-full);
+  background: transparent;
+  color: var(--nf-text2);
+  cursor: pointer;
+}
+.nf-hint__btn:hover { color: var(--nf-primary-text); background: var(--nf-surface2); }
+.nf-hint__btn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
+.nf-hint__positioner { z-index: 1100; }
+.nf-hint {
+  box-sizing: border-box;
+  max-width: calc(var(--nf-s12) * 8);
+  padding: var(--nf-s4);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-r-lg);
+  background: var(--nf-surface);
+  color: var(--nf-text);
+  box-shadow: var(--nf-shadow-md);
+}
+.nf-hint__title { margin: 0 0 var(--nf-s1); font: 700 var(--nf-fs-14) / 1.3 var(--nf-font); }
+.nf-hint__text { color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.55 var(--nf-font); white-space: pre-line; }
