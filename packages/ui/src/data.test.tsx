@@ -1,0 +1,109 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
+import { axe } from 'vitest-axe'
+import { Card } from './card'
+import { DataTable, type SortState } from './data-table'
+import { Pagination } from './pagination'
+
+type R = { id: number; nome: string; valor: number }
+const ROWS: R[] = [
+  { id: 1, nome: 'Alfa', valor: 10 },
+  { id: 2, nome: 'Beta', valor: 20 },
+]
+const COLS = [
+  { key: 'nome', header: 'Nome', sortKey: 'nome' },
+  { key: 'valor', header: 'Valor', sortKey: 'valor', align: 'end' as const, cell: (r: R) => `R$ ${r.valor}` },
+]
+
+describe('DataTable', () => {
+  it('tem legenda, cabeçalhos com escopo e linhas', () => {
+    render(<DataTable caption="Clientes" columns={COLS} rows={ROWS} rowKey={(r) => r.id} />)
+    expect(screen.getByRole('table', { name: 'Clientes' })).toBeInTheDocument()
+    expect(screen.getAllByRole('columnheader')).toHaveLength(2)
+    expect(screen.getByText('R$ 20')).toBeInTheDocument()
+  })
+
+  it('ordenar: botão no cabeçalho, aria-sort e callback', async () => {
+    function Demo() {
+      const [s, setS] = useState<SortState | null>(null)
+      return <DataTable caption="C" columns={COLS} rows={ROWS} rowKey={(r) => r.id} sort={s} onSortChange={setS} />
+    }
+    render(<Demo />)
+    const th = screen.getByRole('columnheader', { name: 'Nome' })
+    expect(th).toHaveAttribute('aria-sort', 'none')
+    await userEvent.click(within(th).getByRole('button'))
+    expect(th).toHaveAttribute('aria-sort', 'ascending')
+    await userEvent.click(within(th).getByRole('button'))
+    expect(th).toHaveAttribute('aria-sort', 'descending')
+    expect(screen.getByRole('columnheader', { name: 'Valor' })).toHaveAttribute('aria-sort', 'none')
+  })
+
+  it('linha clicável é focável e responde a Enter', async () => {
+    const onRowClick = vi.fn()
+    render(<DataTable caption="C" columns={COLS} rows={ROWS} rowKey={(r) => r.id} onRowClick={onRowClick} />)
+    const row = screen.getByText('Beta').closest('tr') as HTMLElement
+    row.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onRowClick).toHaveBeenCalledWith(ROWS[1])
+  })
+
+  it('estado vazio mostra a mensagem', () => {
+    render(<DataTable caption="C" columns={COLS} rows={[]} rowKey={(r: R) => r.id} emptyMessage="Nenhum cliente cadastrado ainda." />)
+    expect(screen.getByText('Nenhum cliente cadastrado ainda.')).toBeInTheDocument()
+  })
+
+  it('sem violações de acessibilidade (axe)', async () => {
+    const { container } = render(<DataTable caption="Clientes" columns={COLS} rows={ROWS} rowKey={(r) => r.id} sort={{ key: 'nome', direction: 'asc' }} onSortChange={() => {}} onRowClick={() => {}} />)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('Pagination', () => {
+  it('mostra o intervalo e desabilita anterior na primeira página', () => {
+    render(<Pagination page={1} pageSize={25} total={120} onPageChange={() => {}} />)
+    expect(screen.getByText('1–25 de 120')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Página anterior' })).toBeDisabled()
+  })
+
+  it('última página: intervalo parcial e próxima desabilitada', () => {
+    render(<Pagination page={5} pageSize={25} total={120} onPageChange={() => {}} />)
+    expect(screen.getByText('101–120 de 120')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Próxima página' })).toBeDisabled()
+  })
+
+  it('vazio mostra 0–0 de 0', () => {
+    render(<Pagination page={1} pageSize={25} total={0} onPageChange={() => {}} />)
+    expect(screen.getByText('0–0 de 0')).toBeInTheDocument()
+  })
+
+  it('navega e troca o tamanho da página', async () => {
+    const onPage = vi.fn()
+    const onSize = vi.fn()
+    render(<Pagination page={2} pageSize={25} total={120} onPageChange={onPage} onPageSizeChange={onSize} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Próxima página' }))
+    expect(onPage).toHaveBeenCalledWith(3)
+    await userEvent.click(screen.getByRole('combobox', { name: 'Linhas por página' }))
+    await userEvent.click(await screen.findByRole('option', { name: '50' }))
+    expect(onSize).toHaveBeenCalledWith(50)
+  })
+
+  it('sem violações de acessibilidade (axe)', async () => {
+    const { container } = render(<Pagination page={2} pageSize={25} total={120} onPageChange={() => {}} onPageSizeChange={() => {}} />)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('Card', () => {
+  it('com título vira região nomeada e mostra a ação', () => {
+    render(<Card title="Projetos" action={<button type="button">Novo</button>}>Conteúdo</Card>)
+    expect(screen.getByRole('region', { name: 'Projetos' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Projetos' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Novo' })).toBeInTheDocument()
+  })
+
+  it('sem violações de acessibilidade (axe)', async () => {
+    const { container } = render(<Card title="Projetos" footer="Atualizado agora">Conteúdo</Card>)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
