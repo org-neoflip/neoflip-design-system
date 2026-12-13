@@ -1,0 +1,48 @@
+/* Toast do design system NeoFlip. */
+.nf-toast__viewport {
+  position: fixed;
+  right: var(--nf-s4);
+  bottom: var(--nf-s4);
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nf-s2);
+  width: min(calc(var(--nf-s12) * 7), calc(100vw - var(--nf-s8)));
+}
+.nf-toast {
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: var(--nf-r-md);
+  background: var(--nf-surface);
+  box-shadow: var(--nf-shadow-md);
+  transition: opacity var(--nf-t-base) var(--nf-ease), transform var(--nf-t-base) var(--nf-ease);
+}
+.nf-toast[data-status='ok'] { color: var(--nf-ok); }
+.nf-toast[data-status='warn'] { color: var(--nf-warn); }
+.nf-toast[data-status='err'] { color: var(--nf-err); }
+.nf-toast[data-status='info'] { color: var(--nf-info); }
+.nf-toast[data-starting-style],
+.nf-toast[data-ending-style] { opacity: 0; transform: translateY(var(--nf-s2)); }
+.nf-toast[data-limited] { opacity: 0; }
+.nf-toast__content { display: flex; align-items: flex-start; gap: var(--nf-s3); padding: var(--nf-s3) var(--nf-s4); }
+.nf-toast__icon { flex: none; margin-top: 2px; }
+.nf-toast__body { flex: 1; min-width: 0; color: var(--nf-text); }
+.nf-toast__title { margin: 0; font: 600 var(--nf-fs-14) / 1.4 var(--nf-font); }
+.nf-toast__desc { margin: var(--nf-s1) 0 0; font: 400 var(--nf-fs-13) / 1.45 var(--nf-font); color: var(--nf-text2); overflow-wrap: anywhere; }
+.nf-toast__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--nf-size-control-sm);
+  height: var(--nf-size-control-sm);
+  margin: calc(var(--nf-s2) * -1) calc(var(--nf-s2) * -1) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nf-r-sm);
+  background: transparent;
+  color: var(--nf-text2);
+  cursor: pointer;
+}
+.nf-toast__close:hover { background: var(--nf-surface2); color: var(--nf-text); }
+.nf-toast__close:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .nf-toast { transition: none; } }

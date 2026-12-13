@@ -1,0 +1,12 @@
+/* Tooltip do design system NeoFlip. */
+.nf-tooltip__positioner { z-index: 1100; }
+.nf-tooltip {
+  max-width: calc(var(--nf-s12) * 6);
+  padding: var(--nf-s1) var(--nf-s2);
+  border-radius: var(--nf-r-sm);
+  background: var(--nf-text);
+  color: var(--nf-bg);
+  font: 500 var(--nf-fs-12) / 1.4 var(--nf-font);
+  box-shadow: var(--nf-shadow-sm);
+  overflow-wrap: anywhere;
+}
