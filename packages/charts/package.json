@@ -1,0 +1,52 @@
+{
+  "name": "@org-neoflip/charts",
+  "version": "0.1.0",
+  "description": "Gráficos do design system NeoFlip (Recharts + tokens --nf-*): BarChart, AreaChart e LineChart acessíveis. Importe também @org-neoflip/tokens/css e @org-neoflip/charts/styles.css.",
+  "type": "module",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@org-neoflip/tokens": ">=0.1.0",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "recharts": ">=3"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.10.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "vitest-axe": "^0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/org-neoflip/neoflip-design-system.git",
+    "directory": "packages/charts"
+  }
+}

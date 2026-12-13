@@ -1,5 +1,5 @@
 name: publish
-# Publica @org-neoflip/tokens, @org-neoflip/ui e @org-neoflip/brands no GitHub Packages privado da organização.
+# Publica @org-neoflip/tokens, @org-neoflip/ui, @org-neoflip/charts e @org-neoflip/brands no GitHub Packages privado da organização.
 # Dispara por tag `v*` ou manualmente. A versão vem do package.json de cada pacote (suba antes de publicar).
 on:
   workflow_dispatch:
@@ -24,12 +24,15 @@ jobs:
       - run: npm -w @org-neoflip/ui run typecheck
       - run: npm -w @org-neoflip/ui test
       - run: npm -w @org-neoflip/ui run build
+      - run: npm -w @org-neoflip/charts run typecheck
+      - run: npm -w @org-neoflip/charts test
+      - run: npm -w @org-neoflip/charts run build
       - run: npm -w @org-neoflip/brands test
       - name: Publicar (pula versões já publicadas)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for pkg in tokens ui brands; do
+          for pkg in tokens ui charts brands; do
             name=$(node -p "require('./packages/$pkg/package.json').name")
             ver=$(node -p "require('./packages/$pkg/package.json').version")
             if npm view "$name@$ver" version >/dev/null 2>&1; then
