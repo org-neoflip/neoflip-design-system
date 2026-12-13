@@ -1,7 +1,28 @@
 {
   "name": "@neoflip/brands",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Logos, marcas e ícones dos produtos NeoFlip (lockup, mark, favicon). Ficam fora do Lucide.",
-  "publishConfig": { "registry": "https://npm.pkg.github.com", "access": "restricted" }
+  "version": "0.1.0",
+  "private": false,
+  "description": "Logos e marcas dos produtos NeoFlip (lockup e mark). Ficam fora do Lucide; cores de marca não vêm dos tokens.",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "assets",
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
 }

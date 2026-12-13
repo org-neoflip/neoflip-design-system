@@ -9,8 +9,17 @@ const t = JSON.parse(readFileSync(resolve(here, 'tokens.json'), 'utf8'))
 const val = (v) => (v && typeof v === 'object' && '$value' in v ? v.$value : v)
 const dash = (k) => k.replace(/_/g, '-')
 
+// Vidro: a borda e o scrim seguem o build.py do standards (mesmos valores).
+const extra = (mode) =>
+  mode === 'light'
+    ? '  --nf-glass-border: rgba(255,255,255,.55);\n  --nf-scrim: rgba(1,4,23,.6);'
+    : '  --nf-glass-border: rgba(120,150,255,.55);\n  --nf-scrim: rgba(1,4,23,.6);'
+
 const colors = (mode) =>
-  Object.entries(t.color[mode]).map(([k, v]) => `  --nf-${dash(k)}: ${val(v)};`).join('\n')
+  Object.entries(t.color[mode])
+    .map(([k, v]) => `  --nf-${dash(k)}: ${val(v)};`)
+    .concat(extra(mode))
+    .join('\n')
 
 const common = []
 for (const [k, v] of Object.entries(t.radius)) common.push(`  --nf-r-${k}: ${val(v)};`)
@@ -36,7 +45,14 @@ ${colors('dark').replace(/^ {2}/gm, '    ')}
     color-scheme: dark;
   }
 }
+/* Sem transparência: o vidro vira superfície sólida. */
+@media (prefers-reduced-transparency: reduce) {
+  :root:root:root { --nf-glass-bg: var(--nf-surface); }
+}
 `
+for (const need of ['shadow-sm', 'shadow-md', 'shadow-lg', 'glass-bg', 'glass-border', 'scrim']) {
+  if (!css.includes(`--nf-${need}:`)) throw new Error(`token ausente no CSS: --nf-${need}`)
+}
 mkdirSync(resolve(here, 'dist'), { recursive: true })
 writeFileSync(resolve(here, 'dist/tokens.css'), css)
 console.log('dist/tokens.css gerado')
