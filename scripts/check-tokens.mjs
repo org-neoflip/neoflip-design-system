@@ -1,4 +1,5 @@
 // Barra cor hex/rgb e px soltos em CSS/TSX de packages/ui e apps (tudo deve vir de --nf-*).
+// Espessuras de 1 a 3 px (borda, anel de foco) são estruturais e não contam.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -7,7 +8,7 @@ const ext = /\.(css|tsx?|mdx?)$/
 const bad = [
   [/#[0-9a-fA-F]{3,8}\b/, 'cor hex solta'],
   [/\brgba?\(/, 'rgb/rgba solto'],
-  [/(?<![\w-])\d+(\.\d+)?px\b/, 'px solto'],
+  [/(?<![\w.-])(?:[4-9]|\d{2,})(?:\.\d+)?px\b/, 'px solto'],
 ]
 let fails = 0
 const walk = (d) => {
