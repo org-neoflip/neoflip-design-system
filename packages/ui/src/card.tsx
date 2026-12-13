@@ -1,0 +1,34 @@
+import type { ComponentProps, ReactNode } from 'react'
+
+export interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
+  /** Título do cartão (vira um h2 por padrão; use `headingLevel` para ajustar a hierarquia da página). */
+  title?: ReactNode
+  headingLevel?: 2 | 3 | 4
+  /** Ação à direita do título (botão, busca, filtro). */
+  action?: ReactNode
+  /** Rodapé opcional. */
+  footer?: ReactNode
+  /** Sem padding interno no corpo: use para tabelas que vão de ponta a ponta. */
+  flush?: boolean
+  children?: ReactNode
+}
+
+/** Superfície com título, ação e rodapé opcionais. Com `title`, vira região nomeada para leitores de tela. */
+export function Card({ title, headingLevel = 2, action, footer, flush, className, children, ...rest }: CardProps) {
+  const H = `h${headingLevel}` as 'h2'
+  const hasHead = title || action
+  return (
+    <section {...rest} className={['nf-card', className].filter(Boolean).join(' ')} aria-label={rest['aria-label'] ?? (typeof title === 'string' ? title : undefined)}>
+      {hasHead ? (
+        <header className="nf-card__head">
+          {title ? <H className="nf-card__title">{title}</H> : <span />}
+          {action ? <div className="nf-card__action">{action}</div> : null}
+        </header>
+      ) : null}
+      <div className="nf-card__body" data-flush={flush ? '' : undefined}>
+        {children}
+      </div>
+      {footer ? <footer className="nf-card__foot">{footer}</footer> : null}
+    </section>
+  )
+}
