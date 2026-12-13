@@ -1,28 +1,28 @@
 /* Paleta categórica dos gráficos. Valores verificados em chart.contrast.test.ts (>= 3:1 sobre a superfície, WCAG 1.4.11).
    Proposta: promover para tokens.json do standards; até lá vivem aqui. */
 :root {
-  --nf-chart-1: var(--nf-primary-text);
-  --nf-chart-2: #B45309; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-3: #0B7A60; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-4: #7E22CE; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-5: #BE185D; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-1: #1E4DE0; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-2: #D97706; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-3: #0F8A74; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-4: #6A14EA; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-5: #D80037; /* nf-lint-ignore: paleta categórica */
   --nf-chart-6: #566179; /* nf-lint-ignore: paleta categórica */
 }
 :root[data-theme='dark'] {
-  --nf-chart-1: var(--nf-primary);
-  --nf-chart-2: #FBBF24; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-1: #5B8CFF; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-2: #F5A524; /* nf-lint-ignore: paleta categórica */
   --nf-chart-3: #2DD4BF; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-4: #C084FC; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-5: #F472B6; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-4: #A78BFA; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-5: #FF5C7A; /* nf-lint-ignore: paleta categórica */
   --nf-chart-6: #94A3B8; /* nf-lint-ignore: paleta categórica */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']):not([data-theme='dark']) {
-    --nf-chart-1: var(--nf-primary);
-    --nf-chart-2: #FBBF24; /* nf-lint-ignore: paleta categórica */
+    --nf-chart-1: #5B8CFF; /* nf-lint-ignore: paleta categórica */
+    --nf-chart-2: #F5A524; /* nf-lint-ignore: paleta categórica */
     --nf-chart-3: #2DD4BF; /* nf-lint-ignore: paleta categórica */
-    --nf-chart-4: #C084FC; /* nf-lint-ignore: paleta categórica */
-    --nf-chart-5: #F472B6; /* nf-lint-ignore: paleta categórica */
+    --nf-chart-4: #A78BFA; /* nf-lint-ignore: paleta categórica */
+    --nf-chart-5: #FF5C7A; /* nf-lint-ignore: paleta categórica */
     --nf-chart-6: #94A3B8; /* nf-lint-ignore: paleta categórica */
   }
 }
