@@ -5,7 +5,7 @@ Pacotes de código do design system NeoFlip. A **norma** (regras, `tokens.json`,
 | Pacote | O que é | Estado |
 |---|---|---|
 | `@neoflip/tokens` | CSS `--nf-*` (claro, escuro, automático) gerado de `tokens.json` | estrutura pronta |
-| `@neoflip/ui` | Componentes React: Base UI + Lucide, CSS com tokens | Button e Badge prontos; demais componentes do primeiro corte em PRs seguintes |
+| `@neoflip/ui` | Componentes React: Base UI + Lucide, CSS com tokens | Button, Badge e Tabs prontos; demais componentes do primeiro corte em PRs seguintes |
 | `@neoflip/brands` | Logos e marcas dos produtos (fora do Lucide) | vazio |
 | `apps/storybook` | Uma história por componente, dois temas, teste axe | a configurar com o primeiro componente |
 

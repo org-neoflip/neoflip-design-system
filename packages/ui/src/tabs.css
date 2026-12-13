@@ -1,0 +1,34 @@
+/* Tabs do design system NeoFlip. Selecionada: cor + peso + barra de 3 px (não só cor). */
+.nf-tabs__list {
+  display: flex;
+  gap: var(--nf-s1);
+  width: 100%;
+  border-bottom: 1px solid var(--nf-border-subtle);
+}
+.nf-tabs__tab {
+  min-height: var(--nf-size-control-md);
+  padding: 0 var(--nf-s4);
+  margin-bottom: -1px;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--nf-text2);
+  font: 500 var(--nf-fs-14) / 1 var(--nf-font);
+  cursor: pointer;
+  transition: color var(--nf-t-fast) var(--nf-ease), background var(--nf-t-fast) var(--nf-ease);
+}
+.nf-tabs__tab:hover { color: var(--nf-text); background: var(--nf-surface2); }
+.nf-tabs__tab[aria-selected='true'] {
+  color: var(--nf-primary-text);
+  border-bottom-color: var(--nf-primary);
+  font-weight: 600;
+}
+.nf-tabs__tab:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: -3px; }
+.nf-tabs__tab[aria-disabled='true'],
+.nf-tabs__tab[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+.nf-tabs__panel { padding-top: var(--nf-s4); }
+.nf-tabs__panel:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-tabs__tab { transition: none; }
+}
