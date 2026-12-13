@@ -1,0 +1,44 @@
+/* Button do design system NeoFlip. Só tokens --nf-* (de @neoflip/tokens/css). */
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nf-s2);
+  min-width: var(--nf-size-target-min);
+  height: var(--nf-size-control-md);
+  padding: 0 var(--nf-s4);
+  border: 1px solid transparent;
+  border-radius: var(--nf-r-md);
+  font: 600 var(--nf-fs-14) / 1 var(--nf-font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--nf-t-fast) var(--nf-ease), border-color var(--nf-t-fast) var(--nf-ease),
+    filter var(--nf-t-fast) var(--nf-ease);
+}
+.nf-btn[data-size='sm'] { height: var(--nf-size-control-sm); padding: 0 var(--nf-s3); font-size: var(--nf-fs-13); }
+.nf-btn[data-size='lg'] { height: var(--nf-size-control-lg); padding: 0 var(--nf-s6); font-size: var(--nf-fs-16); }
+
+.nf-btn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+.nf-btn svg { flex: none; }
+
+.nf-btn[data-variant='primary'] { background: var(--nf-primary); color: var(--nf-on-primary); }
+.nf-btn[data-variant='primary']:hover { background: var(--nf-primary-hover); }
+.nf-btn[data-variant='secondary'] { background: var(--nf-surface); color: var(--nf-text); border-color: var(--nf-border); }
+.nf-btn[data-variant='secondary']:hover { background: var(--nf-surface2); }
+.nf-btn[data-variant='ghost'] { background: transparent; color: var(--nf-primary-text); }
+.nf-btn[data-variant='ghost']:hover { background: var(--nf-surface2); }
+.nf-btn[data-variant='danger'] { background: var(--nf-err); color: var(--nf-on-primary); }
+.nf-btn[data-variant='success'] { background: var(--nf-ok); color: var(--nf-on-primary); }
+.nf-btn[data-variant='danger']:hover,
+.nf-btn[data-variant='success']:hover { filter: brightness(0.92); }
+
+.nf-btn[data-disabled],
+.nf-btn[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.nf-btn[data-loading] { cursor: progress; }
+.nf-btn__spinner { animation: nf-spin 0.8s linear infinite; }
+@keyframes nf-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-btn { transition: none; }
+  .nf-btn__spinner { animation: none; }
+}

@@ -4,13 +4,16 @@ on:
   push:
     branches: [main]
 jobs:
-  tokens:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
       - run: npm run tokens:build
-        continue-on-error: false
       - run: npm run tokens:check
+      - run: npm -w @neoflip/ui run typecheck
+      - run: npm -w @neoflip/ui test
+      - run: npm -w @neoflip/ui run build
