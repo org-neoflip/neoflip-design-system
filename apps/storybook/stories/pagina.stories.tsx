@@ -23,7 +23,7 @@ export const Cabecalho: S = {
 
 export const Indicadores: S = {
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 16 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(calc(var(--nf-s12) * 4), 1fr))', gap: 16 }}>
       <Kpi label="Receita do mês" value="R$ 1,2 mi" sub="+8% sobre o mês anterior" tone="ok" hint="Soma das notas emitidas no mês corrente." />
       <Kpi label="Projetos ativos" value="18" sub="3 precisam de atenção" tone="warn" />
       <Kpi label="Margem" value="31%" sub="Meta: 35%" tone="err" />
