@@ -1,0 +1,18 @@
+/* Badge de status do design system NeoFlip: sempre ícone + texto + cor (nunca só cor). */
+.nf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nf-s1);
+  height: var(--nf-size-target-min);
+  padding: 0 var(--nf-s2);
+  border: 1px solid currentColor;
+  border-radius: var(--nf-r-full);
+  font: 600 var(--nf-fs-12) / 1 var(--nf-font);
+  white-space: nowrap;
+}
+.nf-badge svg { flex: none; }
+.nf-badge[data-status='ok'] { background: var(--nf-ok-bg); color: var(--nf-ok); }
+.nf-badge[data-status='warn'] { background: var(--nf-warn-bg); color: var(--nf-warn); }
+.nf-badge[data-status='err'] { background: var(--nf-err-bg); color: var(--nf-err); }
+.nf-badge[data-status='info'] { background: var(--nf-info-bg); color: var(--nf-info); }
+.nf-badge[data-status='neutral'] { background: var(--nf-surface2); color: var(--nf-text2); }

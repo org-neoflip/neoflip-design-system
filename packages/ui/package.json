@@ -2,7 +2,7 @@
   "name": "@neoflip/ui",
   "version": "0.0.0",
   "private": true,
-  "description": "Componentes React do design system NeoFlip (Base UI + Lucide, estilos com tokens --nf-*). Primeiro corte em andamento: Button.",
+  "description": "Componentes React do design system NeoFlip (Base UI + Lucide, estilos com tokens --nf-*). Primeiro corte em andamento: Button e Badge.",
   "type": "module",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
