@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
-const roots = ['packages/ui/src', 'apps']
+const roots = ['packages/ui/src', 'packages/charts/src', 'apps']
 const ext = /\.(css|tsx?|mdx?)$/
 const bad = [
   [/#[0-9a-fA-F]{3,8}\b/, 'cor hex solta'],

@@ -1,0 +1,47 @@
+/* Paleta categórica dos gráficos. Valores verificados em chart.contrast.test.ts (>= 3:1 sobre a superfície, WCAG 1.4.11).
+   Proposta: promover para tokens.json do standards; até lá vivem aqui. */
+:root {
+  --nf-chart-1: var(--nf-primary-text);
+  --nf-chart-2: #B45309; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-3: #0B7A60; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-4: #7E22CE; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-5: #BE185D; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-6: #566179; /* nf-lint-ignore: paleta categórica */
+}
+:root[data-theme='dark'] {
+  --nf-chart-1: var(--nf-primary);
+  --nf-chart-2: #FBBF24; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-3: #2DD4BF; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-4: #C084FC; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-5: #F472B6; /* nf-lint-ignore: paleta categórica */
+  --nf-chart-6: #94A3B8; /* nf-lint-ignore: paleta categórica */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    --nf-chart-1: var(--nf-primary);
+    --nf-chart-2: #FBBF24; /* nf-lint-ignore: paleta categórica */
+    --nf-chart-3: #2DD4BF; /* nf-lint-ignore: paleta categórica */
+    --nf-chart-4: #C084FC; /* nf-lint-ignore: paleta categórica */
+    --nf-chart-5: #F472B6; /* nf-lint-ignore: paleta categórica */
+    --nf-chart-6: #94A3B8; /* nf-lint-ignore: paleta categórica */
+  }
+}
+
+.nf-chart { box-sizing: border-box; width: 100%; margin: 0; display: grid; gap: var(--nf-s2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); color: var(--nf-text2); }
+.nf-chart__plot { width: 100%; }
+.nf-chart__plot .recharts-cartesian-axis-tick-value { fill: var(--nf-text2); font-size: var(--nf-fs-12); }
+.nf-chart__plot .recharts-cartesian-grid line { stroke: var(--nf-border-subtle); }
+.nf-chart__plot .recharts-cartesian-axis-line, .nf-chart__plot .recharts-cartesian-axis-tick-line { stroke: var(--nf-border); }
+.nf-chart__plot .recharts-label-list text { fill: var(--nf-text); font-size: var(--nf-fs-12); }
+.nf-chart__plot .recharts-surface { overflow: visible; }
+.nf-chart__plot *:focus { outline: none; }
+.nf-chart__legend { display: flex; flex-wrap: wrap; gap: var(--nf-s2) var(--nf-s4); margin: 0; padding: 0; list-style: none; }
+.nf-chart__legend li { display: inline-flex; align-items: center; gap: var(--nf-s2); color: var(--nf-text); }
+.nf-chart__swatch { width: var(--nf-s3); height: var(--nf-s3); border-radius: var(--nf-r-sm); flex: none; }
+.nf-chart__tip { padding: var(--nf-s2) var(--nf-s3); background: var(--nf-surface); color: var(--nf-text); border: 1px solid var(--nf-border); border-radius: var(--nf-r-md); box-shadow: var(--nf-shadow-md); }
+.nf-chart__tip-title { margin: 0 0 var(--nf-s1); font-weight: 600; }
+.nf-chart__tip-row { display: flex; align-items: center; gap: var(--nf-s2); }
+.nf-chart__tip-val { margin-left: auto; padding-left: var(--nf-s4); font-variant-numeric: tabular-nums; font-weight: 600; }
+.nf-chart__empty { display: grid; place-items: center; min-height: calc(var(--nf-s12) * 2); color: var(--nf-text2); text-align: center; }
+/* Tabela equivalente para leitor de tela (os gráficos não têm texto alternativo próprio). */
+.nf-chart__table { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
