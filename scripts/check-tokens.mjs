@@ -13,7 +13,7 @@ const bad = [
 let fails = 0
 const walk = (d) => {
   for (const n of readdirSync(d)) {
-    if (n === 'node_modules' || n === 'dist') continue
+    if (n === 'node_modules' || n === 'dist' || n === 'storybook-static') continue
     const p = join(d, n)
     if (statSync(p).isDirectory()) walk(p)
     else if (ext.test(n)) {
