@@ -1,6 +1,6 @@
 {
   "name": "@org-neoflip/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Componentes React do design system NeoFlip (Base UI + Lucide, estilos com tokens --nf-*). Importe também @org-neoflip/tokens/css e @org-neoflip/ui/styles.css.",
   "type": "module",
   "publishConfig": {
