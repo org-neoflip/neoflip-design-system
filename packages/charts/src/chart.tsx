@@ -124,7 +124,7 @@ export function BarChart(p: BarChartProps) {
         ) : (
           <>
             <XAxis dataKey={xKey} tickFormatter={formatX} {...AXIS} />
-            <YAxis tickFormatter={formatValue} width={showValues ? 0 : 72} hide={showValues} allowDecimals={false} {...AXIS} axisLine={false} />
+            <YAxis tickFormatter={formatValue} width={showValues ? 0 : 96} hide={showValues} allowDecimals={false} {...AXIS} axisLine={false} />
           </>
         )}
         <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} cursor={{ fill: 'var(--nf-surface2)' }} />
@@ -148,7 +148,7 @@ export function AreaChart(p: AreaChartProps) {
       <RAreaChart data={data} accessibilityLayer={false} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey={xKey} tickFormatter={formatX} {...AXIS} />
-        <YAxis tickFormatter={formatValue} width={72} allowDecimals={false} {...AXIS} axisLine={false} />
+        <YAxis tickFormatter={formatValue} width={96} allowDecimals={false} {...AXIS} axisLine={false} />
         <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} />
         {series.map((s, i) => (
           <Area key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={color(s, i)} strokeWidth={2} fill={color(s, i)} fillOpacity={0.15} stackId={stacked ? 's' : undefined} isAnimationActive={false} />
@@ -165,7 +165,7 @@ export function LineChart(p: ChartBaseProps) {
       <RLineChart data={data} accessibilityLayer={false} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey={xKey} tickFormatter={formatX} {...AXIS} />
-        <YAxis tickFormatter={formatValue} width={72} allowDecimals={false} {...AXIS} axisLine={false} />
+        <YAxis tickFormatter={formatValue} width={96} allowDecimals={false} {...AXIS} axisLine={false} />
         <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} />
         {series.map((s, i) => (
           <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={color(s, i)} strokeWidth={2} dot={false} isAnimationActive={false} />
