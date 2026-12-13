@@ -1,0 +1,22 @@
+/* Input e Textarea do design system NeoFlip. */
+.nf-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--nf-size-control-md);
+  padding: 0 var(--nf-s3);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-r-md);
+  background: var(--nf-surface);
+  color: var(--nf-text);
+  font: 400 var(--nf-fs-14) / 1.4 var(--nf-font);
+  transition: border-color var(--nf-t-fast) var(--nf-ease);
+}
+.nf-input[data-size='sm'] { height: var(--nf-size-control-sm); padding: 0 var(--nf-s2); font-size: var(--nf-fs-13); }
+.nf-input--area { height: auto; min-height: var(--nf-size-control-md); padding: var(--nf-s2) var(--nf-s3); resize: vertical; }
+.nf-input::placeholder { color: var(--nf-muted); }
+.nf-input:hover { border-color: var(--nf-text2); }
+.nf-input:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; border-color: var(--nf-primary); }
+.nf-input[data-invalid] { border-color: var(--nf-err); }
+.nf-input[data-disabled],
+.nf-input:disabled { opacity: 0.5; cursor: not-allowed; background: var(--nf-surface2); }
+@media (prefers-reduced-motion: reduce) { .nf-input { transition: none; } }

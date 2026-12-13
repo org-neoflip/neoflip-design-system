@@ -1,0 +1,31 @@
+/* Switch do design system NeoFlip. */
+.nf-switch { display: inline-flex; align-items: center; gap: var(--nf-s2); cursor: pointer; color: var(--nf-text); font: 400 var(--nf-fs-14) / 1.4 var(--nf-font); }
+.nf-switch__track {
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--nf-s10);
+  height: var(--nf-s6);
+  padding: 0;
+  border: 1px solid var(--nf-text2);
+  border-radius: var(--nf-r-full);
+  background: var(--nf-surface2);
+  cursor: inherit;
+  transition: background var(--nf-t-fast) var(--nf-ease);
+}
+.nf-switch__track[data-checked] { background: var(--nf-primary); border-color: var(--nf-primary); }
+.nf-switch__track:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+.nf-switch__track[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+.nf-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: var(--nf-s1);
+  width: var(--nf-s4);
+  height: var(--nf-s4);
+  border-radius: var(--nf-r-full);
+  background: var(--nf-text2);
+  transform: translateY(-50%);
+  transition: left var(--nf-t-fast) var(--nf-ease), background var(--nf-t-fast) var(--nf-ease);
+}
+.nf-switch__thumb[data-checked] { left: calc(100% - var(--nf-s4) - var(--nf-s1)); background: var(--nf-on-primary); }
+@media (prefers-reduced-motion: reduce) { .nf-switch__track, .nf-switch__thumb { transition: none; } }
