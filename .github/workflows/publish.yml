@@ -1,0 +1,40 @@
+name: publish
+# Publica @neoflip/tokens, @neoflip/ui e @neoflip/brands no GitHub Packages privado da organização.
+# Dispara por tag `v*` ou manualmente. A versão vem do package.json de cada pacote (suba antes de publicar).
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@neoflip'
+      - run: npm ci
+      - run: npm run tokens:build
+      - run: npm run tokens:check
+      - run: npm -w @neoflip/ui run typecheck
+      - run: npm -w @neoflip/ui test
+      - run: npm -w @neoflip/ui run build
+      - run: npm -w @neoflip/brands test
+      - name: Publicar (pula versões já publicadas)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for pkg in tokens ui brands; do
+            name=$(node -p "require('./packages/$pkg/package.json').name")
+            ver=$(node -p "require('./packages/$pkg/package.json').version")
+            if npm view "$name@$ver" version >/dev/null 2>&1; then
+              echo "$name@$ver já publicado, pulando"
+            else
+              npm publish -w "$name"
+            fi
+          done
