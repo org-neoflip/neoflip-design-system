@@ -1,5 +1,14 @@
-import { IndentDecrease, IndentIncrease } from 'lucide-react'
-import type { MouseEvent, ReactNode } from 'react'
+import { ChevronDown, ChevronRight, IndentDecrease, IndentIncrease } from 'lucide-react'
+import { useId, useState, type MouseEvent, type ReactNode } from 'react'
+
+export interface SidebarSubItem {
+  key: string
+  label: string
+  href: string
+  /** Página atual: aplica `aria-current="page"` e o destaque. */
+  active?: boolean
+  onSelect?: (event: MouseEvent<HTMLAnchorElement>) => void
+}
 
 export interface SidebarItem {
   key: string
@@ -11,6 +20,11 @@ export interface SidebarItem {
   active?: boolean
   /** Para navegação sem recarregar (SPA): chame `event.preventDefault()` e use o seu roteador. */
   onSelect?: (event: MouseEvent<HTMLAnchorElement>) => void
+  /**
+   * Submenu de um nível. Aberta, a barra mostra um botão que expande a lista (aria-expanded);
+   * recolhida, o item vira link para o primeiro submenu. Abre sozinho se algum filho está ativo.
+   */
+  children?: SidebarSubItem[]
 }
 
 export interface SidebarGroup {
@@ -42,6 +56,44 @@ export interface SidebarProps {
   /** Rodapé fixo, normalmente o ProfileMenu (passe `collapsed` a ele). */
   footer?: ReactNode
   labels?: SidebarLabels
+}
+
+function SidebarBranch({ item }: { item: SidebarItem }) {
+  const childActive = Boolean(item.children?.some((c) => c.active))
+  const [manual, setManual] = useState<boolean | undefined>(undefined)
+  const open = manual ?? (childActive || Boolean(item.active))
+  const id = useId()
+  const Chevron = open ? ChevronDown : ChevronRight
+  return (
+    <>
+      <button
+        type="button"
+        className="nf-sidebar__link nf-sidebar__branch"
+        aria-expanded={open}
+        aria-controls={id}
+        data-has-active={childActive || undefined}
+        onClick={() => setManual(!open)}
+      >
+        {item.icon}
+        <span className="nf-sidebar__text">{item.label}</span>
+        <Chevron size={16} aria-hidden="true" className="nf-sidebar__chevron" />
+      </button>
+      <ul id={id} className="nf-sidebar__sub" hidden={!open} aria-label={item.label}>
+        {item.children?.map((c) => (
+          <li key={c.key}>
+            <a
+              className="nf-sidebar__link nf-sidebar__sublink"
+              href={c.href}
+              aria-current={c.active ? 'page' : undefined}
+              onClick={c.onSelect}
+            >
+              <span className="nf-sidebar__text">{c.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
 }
 
 /**
@@ -81,17 +133,22 @@ export function Sidebar({
             </li>
             {g.items.map((it) => (
               <li key={it.key}>
-                <a
-                  className="nf-sidebar__link"
-                  href={it.href}
-                  aria-current={it.active ? 'page' : undefined}
-                  aria-label={collapsed ? it.label : undefined}
-                  title={collapsed ? it.label : undefined}
-                  onClick={it.onSelect}
-                >
-                  {it.icon}
-                  <span className="nf-sidebar__text">{it.label}</span>
-                </a>
+                {it.children && it.children.length > 0 && !collapsed ? (
+                  <SidebarBranch item={it} />
+                ) : (
+                  <a
+                    className="nf-sidebar__link"
+                    href={it.children?.length ? it.children[0].href : it.href}
+                    aria-current={it.active ? 'page' : undefined}
+                    aria-label={collapsed ? it.label : undefined}
+                    title={collapsed ? it.label : undefined}
+                    onClick={it.children?.length ? it.children[0].onSelect : it.onSelect}
+                    data-has-active={it.children?.some((c) => c.active) || undefined}
+                  >
+                    {it.icon}
+                    <span className="nf-sidebar__text">{it.label}</span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>

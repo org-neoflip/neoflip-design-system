@@ -26,6 +26,64 @@ function Demo({ onSelect }: { onSelect?: () => void }) {
   )
 }
 
+describe('Sidebar com submenus', () => {
+  const withKids: SidebarGroup[] = [
+    {
+      key: 'g',
+      label: 'Gestão',
+      items: [
+        {
+          key: 'cli',
+          label: 'Clientes',
+          icon: <Users size={18} aria-hidden="true" />,
+          href: '/clientes',
+          children: [
+            { key: 'p', label: 'Projetos', href: '/clientes/projetos' },
+            { key: 'a', label: 'Arquivados', href: '/clientes/arquivados', active: false },
+          ],
+        },
+      ],
+    },
+  ]
+  const mk = (collapsed: boolean, active?: boolean) => (
+    <Sidebar
+      groups={active ? [{ ...withKids[0], items: [{ ...withKids[0].items[0], children: [{ ...withKids[0].items[0].children![0], active: true }, withKids[0].items[0].children![1]] }] }] : withKids}
+      collapsed={collapsed}
+      onCollapsedChange={() => {}}
+    />
+  )
+
+  it('fechado por padrão; botão com aria-expanded abre e fecha a lista', async () => {
+    render(mk(false))
+    const b = screen.getByRole('button', { name: /Clientes/ })
+    expect(b).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('link', { name: 'Projetos' })).toBeNull()
+    await userEvent.click(b)
+    expect(b).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('link', { name: 'Projetos' })).toBeInTheDocument()
+    await userEvent.click(b)
+    expect(screen.queryByRole('link', { name: 'Projetos' })).toBeNull()
+  })
+
+  it('abre sozinho quando um filho está ativo e marca aria-current no filho', () => {
+    render(mk(false, true))
+    expect(screen.getByRole('button', { name: /Clientes/ })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('link', { name: 'Projetos' })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('recolhida: vira link para o primeiro submenu, só com ícone e nome acessível', () => {
+    render(mk(true))
+    const l = screen.getByRole('link', { name: 'Clientes' })
+    expect(l).toHaveAttribute('href', '/clientes/projetos')
+    expect(screen.queryByRole('button', { name: /Clientes/ })).toBeNull()
+  })
+
+  it('sem violações de acessibilidade (axe) com submenu aberto', async () => {
+    const { container } = render(mk(false, true))
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
 describe('Sidebar', () => {
   it('landmark de navegação, grupos e item ativo com aria-current', () => {
     render(<Demo />)

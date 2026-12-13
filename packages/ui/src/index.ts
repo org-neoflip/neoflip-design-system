@@ -8,4 +8,4 @@ export type { ThemePreference, ThemeSwitchLabels, ThemeSwitchProps } from './the
 export { DEFAULT_PROFILE_LABELS, ProfileMenu, initialsOf } from './profile-menu.js'
 export type { ProfileMenuAction, ProfileMenuLabels, ProfileMenuProps } from './profile-menu.js'
 export { DEFAULT_SIDEBAR_LABELS, Sidebar } from './sidebar.js'
-export type { SidebarGroup, SidebarItem, SidebarLabels, SidebarProps } from './sidebar.js'
+export type { SidebarGroup, SidebarItem, SidebarLabels, SidebarProps, SidebarSubItem } from './sidebar.js'
