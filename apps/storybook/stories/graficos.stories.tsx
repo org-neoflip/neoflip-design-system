@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AreaChart, BarChart, ComboChart, DonutChart, LineChart } from '../../../packages/charts/src/index'
+import { AreaChart, BarChart, ComboChart, DonutChart, LineChart, MatrixChart, RadarChart, Treemap } from '../../../packages/charts/src/index'
 
 const MESES = [
   { mes: 'jul', receita: 120000, custo: 80000 },
@@ -62,6 +62,29 @@ export const CombinadoBarrasELinha: S = {
       { key: 'receita', label: 'Receita', colorBy: (r) => (Number(r.receita) < 160000 ? 'var(--nf-err)' : undefined) },
       { key: 'meta', label: 'Meta', type: 'line', dashed: true, color: 'var(--nf-chart-6)' },
     ]} />,
+}
+export const Radar: S = {
+  render: () => <RadarChart label="Maturidade FinOps" xKey="dimensao" xLabel="Dimensão" max={100} height="lg"
+    data={[['Visibilidade', 82], ['Rateio', 64], ['Otimização', 48], ['Orçamento', 71], ['Previsão', 55], ['Cultura', 38]].map(([dimensao, nota]) => ({ dimensao, nota }))}
+    series={[{ key: 'nota', label: 'Nota' }]} />,
+}
+export const MapaDeCustos: S = {
+  render: () => <Treemap label="Mapa de custos" nameKey="nome" valueKey="custo" nameLabel="Produto" valueLabel="Custo" formatValue={brl} height="lg"
+    data={[['Plataforma Corporativa', 125000], ['Segurança Corporativa', 111000], ['Dados & Analytics', 68000], ['Sem produto', 30000], ['Portal', 14000], ['Apps', 6000]].map(([nome, custo]) => ({ nome, custo }))} />,
+}
+const RISCO_COR: Record<string, string> = { baixo: 'var(--nf-ok)', 'médio': 'var(--nf-warn)', alto: 'var(--nf-err)' }
+export const MatrizDePriorizacao: S = {
+  render: () => <MatrixChart label="Priorização de oportunidades" nameKey="nome" xKey="x" yKey="economia" xLabel="Esforço" yLabel="Economia" sizeKey="itens" pointLabelKey="rank"
+    xDomain={[0.9, 3.1]} xTicks={[1, 2, 3]} formatX={(v) => (v < 1.67 ? 'Baixo' : v < 2.34 ? 'Médio' : 'Alto')} formatY={brl}
+    data={[
+      { rank: 1, nome: 'Rightsizing', x: 1.3, economia: 180000, itens: 40, risco: 'baixo' },
+      { rank: 2, nome: 'Reservas', x: 2.5, economia: 150000, itens: 12, risco: 'médio' },
+      { rank: 3, nome: 'Discos órfãos', x: 1.1, economia: 40000, itens: 90, risco: 'baixo' },
+      { rank: 4, nome: 'Refatoração', x: 2.8, economia: 30000, itens: 4, risco: 'alto' },
+    ]}
+    colorBy={(r) => RISCO_COR[String(r.risco)]} colorLegend={Object.entries(RISCO_COR).map(([k, color]) => ({ label: `Risco ${k}`, color }))}
+    details={[{ label: 'Risco', value: (r) => String(r.risco) }]}
+    quadrants={{ topLeft: { label: 'QUICK WINS', color: 'var(--nf-ok)' }, topRight: { label: 'ESTRATÉGICOS', color: 'var(--nf-primary)' }, bottomLeft: { label: 'PREENCHER LACUNAS', color: 'var(--nf-chart-6)' }, bottomRight: { label: 'REAVALIAR', color: 'var(--nf-err)' } }} />,
 }
 export const SemDados: S = {
   render: () => <BarChart label="Receita por mês" data={[]} xKey="mes" series={SERIES} emptyText="Nenhum lançamento ainda. Cadastre ou importe um CSV." />,
