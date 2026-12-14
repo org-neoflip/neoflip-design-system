@@ -53,3 +53,8 @@
 .nf-chart__center-label { font-size: var(--nf-fs-12); color: var(--nf-text2); }
 .nf-chart__legend--values { justify-content: center; }
 .nf-chart__legend-val { margin-left: var(--nf-s1); font-variant-numeric: tabular-nums; }
+
+/* Radar, treemap e matriz. */
+.nf-chart__plot .recharts-polar-angle-axis-tick-value { fill: var(--nf-text2); font-size: var(--nf-fs-12); }
+.nf-chart__block-name { fill: var(--nf-text); font-size: var(--nf-fs-12); font-weight: 700; }
+.nf-chart__block-val { fill: var(--nf-text); font-size: var(--nf-fs-12); }

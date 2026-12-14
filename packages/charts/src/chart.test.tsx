@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { axe } from 'vitest-axe'
-import { AreaChart, BarChart, ComboChart, DonutChart, LineChart } from './index.js'
+import { AreaChart, BarChart, ComboChart, DonutChart, LineChart, MatrixChart, RadarChart, Treemap } from './index.js'
+import { niceMax } from './shapes.js'
 
 const data = [
   { mes: 'Jan', receita: 10, custo: 4 },
@@ -14,6 +15,7 @@ describe.each([
   ['AreaChart', AreaChart],
   ['LineChart', LineChart],
   ['ComboChart', ComboChart],
+  ['RadarChart', RadarChart],
 ])('%s', (_n, Chart) => {
   it('expõe os dados como tabela com legenda e formatação', () => {
     render(<Chart label="Receita e custo por mês" data={data} xKey="mes" xLabel="Mês" series={series} formatValue={brl} />)
@@ -95,5 +97,39 @@ describe('ComboChart com faixa e valores ausentes', () => {
     const table = screen.getByRole('table', { name: 'Previsão' })
     expect(within(table).getByRole('row', { name: /Jan/ })).toHaveTextContent('R$ 10—')
     expect(within(table).getByRole('row', { name: /Fev/ })).toHaveTextContent('—R$ 8 – R$ 12')
+  })
+})
+
+describe('Treemap', () => {
+  const dados = [{ nome: 'JSL', custo: 30 }, { nome: 'Movida', custo: 70 }]
+  it('tem tabela com nomes e valores, e texto de vazio quando tudo é zero', () => {
+    const { rerender } = render(<Treemap label="Mapa de custos" data={dados} nameKey="nome" valueKey="custo" formatValue={brl} />)
+    expect(within(screen.getByRole('table', { name: 'Mapa de custos' })).getByRole('row', { name: /Movida/ })).toHaveTextContent('R$ 70')
+    rerender(<Treemap label="Mapa de custos" data={[{ nome: 'JSL', custo: 0 }]} nameKey="nome" valueKey="custo" />)
+    expect(screen.getByText('Sem dados no período.')).toBeInTheDocument()
+  })
+  it('sem violações de acessibilidade (axe)', async () => {
+    const { container } = render(<Treemap label="Mapa de custos" data={dados} nameKey="nome" valueKey="custo" />)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('MatrixChart', () => {
+  it('arredonda o topo do eixo', () => {
+    expect([niceMax(180000), niceMax(90), niceMax(0)]).toEqual([200000, 100, 1])
+  })
+  const dados = [{ nome: 'Rightsizing', esforco: 1, economia: 90, risco: 'baixo' }, { nome: 'Migração', esforco: 3, economia: 10, risco: 'alto' }]
+  const q = { topLeft: { label: 'Quick wins' }, topRight: { label: 'Estratégicos' }, bottomLeft: { label: 'Lacunas' }, bottomRight: { label: 'Reavaliar' } }
+  const el = <MatrixChart label="Priorização" data={dados} nameKey="nome" xKey="esforco" yKey="economia" xLabel="Esforço" yLabel="Economia"
+    xDomain={[0.9, 3.1]} yDomain={[0, 100]} formatY={brl} quadrants={q} details={[{ label: 'Risco', value: (r) => String(r.risco) }]} />
+  it('a tabela diz o quadrante de cada item e traz os detalhes', () => {
+    render(el)
+    const table = screen.getByRole('table', { name: 'Priorização' })
+    expect(within(table).getByRole('row', { name: /Rightsizing/ })).toHaveTextContent('1R$ 90Quick winsbaixo')
+    expect(within(table).getByRole('row', { name: /Migração/ })).toHaveTextContent('3R$ 10Reavaliaralto')
+  })
+  it('sem violações de acessibilidade (axe)', async () => {
+    const { container } = render(el)
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

@@ -38,15 +38,15 @@ export interface ChartBaseProps {
   className?: string
 }
 
-const color = (s: ChartSeries, i: number) => s.color ?? `var(--nf-chart-${(i % 6) + 1})`
-const asNum = (v: unknown) => (typeof v === 'number' ? v : Number(v))
+export const color = (s: ChartSeries, i: number) => s.color ?? `var(--nf-chart-${(i % 6) + 1})`
+export const asNum = (v: unknown) => (typeof v === 'number' ? v : Number(v))
 /** Texto de um valor: ausente vira travessão e intervalo vira "a – b". */
-const asText = (v: unknown, fv: (n: number) => string): string => {
+export const asText = (v: unknown, fv: (n: number) => string): string => {
   if (v === null || v === undefined || v === '') return '—'
   return Array.isArray(v) ? `${fv(asNum(v[0]))} – ${fv(asNum(v[1]))}` : fv(asNum(v))
 }
 
-function Tip({ active, payload, label, formatValue, formatX }: any) {
+export function Tip({ active, payload, label, formatValue, formatX }: any) {
   if (!active || !payload?.length) return null
   const fv = formatValue ?? ((v: number) => String(v))
   return (
@@ -63,11 +63,14 @@ function Tip({ active, payload, label, formatValue, formatX }: any) {
   )
 }
 
-function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolean; legendNode?: ReactNode; overlay?: ReactNode }) {
+export function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolean; legendNode?: ReactNode; overlay?: ReactNode
+  /** Colunas próprias da tabela de leitor de tela (padrão: uma por série). */
+  columns?: { key: string; label: string; cell: (row: Record<string, unknown>) => string }[] }) {
   const { label, data, xKey, xLabel, series, height = 'md', formatValue, formatX, emptyText = 'Sem dados no período.', className, showLegend, legendNode, overlay, children } = props
   const cap = useId()
   const fv = formatValue ?? ((v: number) => String(v))
   const fx = formatX ?? ((v: string | number) => String(v))
+  const columns = props.columns ?? series.map((s) => ({ key: s.key, label: s.label, cell: (row: Record<string, unknown>) => asText(row[s.key], fv) }))
   if (!data.length) {
     return <figure className={['nf-chart', className].filter(Boolean).join(' ')} aria-label={label}><div className="nf-chart__empty">{emptyText}</div></figure>
   }
@@ -86,12 +89,12 @@ function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolea
       ) : null)}
       <table className="nf-chart__table">
         <caption id={cap}>{label}</caption>
-        <thead><tr><th scope="col">{xLabel ?? xKey}</th>{series.map((s) => <th scope="col" key={s.key}>{s.label}</th>)}</tr></thead>
+        <thead><tr><th scope="col">{xLabel ?? xKey}</th>{columns.map((c) => <th scope="col" key={c.key}>{c.label}</th>)}</tr></thead>
         <tbody>
           {data.map((row, i) => (
             <tr key={i}>
               <th scope="row">{fx(row[xKey] as string | number)}</th>
-              {series.map((s) => <td key={s.key}>{asText(row[s.key], fv)}</td>)}
+              {columns.map((c) => <td key={c.key}>{c.cell(row)}</td>)}
             </tr>
           ))}
         </tbody>
@@ -100,8 +103,8 @@ function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolea
   )
 }
 
-const AXIS = { tickLine: false } as const
-const showLegend = (p: ChartBaseProps) => p.legend ?? p.series.length > 1
+export const AXIS = { tickLine: false } as const
+export const showLegend = (p: ChartBaseProps) => p.legend ?? p.series.length > 1
 
 export interface BarChartProps extends ChartBaseProps {
   /** 'columns' (colunas, padrão) ou 'rows' (barras horizontais, bom para rankings e rótulos longos). */
