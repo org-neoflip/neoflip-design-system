@@ -13,8 +13,8 @@ export interface ChartSeries {
   color?: string
 }
 
-export type ChartHeight = 'sm' | 'md' | 'lg'
-const HEIGHT_UNITS: Record<ChartHeight, number> = { sm: 3.5, md: 5, lg: 7 }
+export type ChartHeight = 'sm' | 'md' | 'lg' | 'xl'
+const HEIGHT_UNITS: Record<ChartHeight, number> = { sm: 3.5, md: 5, lg: 7, xl: 11 }
 
 export interface ChartBaseProps {
   /** Nome acessível do gráfico (obrigatório): vira a legenda da tabela de leitor de tela. */
@@ -25,7 +25,7 @@ export interface ChartBaseProps {
   series: ChartSeries[]
   /** Título da coluna das categorias na tabela de leitor de tela (padrão: a própria chave). */
   xLabel?: string
-  /** 'sm' ≈ 168, 'md' ≈ 240, 'lg' ≈ 336 de altura. Padrão 'md'. */
+  /** 'sm' ≈ 168, 'md' ≈ 240, 'lg' ≈ 336, 'xl' ≈ 528 de altura. Padrão 'md'. */
   height?: ChartHeight
   /** Formata números no eixo, no tooltip, nos rótulos e na tabela. */
   formatValue?: (value: number) => string
