@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import {
-  Area, AreaChart as RAreaChart, Bar, BarChart as RBarChart, CartesianGrid, Cell, Line, LineChart as RLineChart,
+  Area, AreaChart as RAreaChart, Bar, BarChart as RBarChart, CartesianGrid, Cell, ComposedChart as RComposedChart, Line, LineChart as RLineChart,
   LabelList, Pie, PieChart as RPieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 
@@ -40,6 +40,11 @@ export interface ChartBaseProps {
 
 const color = (s: ChartSeries, i: number) => s.color ?? `var(--nf-chart-${(i % 6) + 1})`
 const asNum = (v: unknown) => (typeof v === 'number' ? v : Number(v))
+/** Texto de um valor: ausente vira travessão e intervalo vira "a – b". */
+const asText = (v: unknown, fv: (n: number) => string): string => {
+  if (v === null || v === undefined || v === '') return '—'
+  return Array.isArray(v) ? `${fv(asNum(v[0]))} – ${fv(asNum(v[1]))}` : fv(asNum(v))
+}
 
 function Tip({ active, payload, label, formatValue, formatX }: any) {
   if (!active || !payload?.length) return null
@@ -51,7 +56,7 @@ function Tip({ active, payload, label, formatValue, formatX }: any) {
         <div className="nf-chart__tip-row" key={p.dataKey}>
           <span className="nf-chart__swatch" style={{ background: p.color ?? p.fill ?? p.stroke }} aria-hidden="true" />
           <span>{p.name}</span>
-          <span className="nf-chart__tip-val">{fv(asNum(p.value))}</span>
+          <span className="nf-chart__tip-val">{asText(p.value, fv)}</span>
         </div>
       ))}
     </div>
@@ -86,7 +91,7 @@ function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolea
           {data.map((row, i) => (
             <tr key={i}>
               <th scope="row">{fx(row[xKey] as string | number)}</th>
-              {series.map((s) => <td key={s.key}>{fv(asNum(row[s.key]))}</td>)}
+              {series.map((s) => <td key={s.key}>{asText(row[s.key], fv)}</td>)}
             </tr>
           ))}
         </tbody>
@@ -136,6 +141,52 @@ export function BarChart(p: BarChartProps) {
           </Bar>
         ))}
       </RBarChart>
+    </Frame>
+  )
+}
+
+export interface ComboSeries extends ChartSeries {
+  /** 'bar' (padrão), 'line', 'area' ou 'range' (faixa: o valor da linha é `[mínimo, máximo]`, ex.: intervalo de previsão). */
+  type?: 'bar' | 'line' | 'area' | 'range'
+  /** Linha tracejada (ex.: meta, orçamento, previsão). A diferença não depende só da cor. */
+  dashed?: boolean
+  /** Marca cada ponto da linha ou da área. */
+  dots?: boolean
+  /** Cor por linha de dados, só em 'bar' (ex.: estouro de orçamento). Cor nunca é a única pista. */
+  colorBy?: (row: Record<string, unknown>) => string | undefined
+}
+
+export interface ComboChartProps extends Omit<ChartBaseProps, 'series'> {
+  series: ComboSeries[]
+  /** Eixo de valores: a partir de 'zero' (padrão) ou ajustado aos dados ('auto', só sem barras). */
+  yDomain?: 'zero' | 'auto'
+}
+
+/** Barras, linhas, áreas e faixa no mesmo eixo (ex.: realizado x orçamento x previsão). Um único eixo de valores. */
+export function ComboChart(p: ComboChartProps) {
+  const { data, xKey, series, yDomain = 'zero', formatValue, formatX } = p
+  const dash = (s: ComboSeries) => (s.dashed ? '5 4' : undefined)
+  const auto = yDomain === 'auto' && !series.some((s) => (s.type ?? 'bar') === 'bar')
+  return (
+    <Frame {...p} showLegend={showLegend(p)}>
+      <RComposedChart data={data} accessibilityLayer={false} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey={xKey} tickFormatter={formatX} {...AXIS} />
+        <YAxis tickFormatter={formatValue} width={96} allowDecimals={false} domain={auto ? ['auto', 'auto'] : undefined} {...AXIS} axisLine={false} />
+        <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} cursor={{ fill: 'var(--nf-surface2)' }} />
+        {series.map((s, i) => {
+          const c = color(s, i)
+          const common = { key: s.key, dataKey: s.key, name: s.label, isAnimationActive: false }
+          if (s.type === 'line') return <Line {...common} key={s.key} type="monotone" stroke={c} strokeWidth={2} strokeDasharray={dash(s)} dot={s.dots ? { r: 3 } : false} />
+          if (s.type === 'area') return <Area {...common} key={s.key} type="monotone" stroke={c} strokeWidth={2} strokeDasharray={dash(s)} fill={c} fillOpacity={0.15} dot={s.dots ? { r: 3 } : false} />
+          if (s.type === 'range') return <Area {...common} key={s.key} type="monotone" stroke="none" fill={c} fillOpacity={0.16} />
+          return (
+            <Bar {...common} key={s.key} fill={c} radius={[4, 4, 0, 0]}>
+              {s.colorBy ? data.map((row, j) => <Cell key={j} fill={s.colorBy!(row) ?? c} />) : null}
+            </Bar>
+          )
+        })}
+      </RComposedChart>
     </Frame>
   )
 }

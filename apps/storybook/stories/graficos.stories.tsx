@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AreaChart, BarChart, DonutChart, LineChart } from '../../../packages/charts/src/index'
+import { AreaChart, BarChart, ComboChart, DonutChart, LineChart } from '../../../packages/charts/src/index'
 
 const MESES = [
   { mes: 'jul', receita: 120000, custo: 80000 },
@@ -39,6 +39,29 @@ export const Linhas: S = {
 }
 export const Rosca: S = {
   render: () => <DonutChart label="Ativos por nível de risco" data={RISCO} nameKey="nivel" valueKey="ativos" nameLabel="Risco" valueLabel="Ativos" centerLabel="ativos" colorBy={(r) => COR_RISCO[r.nivel as string]} />,
+}
+const PREVISAO = [
+  { mes: 'set', real: 138000, orcamento: 140000, previsao: null, faixa: null },
+  { mes: 'out', real: 176000, orcamento: 150000, previsao: null, faixa: null },
+  { mes: 'nov', real: 190000, orcamento: 175000, previsao: 190000, faixa: null },
+  { mes: 'dez', real: null, orcamento: 185000, previsao: 201000, faixa: [188000, 214000] },
+  { mes: 'jan', real: null, orcamento: 190000, previsao: 208000, faixa: [190000, 228000] },
+]
+export const CombinadoComPrevisao: S = {
+  render: () => <ComboChart label="Realizado, orçamento e previsão" data={PREVISAO} xKey="mes" xLabel="Mês" formatValue={brl} yDomain="auto"
+    series={[
+      { key: 'faixa', label: 'Faixa da previsão', type: 'range', color: 'var(--nf-warn)' },
+      { key: 'real', label: 'Realizado', type: 'area', dots: true },
+      { key: 'orcamento', label: 'Orçamento', type: 'line', dashed: true, color: 'var(--nf-chart-6)' },
+      { key: 'previsao', label: 'Previsão', type: 'line', dashed: true, dots: true, color: 'var(--nf-warn)' },
+    ]} />,
+}
+export const CombinadoBarrasELinha: S = {
+  render: () => <ComboChart label="Receita x meta" data={MESES.map((m) => ({ ...m, meta: 160000 }))} xKey="mes" xLabel="Mês" formatValue={brl}
+    series={[
+      { key: 'receita', label: 'Receita', colorBy: (r) => (Number(r.receita) < 160000 ? 'var(--nf-err)' : undefined) },
+      { key: 'meta', label: 'Meta', type: 'line', dashed: true, color: 'var(--nf-chart-6)' },
+    ]} />,
 }
 export const SemDados: S = {
   render: () => <BarChart label="Receita por mês" data={[]} xKey="mes" series={SERIES} emptyText="Nenhum lançamento ainda. Cadastre ou importe um CSV." />,

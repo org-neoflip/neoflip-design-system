@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { axe } from 'vitest-axe'
-import { AreaChart, BarChart, DonutChart, LineChart } from './index.js'
+import { AreaChart, BarChart, ComboChart, DonutChart, LineChart } from './index.js'
 
 const data = [
   { mes: 'Jan', receita: 10, custo: 4 },
@@ -13,6 +13,7 @@ describe.each([
   ['BarChart', BarChart],
   ['AreaChart', AreaChart],
   ['LineChart', LineChart],
+  ['ComboChart', ComboChart],
 ])('%s', (_n, Chart) => {
   it('expõe os dados como tabela com legenda e formatação', () => {
     render(<Chart label="Receita e custo por mês" data={data} xKey="mes" xLabel="Mês" series={series} formatValue={brl} />)
@@ -83,5 +84,16 @@ describe('DonutChart', () => {
   it('não tem violações de acessibilidade', async () => {
     const { container } = render(<DonutChart {...props} centerLabel="ativos" />)
     expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('ComboChart com faixa e valores ausentes', () => {
+  const dados = [{ mes: 'Jan', real: 10, faixa: null }, { mes: 'Fev', real: null, faixa: [8, 12] }]
+  it('mostra travessão para ausente e "a – b" para a faixa na tabela', () => {
+    render(<ComboChart label="Previsão" data={dados} xKey="mes" formatValue={brl}
+      series={[{ key: 'real', label: 'Realizado', type: 'area' }, { key: 'faixa', label: 'Faixa', type: 'range' }]} />)
+    const table = screen.getByRole('table', { name: 'Previsão' })
+    expect(within(table).getByRole('row', { name: /Jan/ })).toHaveTextContent('R$ 10—')
+    expect(within(table).getByRole('row', { name: /Fev/ })).toHaveTextContent('—R$ 8 – R$ 12')
   })
 })
