@@ -6,7 +6,7 @@ Pacotes de código do design system NeoFlip. A **norma** (regras, `tokens.json`,
 |---|---|---|
 | `@org-neoflip/tokens` | CSS `--nf-*` (claro, escuro, automático) gerado de `tokens.json` | estrutura pronta |
 | `@org-neoflip/ui` | Componentes React: Base UI + Lucide, CSS com tokens | Button, Badge, Tabs, ThemeSwitch, ProfileMenu, Sidebar e, na onda 1, FormField, Input, Textarea, Select, Checkbox e Switch, e na onda 2 Alert, Tooltip, Dialog e Toast, e na onda 3 Card, DataTable e Pagination, e na onda 4 PageHeader, Kpi, EmptyState, InfoHint, Skeleton e Spinner, e Progress; demais componentes por demanda |
-| `@org-neoflip/charts` | `BarChart`, `AreaChart` e `LineChart` sobre Recharts: cores `--nf-chart-1..6` (contraste ≥ 3:1 nos dois temas), tooltip e legenda com tokens, tabela equivalente para leitor de tela | Peer: `recharts >= 3`. Importe `@org-neoflip/charts/styles.css` além dos tokens. A paleta `--nf-chart-*` vive aqui até ser promovida ao `tokens.json` do standards |
+| `@org-neoflip/charts` | `BarChart`, `AreaChart`, `LineChart` e `DonutChart` (rosca) sobre Recharts: cores `--nf-chart-1..6` (contraste ≥ 3:1 nos dois temas), tooltip e legenda com tokens, tabela equivalente para leitor de tela | Peer: `recharts >= 3`. Importe `@org-neoflip/charts/styles.css` além dos tokens. A paleta `--nf-chart-*` vive aqui até ser promovida ao `tokens.json` do standards |
 | `@org-neoflip/brands` | Logos e marcas dos produtos (fora do Lucide) | vazio |
 | `apps/storybook` | Uma história por componente, tema no seletor da barra, painel de acessibilidade (axe) | pronto: `npm -w @org-neoflip/storybook run dev` |
 
