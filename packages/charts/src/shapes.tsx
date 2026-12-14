@@ -59,11 +59,12 @@ function Block({ x, y, width, height, depth, name, value, fill, fv }: any) {
   if (depth !== 1 || width < 4 || height < 4) return null
   const chars = Math.floor((width - 16) / 7)
   const full = String(name)
+  const val = fv(asNum(value))
   return (
     <g>
       <rect x={x + 1} y={y + 1} width={width - 2} height={height - 2} rx={4} fill={fill} fillOpacity={0.18} stroke={fill} strokeWidth={2} />
       {width > 64 && height > 28 && <text className="nf-chart__block-name" x={x + 8} y={y + 18}>{full.length > chars ? `${full.slice(0, chars - 1)}…` : full}</text>}
-      {width > 64 && height > 46 && <text className="nf-chart__block-val" x={x + 8} y={y + 34}>{fv(asNum(value))}</text>}
+      {width > 64 && height > 46 && val.length <= chars && <text className="nf-chart__block-val" x={x + 8} y={y + 34}>{val}</text>}
     </g>
   )
 }
@@ -190,7 +191,7 @@ export function MatrixChart(p: MatrixChartProps) {
         }} />
         <Scatter data={data} isAnimationActive={false}>
           {data.map((r, i) => <Cell key={i} fill={colorBy?.(r) ?? 'var(--nf-chart-1)'} />)}
-          {pointLabelKey && <LabelList dataKey={pointLabelKey} position="center" style={{ fill: 'var(--nf-surface)', fontWeight: 700 }} />}
+          {pointLabelKey && <LabelList dataKey={pointLabelKey} position="center" style={{ fill: 'var(--nf-surface)', fontWeight: 700, pointerEvents: 'none' }} />}
         </Scatter>
       </ScatterChart>
     </Frame>
