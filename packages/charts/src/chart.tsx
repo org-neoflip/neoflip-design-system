@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react'
 import {
   Area, AreaChart as RAreaChart, Bar, BarChart as RBarChart, CartesianGrid, Cell, Line, LineChart as RLineChart,
-  LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  LabelList, Pie, PieChart as RPieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 
 export interface ChartSeries {
@@ -58,8 +58,8 @@ function Tip({ active, payload, label, formatValue, formatX }: any) {
   )
 }
 
-function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolean }) {
-  const { label, data, xKey, xLabel, series, height = 'md', formatValue, formatX, emptyText = 'Sem dados no período.', className, showLegend, children } = props
+function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolean; legendNode?: ReactNode; overlay?: ReactNode }) {
+  const { label, data, xKey, xLabel, series, height = 'md', formatValue, formatX, emptyText = 'Sem dados no período.', className, showLegend, legendNode, overlay, children } = props
   const cap = useId()
   const fv = formatValue ?? ((v: number) => String(v))
   const fx = formatX ?? ((v: string | number) => String(v))
@@ -70,14 +70,15 @@ function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolea
     <figure className={['nf-chart', className].filter(Boolean).join(' ')} aria-labelledby={cap}>
       <div className="nf-chart__plot" aria-hidden="true" style={{ height: `calc(var(--nf-s12) * ${HEIGHT_UNITS[height]})` }}>
         <ResponsiveContainer width="100%" height="100%">{children as any}</ResponsiveContainer>
+        {overlay}
       </div>
-      {showLegend ? (
+      {legendNode ?? (showLegend ? (
         <ul className="nf-chart__legend" aria-hidden="true">
           {series.map((s, i) => (
             <li key={s.key}><span className="nf-chart__swatch" style={{ background: color(s, i) }} />{s.label}</li>
           ))}
         </ul>
-      ) : null}
+      ) : null)}
       <table className="nf-chart__table">
         <caption id={cap}>{label}</caption>
         <thead><tr><th scope="col">{xLabel ?? xKey}</th>{series.map((s) => <th scope="col" key={s.key}>{s.label}</th>)}</tr></thead>
@@ -172,5 +173,86 @@ export function LineChart(p: ChartBaseProps) {
         ))}
       </RLineChart>
     </Frame>
+  )
+}
+
+export interface DonutChartProps {
+  /** Nome acessível do gráfico (obrigatório): vira a legenda da tabela de leitor de tela. */
+  label: string
+  data: Record<string, unknown>[]
+  /** Chave do nome de cada fatia. */
+  nameKey: string
+  /** Chave do valor de cada fatia (número >= 0). */
+  valueKey: string
+  /** Título da coluna dos nomes na tabela de leitor de tela (padrão: a própria chave). */
+  nameLabel?: string
+  /** Título da coluna dos valores na tabela de leitor de tela e no tooltip (padrão: 'Valor'). */
+  valueLabel?: string
+  /** 'sm' ≈ 168, 'md' ≈ 240, 'lg' ≈ 336 de altura. Padrão 'md'. */
+  height?: ChartHeight
+  /** Formata os valores no tooltip, na legenda e na tabela. */
+  formatValue?: (value: number) => string
+  /** Cor por fatia (ex.: nível de risco). Padrão: `--nf-chart-N` na ordem. Cor nunca é a única pista: a legenda traz nome, valor e %. */
+  colorBy?: (row: Record<string, unknown>) => string | undefined
+  /** Texto de apoio sob o total no centro (ex.: 'riscos'). O total é a soma dos valores; omita para não mostrar o centro. */
+  centerLabel?: string
+  /** Texto quando `data` vem vazio ou soma zero. */
+  emptyText?: string
+  className?: string
+}
+
+/** Rosca: parte de um todo com poucas categorias (até 6). Legenda com rótulo direto (nome, valor e %) e tabela para leitor de tela. */
+export function DonutChart(p: DonutChartProps) {
+  const { data, nameKey, valueKey, nameLabel, valueLabel = 'Valor', height, formatValue, colorBy, centerLabel, emptyText, className, label } = p
+  const fv = formatValue ?? ((v: number) => String(v))
+  const rows = data.filter((r) => asNum(r[valueKey]) > 0)
+  const total = rows.reduce((sum, r) => sum + asNum(r[valueKey]), 0)
+  const series: ChartSeries[] = [{ key: valueKey, label: valueLabel }]
+  const fill = (row: Record<string, unknown>, i: number) => colorBy?.(row) ?? color(series[0], i)
+  const pct = (v: number) => `${Math.round((v / total) * 100)}%`
+  const frameData = total > 0 ? data : []
+  return (
+    <Frame label={label} data={frameData} xKey={nameKey} xLabel={nameLabel} series={series} height={height} formatValue={fv} emptyText={emptyText} className={className}
+      showLegend={false}
+      legendNode={(
+        <ul className="nf-chart__legend nf-chart__legend--values" aria-hidden="true">
+          {rows.map((r, i) => (
+            <li key={String(r[nameKey])}>
+              <span className="nf-chart__swatch" style={{ background: fill(r, i) }} />
+              {String(r[nameKey])}
+              <strong className="nf-chart__legend-val">{fv(asNum(r[valueKey]))} · {pct(asNum(r[valueKey]))}</strong>
+            </li>
+          ))}
+        </ul>
+      )}
+      overlay={centerLabel !== undefined ? (
+        <div className="nf-chart__center" aria-hidden="true">
+          <span className="nf-chart__center-val">{fv(total)}</span>
+          <span className="nf-chart__center-label">{centerLabel}</span>
+        </div>
+      ) : null}
+    >
+      <RPieChart accessibilityLayer={false}>
+        <Tooltip content={<DonutTip fv={fv} total={total} />} />
+        <Pie data={rows} dataKey={valueKey} nameKey={nameKey} innerRadius="62%" outerRadius="92%" paddingAngle={rows.length > 1 ? 2 : 0} stroke="var(--nf-surface)" strokeWidth={2} isAnimationActive={false}>
+          {rows.map((r, i) => <Cell key={String(r[nameKey])} fill={fill(r, i)} />)}
+        </Pie>
+      </RPieChart>
+    </Frame>
+  )
+}
+
+function DonutTip({ active, payload, fv, total }: any) {
+  if (!active || !payload?.length) return null
+  const p = payload[0]
+  const v = asNum(p.value)
+  return (
+    <div className="nf-chart__tip">
+      <div className="nf-chart__tip-row">
+        <span className="nf-chart__swatch" style={{ background: p.payload?.fill ?? p.fill }} aria-hidden="true" />
+        <span>{p.name}</span>
+        <span className="nf-chart__tip-val">{fv(v)} · {Math.round((v / total) * 100)}%</span>
+      </div>
+    </div>
   )
 }

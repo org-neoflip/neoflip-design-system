@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { axe } from 'vitest-axe'
-import { AreaChart, BarChart, LineChart } from './index.js'
+import { AreaChart, BarChart, DonutChart, LineChart } from './index.js'
 
 const data = [
   { mes: 'Jan', receita: 10, custo: 4 },
@@ -47,5 +47,41 @@ describe('BarChart', () => {
   it('aceita barras horizontais, valores na ponta e cor por linha', () => {
     render(<BarChart label="Ativos por risco" data={[{ n: 'Alto', v: 3 }, { n: 'Baixo', v: 9 }]} xKey="n" series={[{ key: 'v', label: 'Ativos' }]} orientation="rows" showValues colorBy={(r) => (r.n === 'Alto' ? 'var(--nf-err)' : undefined)} />)
     expect(screen.getByRole('table', { name: 'Ativos por risco' })).toBeInTheDocument()
+  })
+})
+
+describe('DonutChart', () => {
+  const risco = [{ nivel: 'Alto', ativos: 3 }, { nivel: 'Médio', ativos: 5 }, { nivel: 'Baixo', ativos: 2 }, { nivel: 'Nulo', ativos: 0 }]
+  const props = { label: 'Ativos por nível de risco', data: risco, nameKey: 'nivel', valueKey: 'ativos', nameLabel: 'Risco', valueLabel: 'Ativos' } as const
+  it('expõe os dados como tabela', () => {
+    render(<DonutChart {...props} />)
+    const table = screen.getByRole('table', { name: 'Ativos por nível de risco' })
+    expect(within(table).getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Risco', 'Ativos'])
+    expect(within(table).getByRole('row', { name: /Médio/ })).toHaveTextContent('5')
+  })
+  it('legenda com nome, valor e porcentagem; ignora fatias zeradas', () => {
+    const { container } = render(<DonutChart {...props} />)
+    const legend = container.querySelector('.nf-chart__legend')!
+    expect(legend).toHaveAttribute('aria-hidden', 'true')
+    expect(legend).toHaveTextContent('Alto3 · 30%')
+    expect(legend).toHaveTextContent('Médio5 · 50%')
+    expect(legend).not.toHaveTextContent('Nulo')
+  })
+  it('mostra o total no centro quando pedido', () => {
+    const { container } = render(<DonutChart {...props} centerLabel="ativos" />)
+    expect(container.querySelector('.nf-chart__center')).toHaveTextContent('10ativos')
+  })
+  it('esconde o desenho do leitor de tela', () => {
+    const { container } = render(<DonutChart {...props} />)
+    expect(container.querySelector('.nf-chart__plot')).toHaveAttribute('aria-hidden', 'true')
+  })
+  it('sem dados ou soma zero explica o que falta', () => {
+    render(<DonutChart {...props} data={[{ nivel: 'Alto', ativos: 0 }]} emptyText="Nenhum ativo ainda." />)
+    expect(screen.getByText('Nenhum ativo ainda.')).toBeInTheDocument()
+    expect(screen.queryByRole('table')).toBeNull()
+  })
+  it('não tem violações de acessibilidade', async () => {
+    const { container } = render(<DonutChart {...props} centerLabel="ativos" />)
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

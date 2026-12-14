@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AreaChart, BarChart, LineChart } from '../../../packages/charts/src/index'
+import { AreaChart, BarChart, DonutChart, LineChart } from '../../../packages/charts/src/index'
 
 const MESES = [
   { mes: 'jul', receita: 120000, custo: 80000 },
@@ -36,6 +36,9 @@ export const Area: S = {
 }
 export const Linhas: S = {
   render: () => <LineChart label="Receita e custo por mês" data={MESES} xKey="mes" xLabel="Mês" series={SERIES} formatValue={brl} />,
+}
+export const Rosca: S = {
+  render: () => <DonutChart label="Ativos por nível de risco" data={RISCO} nameKey="nivel" valueKey="ativos" nameLabel="Risco" valueLabel="Ativos" centerLabel="ativos" colorBy={(r) => COR_RISCO[r.nivel as string]} />,
 }
 export const SemDados: S = {
   render: () => <BarChart label="Receita por mês" data={[]} xKey="mes" series={SERIES} emptyText="Nenhum lançamento ainda. Cadastre ou importe um CSV." />,
