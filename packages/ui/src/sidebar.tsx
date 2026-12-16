@@ -1,5 +1,5 @@
-import { ChevronDown, ChevronRight, IndentDecrease, IndentIncrease } from 'lucide-react'
-import { useId, useState, type MouseEvent, type ReactNode } from 'react'
+import { ChevronDown, ChevronRight, IndentDecrease, IndentIncrease, Menu } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 export interface SidebarSubItem {
   key: string
@@ -56,6 +56,13 @@ export interface SidebarProps {
   /** Rodapé fixo, normalmente o ProfileMenu (passe `collapsed` a ele). */
   footer?: ReactNode
   labels?: SidebarLabels
+  /**
+   * Gaveta no mobile (abaixo de 768 px): controlada pelo produto, aberta pelo `SidebarMenuButton`.
+   * Aberta, vira sobreposição de largura total (sempre expandida), fecha com Esc, no véu ou ao navegar.
+   * Acima de 768 px estas props não têm efeito visual — a barra fica no fluxo, como sempre.
+   */
+  mobileOpen?: boolean
+  onMobileOpenChange?: (open: boolean) => void
 }
 
 function SidebarBranch({ item }: { item: SidebarItem }) {
@@ -107,11 +114,51 @@ export function Sidebar({
   brand,
   footer,
   labels = DEFAULT_SIDEBAR_LABELS,
+  mobileOpen = false,
+  onMobileOpenChange,
 }: SidebarProps) {
   const toggleLabel = collapsed ? labels.expand : labels.collapse
   const Toggle = collapsed ? IndentIncrease : IndentDecrease
+  const asideRef = useRef<HTMLElement>(null)
+
+  const closeMobile = () => onMobileOpenChange?.(false)
+  // Navegar pela gaveta fecha ela: embrulha o onSelect de cada item e subitem.
+  const wrapSelect =
+    (fn?: (event: MouseEvent<HTMLAnchorElement>) => void) =>
+    (event: MouseEvent<HTMLAnchorElement>) => {
+      fn?.(event)
+      if (!event.defaultPrevented || mobileOpen) closeMobile()
+    }
+  const mobileGroups: SidebarGroup[] = groups.map((g) => ({
+    ...g,
+    items: g.items.map((it) => ({
+      ...it,
+      onSelect: wrapSelect(it.onSelect),
+      children: it.children?.map((c) => ({ ...c, onSelect: wrapSelect(c.onSelect) })),
+    })),
+  }))
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    // Esc fecha e o foco entra na navegação: sem isso a gaveta abre "muda" para o teclado.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeMobile()
+    }
+    window.addEventListener('keydown', onKey)
+    asideRef.current?.querySelector<HTMLElement>('a, button')?.focus()
+    return () => window.removeEventListener('keydown', onKey)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mobileOpen])
+
   return (
-    <aside className="nf-sidebar" data-collapsed={collapsed || undefined}>
+    <>
+      {mobileOpen ? <div className="nf-sidebar__scrim" aria-hidden="true" onClick={closeMobile} /> : null}
+      <aside
+        ref={asideRef}
+        className="nf-sidebar"
+        data-collapsed={collapsed || undefined}
+        data-mobile-open={mobileOpen || undefined}
+      >
       <div className="nf-sidebar__top">
         {brand && <div className="nf-sidebar__brand">{brand}</div>}
         <button
@@ -126,7 +173,7 @@ export function Sidebar({
         </button>
       </div>
       <nav className="nf-sidebar__nav" aria-label={labels.nav}>
-        {groups.map((g) => (
+        {mobileGroups.map((g) => (
           <ul key={g.key} className="nf-sidebar__group" aria-label={g.label}>
             <li className="nf-sidebar__label" aria-hidden="true">
               {g.label}
@@ -154,7 +201,17 @@ export function Sidebar({
           </ul>
         ))}
       </nav>
-      {footer && <div className="nf-sidebar__footer">{footer}</div>}
-    </aside>
+        {footer && <div className="nf-sidebar__footer">{footer}</div>}
+      </aside>
+    </>
+  )
+}
+
+/** Botão hambúrguer que abre a gaveta no mobile. Some sozinho acima de 768 px (o menu fica visível). */
+export function SidebarMenuButton({ onOpen, label = 'Abrir menu' }: { onOpen: () => void; label?: string }) {
+  return (
+    <button type="button" className="nf-sidebar__menu-button" aria-label={label} onClick={onOpen}>
+      <Menu size={20} aria-hidden="true" />
+    </button>
   )
 }

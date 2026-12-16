@@ -93,6 +93,54 @@
 
 .nf-sidebar__footer { padding-top: var(--nf-s2); border-top: 1px solid var(--nf-sidebar-active); }
 
+/* Gaveta no mobile (abaixo de 768 px, regra 10 da norma): fora do fluxo, entra da esquerda com véu. */
+.nf-sidebar__menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--nf-size-control-md);
+  height: var(--nf-size-control-md);
+  border: 0;
+  border-radius: var(--nf-r-md);
+  background: transparent;
+  color: var(--nf-text);
+  cursor: pointer;
+}
+.nf-sidebar__menu-button:hover { background: var(--nf-surface2); }
+.nf-sidebar__menu-button:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+
+/* 767 px em em (÷16): media query não aceita var(); em em, o zoom do navegador respeita o ponto de quebra. */
+@media (max-width: 47.9375em) {
+  .nf-sidebar__menu-button { display: inline-flex; }
+  .nf-sidebar {
+    position: fixed;
+    z-index: 1100;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    /* Na gaveta a largura é sempre a expandida: recolher é preferência da tela grande. */
+    width: min(var(--nf-size-sidebar), 85vw);
+    transform: translateX(-105%);
+    visibility: hidden;
+    box-shadow: var(--nf-shadow-lg);
+    transition:
+      transform var(--nf-t-base) var(--nf-ease),
+      visibility var(--nf-t-base);
+  }
+  .nf-sidebar[data-mobile-open] { transform: translateX(0); visibility: visible; }
+  /* Na gaveta, mesmo recolhida na preferência, os rótulos aparecem. */
+  .nf-sidebar[data-collapsed] { width: min(var(--nf-size-sidebar), 85vw); }
+  .nf-sidebar[data-collapsed] .nf-sidebar__text { position: static; width: auto; height: auto; overflow: hidden; clip-path: none; }
+  .nf-sidebar[data-collapsed] .nf-sidebar__label { display: block; }
+  .nf-sidebar[data-collapsed] .nf-sidebar__link { justify-content: flex-start; padding: var(--nf-s2) var(--nf-s3); }
+  .nf-sidebar__scrim {
+    position: fixed;
+    z-index: 1099;
+    inset: 0;
+    background: var(--nf-scrim);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nf-sidebar { transition: none; }
 }

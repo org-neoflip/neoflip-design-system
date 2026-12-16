@@ -87,6 +87,31 @@ Regras: uma única `primary` por tela (a ação final); destrutivo é `danger` e
 - Heatmap: escala `sequential` para magnitude, `diverging` para desvio de centro (variação, risco).
 - Até 10 séries categóricas com contraste verificado; acima disso, agrupe em "outros".
 
+## 7. Casca da aplicação (sidebar, mobile e atalhos)
+
+```tsx
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false)   // gaveta mobile
+  useHotkey('mod+k', () => setPaleta(true), { description: 'Paleta de comandos', group: 'Navegação' })
+  return (
+    <ShortcutsProvider>            {/* uma vez, na raiz: a tecla ? abre o painel de atalhos */}
+      <header className="nf-glass">
+        <SidebarMenuButton onOpen={() => setMenuOpen(true)} />  {/* só aparece abaixo de 768 px */}
+        …
+      </header>
+      <Sidebar groups={nav} collapsed={collapsed} onCollapsedChange={setCollapsed}
+               mobileOpen={menuOpen} onMobileOpenChange={setMenuOpen} … />
+      <CommandPalette … />
+    </ShortcutsProvider>
+  )
+}
+```
+
+Regras:
+- **Mobile é gaveta, não barra recolhida** (norma, regra 10): abaixo de 768 px a Sidebar sai do fluxo e vira sobreposição; o `SidebarMenuButton` (hambúrguer) abre, e ela fecha sozinha ao navegar, no Esc ou no véu. Não implemente versão própria — o comportamento já vem no componente.
+- **Atalhos passam pelo `useHotkey`**, nunca por `addEventListener` solto: assim entram no painel "?", respeitam campos de texto (letra solta não dispara durante a digitação) e saem do painel quando a tela desmonta. `mod` = Ctrl no Windows/Linux e Cmd no Mac — prefira `mod+k` a `ctrl+k`.
+- O `CommandPalette` já abre com Ctrl+K sozinho; registre no `useHotkey` apenas se quiser que ele apareça no painel de atalhos (sem duplicar a ação).
+
 ## Checklist da página
 
 - [ ] Headline antes do detalhe; KPIs no topo (no máximo 4–5)
@@ -94,3 +119,5 @@ Regras: uma única `primary` por tela (a ação final); destrutivo é `danger` e
 - [ ] Números tabulares em KPIs e métricas (`nf-num` já vem no Kpi)
 - [ ] Uma primary por tela; status com ícone + texto
 - [ ] Testada nos três temas (auto/claro/escuro) e com teclado
+- [ ] Mobile: menu em gaveta via `SidebarMenuButton` + `mobileOpen`; conteúdo legível em 375 px
+- [ ] Atalhos da tela registrados com `useHotkey` e descritos no painel "?" 
