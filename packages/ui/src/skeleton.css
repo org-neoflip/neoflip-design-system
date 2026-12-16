@@ -8,3 +8,8 @@
 .nf-spinner svg { animation: nf-spinner-turn 0.8s linear infinite; }
 @keyframes nf-spinner-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .nf-skeleton, .nf-spinner svg { animation: none; } }
+
+.nf-skel-table, .nf-skel-card, .nf-skel-chart, .nf-skel-kpi { display: grid; gap: var(--nf-s3); }
+.nf-skel-table__row { display: flex; gap: var(--nf-s5); }
+.nf-skel-table__row > * { flex: 1; }
+.nf-skel-card, .nf-skel-chart, .nf-skel-kpi { padding: var(--nf-s4); border: 1px solid var(--nf-border-subtle); border-radius: var(--nf-r-lg); }

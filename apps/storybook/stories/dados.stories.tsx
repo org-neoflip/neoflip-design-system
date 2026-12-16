@@ -55,3 +55,40 @@ export const CartaoSimples: S = {
     </Card>
   ),
 }
+
+export const TabelaOperacional: S = {
+  render: () => {
+    const [sort, setSort] = useState<SortState | null>({ key: 'nome', direction: 'asc' })
+    const [q, setQ] = useState('')
+    const [sel, setSel] = useState<ReadonlySet<string | number>>(new Set())
+    const [soAtencao, setSoAtencao] = useState(false)
+    const filtrado = TODOS.filter((r) => (!q || r.nome.toLowerCase().includes(q.toLowerCase())) && (!soAtencao || r.status !== 'ok'))
+    const ordenado = [...filtrado].sort((a, b) => {
+      const k = (sort?.key ?? 'nome') as 'nome' | 'valor'
+      const r = a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0
+      return sort?.direction === 'desc' ? -r : r
+    })
+    return (
+      <Card title={`Projetos (${sel.size} selecionados)`} flush>
+        <DataTable
+          caption="Projetos"
+          rows={ordenado.slice(0, 12)}
+          rowKey={(r) => r.id}
+          sort={sort}
+          onSortChange={setSort}
+          density="compact"
+          search={q}
+          onSearchChange={setQ}
+          searchPlaceholder="Buscar projeto…"
+          filters={[{ key: 'atencao', label: 'Só com atenção', active: soAtencao, onToggle: () => setSoAtencao((v) => !v) }]}
+          selection={{ selected: sel, onChange: (n) => setSel(n) }}
+          columns={[
+            { key: 'nome', header: 'Projeto', sortKey: 'nome' },
+            { key: 'status', header: 'Status', cell: (r: Row) => <Badge status={r.status}>{ROTULO[r.status]}</Badge> },
+            { key: 'valor', header: 'Valor', sortKey: 'valor', align: 'end', cell: (r: Row) => `R$ ${r.valor.toLocaleString('pt-BR')}` },
+          ]}
+        />
+      </Card>
+    )
+  },
+}

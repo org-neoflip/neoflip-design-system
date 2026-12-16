@@ -1,0 +1,23 @@
+/* Drawer do design system NeoFlip: folha lateral de detalhe. */
+.nf-drawer__backdrop { position: fixed; inset: 0; background: var(--nf-scrim); z-index: 1200; animation: nf-fade-in var(--nf-t-fast) var(--nf-ease); }
+@keyframes nf-fade-in { from { opacity: 0; } }
+.nf-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1201;
+  display: flex; flex-direction: column; box-sizing: border-box;
+  width: min(calc(var(--nf-s12) * 9), 100vw);
+  background: var(--nf-surface); color: var(--nf-text);
+  border-left: 1px solid var(--nf-border-subtle);
+  box-shadow: var(--nf-shadow-lg);
+  animation: nf-drawer-in var(--nf-t-base) var(--nf-ease);
+}
+.nf-drawer[data-size='lg'] { width: min(calc(var(--nf-s12) * 13), 100vw); }
+@keyframes nf-drawer-in { from { transform: translateX(100%); } }
+.nf-drawer__head { display: flex; align-items: center; justify-content: space-between; gap: var(--nf-s3); padding: var(--nf-s4) var(--nf-s5); border-bottom: 1px solid var(--nf-border-subtle); }
+.nf-drawer__title { margin: 0; font: 700 var(--nf-fs-16) / 1.3 var(--nf-font-display); }
+.nf-drawer__close { display: grid; place-items: center; width: var(--nf-size-control-sm); height: var(--nf-size-control-sm); border: 0; border-radius: var(--nf-r-md); background: transparent; color: var(--nf-text2); cursor: pointer; }
+.nf-drawer__close:hover { background: var(--nf-surface2); color: var(--nf-text); }
+.nf-drawer__close:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+.nf-drawer__desc { margin: 0; padding: var(--nf-s3) var(--nf-s5) 0; color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); }
+.nf-drawer__body { flex: 1; overflow-y: auto; padding: var(--nf-s5); }
+.nf-drawer__foot { padding: var(--nf-s4) var(--nf-s5); border-top: 1px solid var(--nf-border-subtle); display: flex; justify-content: flex-end; gap: var(--nf-s3); }
+@media (prefers-reduced-motion: reduce) { .nf-drawer, .nf-drawer__backdrop { animation: none; } }

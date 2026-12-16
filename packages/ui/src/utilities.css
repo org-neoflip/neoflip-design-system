@@ -1,0 +1,31 @@
+/* Utilitarios de composicao do design system NeoFlip (regras 8-11 da norma). */
+
+/* Entrada escalonada: aplique nf-rise no item e defina --i (0,1,2...) no estilo inline. */
+@keyframes nf-rise-in {
+  from { opacity: 0; transform: translateY(var(--nf-s3)); }
+  to { opacity: 1; transform: none; }
+}
+.nf-rise { animation: nf-rise-in var(--nf-t-slow) var(--nf-ease) both; animation-delay: calc(var(--i, 0) * var(--nf-t-fast) / 4); }
+
+/* Vidro: camadas flutuantes e navegacao (regra 5 da norma). Fallback opaco automatico em prefers-reduced-transparency. */
+.nf-glass {
+  background: var(--nf-glass-bg);
+  -webkit-backdrop-filter: blur(var(--nf-s3));
+  backdrop-filter: blur(var(--nf-s3));
+  border: 1px solid var(--nf-glass-border);
+}
+
+/* Hero de pagina ou momento de marca: pano de fundo decorativo, nunca atras de texto corrido longo. */
+.nf-hero { background: var(--nf-gradient-hero), var(--nf-surface); border-radius: var(--nf-r-xl); }
+.nf-hero--brand { background: var(--nf-gradient-brand); color: var(--nf-on-primary); }
+
+/* Brilho de assinatura: em elementos-chave (indicador saudavel, KPI destaque). */
+.nf-glow-accent { box-shadow: var(--nf-glow-accent); }
+.nf-glow-primary { box-shadow: var(--nf-glow-primary); }
+
+/* Numeros de dados: alinhamento tabular (regra 11). */
+.nf-num { font-feature-settings: 'tnum' 1, 'lnum' 1; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-rise { animation: none; }
+}

@@ -21,8 +21,8 @@
 .nf-btn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-btn svg { flex: none; }
 
-.nf-btn[data-variant='primary'] { background: var(--nf-primary); color: var(--nf-on-primary); }
-.nf-btn[data-variant='primary']:hover { background: var(--nf-primary-hover); }
+.nf-btn[data-variant='primary'] { background: var(--nf-gradient-primary); color: var(--nf-on-primary); }
+.nf-btn[data-variant='primary']:hover { filter: brightness(0.92); }
 .nf-btn[data-variant='secondary'] { background: var(--nf-surface); color: var(--nf-text); border-color: var(--nf-border); }
 .nf-btn[data-variant='secondary']:hover { background: var(--nf-surface2); }
 .nf-btn[data-variant='ghost'] { background: transparent; color: var(--nf-primary-text); }
