@@ -60,36 +60,59 @@ describe('DataTable', () => {
 })
 
 describe('Pagination', () => {
-  it('mostra o intervalo e desabilita anterior na primeira página', () => {
-    render(<Pagination page={1} pageSize={25} total={120} onPageChange={() => {}} />)
-    expect(screen.getByText('1–25 de 120')).toBeInTheDocument()
+  it('mostra o intervalo em registros e desabilita anterior na primeira página', () => {
+    render(<Pagination page={1} pageSize={50} total={220} onPageChange={() => {}} />)
+    expect(screen.getByText('1–50 de 220 registros')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Página anterior' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Primeira página' })).toBeDisabled()
   })
 
-  it('última página: intervalo parcial e próxima desabilitada', () => {
-    render(<Pagination page={5} pageSize={25} total={120} onPageChange={() => {}} />)
-    expect(screen.getByText('101–120 de 120')).toBeInTheDocument()
+  it('mostra a posição atual ("Página 2 de 5") com aria-current', () => {
+    render(<Pagination page={2} pageSize={50} total={220} onPageChange={() => {}} />)
+    expect(screen.getByText('Página 2 de 5')).toBeInTheDocument()
+  })
+
+  it('última página: intervalo parcial e próxima/última desabilitadas', () => {
+    render(<Pagination page={5} pageSize={50} total={220} onPageChange={() => {}} />)
+    expect(screen.getByText('201–220 de 220 registros')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Próxima página' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Última página' })).toBeDisabled()
   })
 
-  it('vazio mostra 0–0 de 0', () => {
-    render(<Pagination page={1} pageSize={25} total={0} onPageChange={() => {}} />)
-    expect(screen.getByText('0–0 de 0')).toBeInTheDocument()
+  it('some quando cabe tudo numa página (regra 20)', () => {
+    const { container } = render(<Pagination page={1} pageSize={50} total={30} onPageChange={() => {}} />)
+    expect(container).toBeEmptyDOMElement()
   })
 
-  it('navega e troca o tamanho da página', async () => {
+  it('some quando não há registros', () => {
+    const { container } = render(<Pagination page={1} pageSize={50} total={0} onPageChange={() => {}} />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('seletor oferece só 50, 100 e 150 por padrão (regra 20)', async () => {
+    render(<Pagination page={1} pageSize={50} total={400} onPageChange={() => {}} onPageSizeChange={() => {}} />)
+    await userEvent.click(screen.getByRole('combobox', { name: 'por página' }))
+    const opts = await screen.findAllByRole('option')
+    expect(opts.map((o) => o.textContent)).toEqual(['50', '100', '150'])
+  })
+
+  it('navega primeira/anterior/próxima/última e troca o tamanho da página', async () => {
     const onPage = vi.fn()
     const onSize = vi.fn()
-    render(<Pagination page={2} pageSize={25} total={120} onPageChange={onPage} onPageSizeChange={onSize} />)
+    render(<Pagination page={3} pageSize={50} total={400} onPageChange={onPage} onPageSizeChange={onSize} />)
     await userEvent.click(screen.getByRole('button', { name: 'Próxima página' }))
-    expect(onPage).toHaveBeenCalledWith(3)
-    await userEvent.click(screen.getByRole('combobox', { name: 'Linhas por página' }))
-    await userEvent.click(await screen.findByRole('option', { name: '50' }))
-    expect(onSize).toHaveBeenCalledWith(50)
+    expect(onPage).toHaveBeenCalledWith(4)
+    await userEvent.click(screen.getByRole('button', { name: 'Primeira página' }))
+    expect(onPage).toHaveBeenCalledWith(1)
+    await userEvent.click(screen.getByRole('button', { name: 'Última página' }))
+    expect(onPage).toHaveBeenCalledWith(8)
+    await userEvent.click(screen.getByRole('combobox', { name: 'por página' }))
+    await userEvent.click(await screen.findByRole('option', { name: '100' }))
+    expect(onSize).toHaveBeenCalledWith(100)
   })
 
   it('sem violações de acessibilidade (axe)', async () => {
-    const { container } = render(<Pagination page={2} pageSize={25} total={120} onPageChange={() => {}} onPageSizeChange={() => {}} />)
+    const { container } = render(<Pagination page={2} pageSize={50} total={220} onPageChange={() => {}} onPageSizeChange={() => {}} />)
     expect(await axe(container)).toHaveNoViolations()
   })
 })

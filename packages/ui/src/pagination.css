@@ -18,3 +18,4 @@
 .nf-pagination__btn:hover:not(:disabled) { background: var(--nf-surface2); }
 .nf-pagination__btn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-pagination__btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.nf-pagination__page { font: 600 var(--nf-fs-13) / 1.4 var(--nf-font); color: var(--nf-text); white-space: nowrap; }
