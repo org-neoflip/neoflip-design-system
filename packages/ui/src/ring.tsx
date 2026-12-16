@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 
 export interface RingProps {
   /** 0 a 100. */
@@ -16,13 +16,21 @@ export function Ring({ value, label, size = 96, children, tone = 'accent' }: Rin
   const clamped = Math.max(0, Math.min(100, value))
   const r = 42
   const c = 2 * Math.PI * r
+  const gid = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <div className="nf-ring" data-tone={tone} role="img" aria-label={`${label}: ${Math.round(clamped)}%`} style={{ width: size, height: size }}>
       <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" className="nf-ring__grad-start" />
+            <stop offset="100%" className="nf-ring__grad-end" />
+          </linearGradient>
+        </defs>
         <circle className="nf-ring__track" cx="50" cy="50" r={r} />
         <circle
           className="nf-ring__fill"
           cx="50" cy="50" r={r}
+          stroke={`url(#${gid})`}
           strokeDasharray={c}
           strokeDashoffset={c - (c * clamped) / 100}
         />
@@ -40,10 +48,14 @@ export interface QuotaMeterProps {
   total: number
   /** Texto de apoio (ex.: "renova em 12 dias"). */
   sub?: ReactNode
+  /** Com ajuste, mostra os botões +/− à direita (ex.: simulador de consumo). delta = +1 ou −1. */
+  onAdjust?: (delta: 1 | -1) => void
+  /** Unidade para o nome acessível dos botões (ex.: "contas"). */
+  unit?: string
 }
 
 /** Medidor de cota: anel + números tabulares. Tons por limiar: ok ate 70%, warn ate 90%, err acima. */
-export function QuotaMeter({ label, used, total, sub }: QuotaMeterProps) {
+export function QuotaMeter({ label, used, total, sub, onAdjust, unit }: QuotaMeterProps) {
   const pct = total > 0 ? (used / total) * 100 : 0
   const tone = pct > 90 ? 'err' : pct > 70 ? 'warn' : 'ok'
   return (
@@ -58,6 +70,21 @@ export function QuotaMeter({ label, used, total, sub }: QuotaMeterProps) {
         </span>
         {sub ? <span className="nf-quota__sub">{sub}</span> : null}
       </div>
+      {onAdjust ? (
+        <span className="nf-quota__stepper">
+          {([['−', -1], ['+', 1]] as const).map(([sign, delta]) => (
+            <button
+              key={sign}
+              type="button"
+              className="nf-quota__step"
+              aria-label={`${delta === 1 ? 'Aumentar' : 'Diminuir'} ${label}${unit ? ` (${unit})` : ''}`}
+              onClick={() => onAdjust(delta)}
+            >
+              {sign}
+            </button>
+          ))}
+        </span>
+      ) : null}
     </div>
   )
 }

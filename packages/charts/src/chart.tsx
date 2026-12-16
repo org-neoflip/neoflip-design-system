@@ -194,6 +194,29 @@ export interface ChartAnnotation {
   dashed?: boolean
 }
 
+
+/** Gradiente de barra do design system: cor da série cheia na base e dissolvendo na ponta.
+ *  Empilhado e colorBy seguem chapados (o degradê por segmento/célula vira ruído visual). */
+export function BarGradientDefs({ id, colors, horizontal }: { id: string; colors: string[]; horizontal?: boolean }) {
+  return (
+    <defs>
+      {colors.map((c, i) => (
+        <linearGradient key={i} id={`${id}-${i}`} x1="0" y1="0" x2={horizontal ? '1' : '0'} y2={horizontal ? '0' : '1'}>
+          <stop offset="0%" style={{ stopColor: c, stopOpacity: 1 }} />
+          <stop offset="100%" style={{ stopColor: c, stopOpacity: 0.45 }} />
+        </linearGradient>
+      ))}
+    </defs>
+  )
+}
+
+/** Índice da cor na lista de cores únicas → id do degradê. Cores repetidas dividem o mesmo degradê. */
+export function gradientColorMap(colors: string[]): Map<string, number> {
+  const map = new Map<string, number>()
+  for (const c of colors) if (!map.has(c)) map.set(c, map.size)
+  return map
+}
+
 export interface BarChartProps extends ChartBaseProps {
   /** 'columns' (colunas, padrão) ou 'rows' (barras horizontais, bom para rankings e rótulos longos). */
   orientation?: 'columns' | 'rows'
@@ -204,16 +227,25 @@ export interface BarChartProps extends ChartBaseProps {
   categoryWidth?: number
   /** Cor por linha de dados (série única), ex.: nível de risco. Cor nunca é a única pista: use junto com o rótulo da categoria. */
   colorBy?: (row: Record<string, unknown>) => string | undefined
+  /** Preenchimento em degradê da cor da série (padrão true; não se aplica a empilhado nem a colorBy). */
+  gradient?: boolean
 }
 
 export function BarChart(p: BarChartProps) {
-  const { data, xKey, series, orientation = 'columns', stacked, showValues, categoryWidth = 112, colorBy, formatValue, formatX, annotations } = p
+  const { data, xKey, series, orientation = 'columns', stacked, showValues, categoryWidth = 112, colorBy, gradient = true, formatValue, formatX, annotations } = p
   const rows = orientation === 'rows'
   const reduced = useReducedMotion()
+  const gradId = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const seriesColors = series.map((s, i) => color(s, i))
+  const cellColors = colorBy ? data.map((row) => colorBy(row) ?? seriesColors[0]) : []
+  const useGrad = gradient && !stacked
+  const gradColors = useGrad ? (colorBy ? [...new Set(cellColors)] : seriesColors) : []
+  const gradIndex = gradientColorMap(gradColors)
   const { hidden, toggle } = useSeriesVisibility()
   return (
     <Frame {...p} showLegend={showLegend(p)} hiddenKeys={hidden} onToggleSeries={toggle}>
       <RBarChart data={data} layout={rows ? 'vertical' : 'horizontal'} accessibilityLayer={false} margin={{ top: 12, right: showValues ? 32 : 8, left: 0, bottom: 0 }}>
+        {useGrad ? <BarGradientDefs id={gradId} colors={gradColors} horizontal={rows} /> : null}
         <CartesianGrid vertical={rows} horizontal={!rows} />
         {rows ? (
           <>
@@ -229,8 +261,8 @@ export function BarChart(p: BarChartProps) {
         <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} cursor={{ fill: 'var(--nf-surface2)' }} />
         <Annotations items={annotations} />
         {series.map((s, i) => (
-          <Bar key={s.key} dataKey={s.key} name={s.label} fill={color(s, i)} stackId={stacked ? 's' : undefined} radius={stacked ? 0 : 4} hide={hidden.has(s.key)} isAnimationActive={!reduced}>
-            {colorBy ? data.map((row, j) => <Cell key={j} fill={colorBy(row) ?? color(s, i)} />) : null}
+          <Bar key={s.key} dataKey={s.key} name={s.label} fill={useGrad ? `url(#${gradId}-${i})` : color(s, i)} stackId={stacked ? 's' : undefined} radius={stacked ? 0 : 6} hide={hidden.has(s.key)} isAnimationActive={!reduced}>
+            {colorBy ? data.map((row, j) => { const cc = cellColors[j]; return <Cell key={j} fill={useGrad ? `url(#${gradId}-${gradIndex.get(cc)})` : cc} /> }) : null}
             {showValues ? <LabelList dataKey={s.key} position={rows ? 'right' : 'top'} formatter={(v: unknown) => (formatValue ? formatValue(asNum(v)) : String(v))} /> : null}
           </Bar>
         ))}
@@ -263,9 +295,12 @@ export function ComboChart(p: ComboChartProps) {
   const { hidden, toggle } = useSeriesVisibility()
   const dash = (s: ComboSeries) => (s.dashed ? '5 4' : undefined)
   const auto = yDomain === 'auto' && !series.some((s) => (s.type ?? 'bar') === 'bar')
+  const comboGradId = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const comboColors = series.map((s, i) => color(s, i))
   return (
     <Frame {...p} showLegend={showLegend(p)} hiddenKeys={hidden} onToggleSeries={toggle}>
       <RComposedChart data={data} accessibilityLayer={false} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>
+        <BarGradientDefs id={comboGradId} colors={comboColors} />
         <CartesianGrid vertical={false} />
         <XAxis dataKey={xKey} tickFormatter={formatX} {...AXIS} />
         <YAxis tickFormatter={formatValue} width={96} allowDecimals={false} domain={auto ? ['auto', 'auto'] : undefined} {...AXIS} axisLine={false} />
@@ -278,7 +313,7 @@ export function ComboChart(p: ComboChartProps) {
           if (s.type === 'area') return <Area {...common} key={s.key} type="monotone" stroke={c} strokeWidth={2} strokeDasharray={dash(s)} fill={c} fillOpacity={0.15} dot={s.dots ? { r: 3 } : false} />
           if (s.type === 'range') return <Area {...common} key={s.key} type="monotone" stroke="none" fill={c} fillOpacity={0.16} />
           return (
-            <Bar {...common} key={s.key} fill={c} radius={[4, 4, 0, 0]}>
+            <Bar {...common} key={s.key} fill={s.colorBy ? c : `url(#${comboGradId}-${i})`} radius={[6, 6, 0, 0]}>
               {s.colorBy ? data.map((row, j) => <Cell key={j} fill={s.colorBy!(row) ?? c} />) : null}
             </Bar>
           )
@@ -374,6 +409,11 @@ export function DonutChart(p: DonutChartProps) {
   const fill = (row: Record<string, unknown>, i: number) => colorBy?.(row) ?? color(series[0], i)
   const pct = (v: number) => `${Math.round((v / total) * 100)}%`
   const frameData = total > 0 ? data : []
+  const donutGid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const sliceColors = rows.map((r, i) => fill(r, i))
+  const sliceUnique = [...new Set(sliceColors)]
+  const sliceIndex = gradientColorMap(sliceUnique)
+  const donutFill = (c: string, _r: Record<string, unknown>, _i: number) => `url(#${donutGid}-${sliceIndex.get(c)})`
   return (
     <Frame label={label} data={frameData} xKey={nameKey} xLabel={nameLabel} series={series} height={height} formatValue={fv} emptyText={emptyText} className={className}
       showLegend={false}
@@ -396,9 +436,17 @@ export function DonutChart(p: DonutChartProps) {
       ) : null}
     >
       <RPieChart accessibilityLayer={false}>
+        <defs>
+          {sliceUnique.map((c) => (
+            <linearGradient key={c} id={`${donutGid}-${sliceIndex.get(c)}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" style={{ stopColor: c, stopOpacity: 0.72 }} />
+              <stop offset="100%" style={{ stopColor: c, stopOpacity: 1 }} />
+            </linearGradient>
+          ))}
+        </defs>
         <Tooltip content={<DonutTip fv={fv} total={total} />} />
         <Pie data={rows} dataKey={valueKey} nameKey={nameKey} innerRadius="62%" outerRadius="92%" paddingAngle={rows.length > 1 ? 2 : 0} stroke="var(--nf-surface)" strokeWidth={2} isAnimationActive={false}>
-          {rows.map((r, i) => <Cell key={String(r[nameKey])} fill={fill(r, i)} />)}
+          {rows.map((r, i) => <Cell key={String(r[nameKey])} fill={donutFill(fill(r, i), r, i)} />)}
         </Pie>
       </RPieChart>
     </Frame>

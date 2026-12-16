@@ -1,0 +1,90 @@
+/* Tela de login em duas colunas — padrão visual do wireframe NeoFlip ONE, em tokens. */
+.nf-login { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; background: var(--nf-bg); }
+
+@keyframes nf-login-shift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes nf-login-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.nf-login__brand {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--nf-s8) * 2);
+  color: var(--nf-on-dark-muted);
+  background: var(--nf-gradient-hero-dark);
+  background-size: 200% 200%;
+  animation: nf-login-shift 14s ease-in-out infinite alternate;
+}
+.nf-login__blob { position: absolute; border-radius: 50%; pointer-events: none; }
+.nf-login__blob--violet { width: calc(var(--nf-s5) * 19); height: calc(var(--nf-s5) * 19); right: -120px; top: -100px; background: radial-gradient(circle, var(--nf-brand-violet), transparent 70%); opacity: 0.5; }
+.nf-login__blob--teal { width: calc(var(--nf-s10) * 8); height: calc(var(--nf-s10) * 8); left: -100px; bottom: -80px; background: radial-gradient(circle, var(--nf-accent), transparent 70%); opacity: 0.35; }
+
+.nf-login__logo { position: relative; margin-bottom: var(--nf-s5); }
+.nf-login__headline {
+  position: relative;
+  margin: 0 0 var(--nf-s3);
+  max-width: calc(var(--nf-s10) * 13);
+  font: 800 var(--nf-fs-40) / 1.12 var(--nf-font-display);
+  letter-spacing: -0.02em;
+  color: var(--nf-on-dark);
+}
+.nf-login__accent {
+  background: var(--nf-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nf-login__sub { position: relative; margin: 0 0 var(--nf-s6); max-width: calc(var(--nf-s2) * 59); font: 400 var(--nf-fs-16) / 1.6 var(--nf-font); }
+.nf-login__showcase {
+  position: relative;
+  max-width: calc(var(--nf-s10) * 10);
+  padding: var(--nf-s4);
+  border-radius: var(--nf-r-xl);
+  background: var(--nf-on-dark-surface);
+  border: 1px solid var(--nf-on-dark-border);
+  backdrop-filter: blur(var(--nf-s4));
+  -webkit-backdrop-filter: blur(var(--nf-s4));
+  animation: nf-login-float 6s ease-in-out infinite;
+}
+.nf-login__bullets {
+  position: relative;
+  list-style: none;
+  margin: var(--nf-s6) 0 0;
+  padding: 0;
+  display: flex;
+  gap: var(--nf-s5);
+  flex-wrap: wrap;
+  font: 600 var(--nf-fs-13) / 1 var(--nf-font);
+  color: var(--nf-on-dark);
+}
+.nf-login__bullet-mark { color: var(--nf-accent); }
+
+.nf-login__main { display: grid; place-items: center; padding: var(--nf-s6); }
+.nf-login__card {
+  width: 100%;
+  max-width: calc(var(--nf-s10) * 10);
+  display: grid;
+  gap: var(--nf-s4);
+  padding: var(--nf-s6);
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border-subtle);
+  border-radius: var(--nf-r-xl);
+  box-shadow: var(--nf-shadow-lg);
+}
+
+@media (max-width: 56.25em) {
+  .nf-login { grid-template-columns: 1fr; }
+  .nf-login__brand { padding: var(--nf-s6); min-height: calc(var(--nf-s5) * 11); }
+  .nf-login__showcase, .nf-login__bullets { display: none; }
+  .nf-login__headline { font-size: var(--nf-fs-28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-login__brand, .nf-login__showcase { animation: none; }
+}

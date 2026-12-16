@@ -25,6 +25,27 @@ type S = StoryObj
 export const ColunasAgrupadas: S = {
   render: () => <BarChart label="Receita e custo por mês" data={MESES} xKey="mes" xLabel="Mês" series={SERIES} formatValue={brl} />,
 }
+export const ColunasPorCategoria = {
+  name: 'Colunas com cor por categoria (estilo do wireframe)',
+  render: () => (
+    <BarChart
+      label="Custo por ambiente (R$ mil)"
+      data={[
+        { ambiente: 'Prod', custo: 148 },
+        { ambiente: 'Homol', custo: 62 },
+        { ambiente: 'Dev', custo: 41 },
+        { ambiente: 'Dados', custo: 33 },
+      ]}
+      xKey="ambiente"
+      xLabel="Ambiente"
+      series={[{ key: 'custo', label: 'Custo' }]}
+      showValues
+      colorBy={(r) => `var(--nf-chart-${(['Prod', 'Homol', 'Dev', 'Dados'].indexOf(r.ambiente as string) % 10) + 1})`}
+      formatValue={(n) => String(n)}
+    />
+  ),
+}
+
 export const ColunasEmpilhadas: S = {
   render: () => <BarChart label="Receita e custo empilhados" data={MESES} xKey="mes" xLabel="Mês" series={SERIES} stacked formatValue={brl} />,
 }

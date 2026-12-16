@@ -6,7 +6,9 @@
 .nf-ring[data-tone='info'] { --nf-ring-color: var(--nf-info); }
 .nf-ring[data-tone='neutral'] { --nf-ring-color: var(--nf-text2); }
 .nf-ring__track { fill: none; stroke: var(--nf-surface2); stroke-width: 10; }
-.nf-ring__fill { fill: none; stroke: var(--nf-ring-color); stroke-width: 10; stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset var(--nf-t-slow) var(--nf-ease); }
+.nf-ring__grad-start { stop-color: var(--nf-ring-color); stop-opacity: 0.55; }
+.nf-ring__grad-end { stop-color: var(--nf-ring-color); }
+.nf-ring__fill { fill: none; stroke-width: 10; stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset var(--nf-t-slow) var(--nf-ease); }
 .nf-ring__center { position: absolute; inset: 0; display: grid; place-items: center; font: 700 var(--nf-fs-13) / 1 var(--nf-font-display); font-variant-numeric: tabular-nums; }
 .nf-quota { display: flex; align-items: center; gap: var(--nf-s4); }
 .nf-quota__info { display: grid; gap: var(--nf-s1); }
@@ -15,3 +17,18 @@
 .nf-quota__pct { font-size: var(--nf-fs-12); }
 .nf-quota__sub { color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
 @media (prefers-reduced-motion: reduce) { .nf-ring__fill { transition: none; } }
+
+/* Botões +/− do medidor de cota (simulador). */
+.nf-quota__stepper { display: grid; gap: var(--nf-s1); margin-left: auto; }
+.nf-quota__step {
+  width: calc(var(--nf-s4) + var(--nf-s3));
+  height: calc(var(--nf-s4) + var(--nf-s3));
+  border: 1px solid var(--nf-border-subtle);
+  border-radius: calc(var(--nf-s2) + var(--nf-s1) - 3px);
+  background: var(--nf-surface);
+  color: var(--nf-text);
+  cursor: pointer;
+  font: 800 var(--nf-fs-13) / 1 var(--nf-font);
+}
+.nf-quota__step:hover { border-color: var(--nf-border); background: var(--nf-surface2); }
+.nf-quota__step:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }

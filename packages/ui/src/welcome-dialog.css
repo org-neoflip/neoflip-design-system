@@ -1,0 +1,70 @@
+/* Passeio de boas-vindas — padrão do wireframe: cartão sobre véu com blur, selo e ação em degradê. */
+.nf-welcome__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  background: var(--nf-scrim);
+  backdrop-filter: blur(var(--nf-s1));
+  -webkit-backdrop-filter: blur(var(--nf-s1));
+}
+.nf-welcome {
+  width: calc(var(--nf-s5) * 21);
+  max-width: 92vw;
+  padding: var(--nf-s6);
+  border-radius: var(--nf-r-xl);
+  background: var(--nf-surface);
+  color: var(--nf-text);
+  box-shadow: var(--nf-shadow-lg);
+  text-align: center;
+  outline: none;
+}
+.nf-welcome:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+.nf-welcome__badge {
+  display: grid;
+  place-items: center;
+  width: calc(var(--nf-s8) * 2);
+  height: calc(var(--nf-s8) * 2);
+  margin: 0 auto var(--nf-s4);
+  border-radius: var(--nf-r-xl);
+  background: var(--nf-gradient-action);
+  color: var(--nf-on-dark);
+  box-shadow: var(--nf-glow-primary);
+}
+.nf-welcome__badge svg { width: calc(var(--nf-s1) * 7); height: calc(var(--nf-s1) * 7); }
+.nf-welcome__title { margin: 0; font: 800 var(--nf-fs-20) / 1.2 var(--nf-font-display); letter-spacing: -0.01em; }
+.nf-welcome__body { margin: var(--nf-s2) 0 var(--nf-s5); color: var(--nf-text2); font: 400 var(--nf-fs-14) / 1.6 var(--nf-font); }
+.nf-welcome__dots { display: flex; justify-content: center; gap: var(--nf-s2); margin-bottom: var(--nf-s5); }
+.nf-welcome__dot {
+  width: var(--nf-s2);
+  height: var(--nf-s2);
+  border-radius: var(--nf-r-full);
+  background: var(--nf-border-subtle);
+  transition: width var(--nf-t-base) var(--nf-ease), background var(--nf-t-base) var(--nf-ease);
+}
+.nf-welcome__dot[data-active] { width: var(--nf-s6); background: var(--nf-brand-violet); }
+.nf-welcome__actions { display: flex; justify-content: space-between; align-items: center; }
+.nf-welcome__skip {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: var(--nf-s2);
+  color: var(--nf-text-muted);
+  font: 600 var(--nf-fs-13) / 1 var(--nf-font);
+}
+.nf-welcome__skip:hover { color: var(--nf-text); }
+.nf-welcome__next {
+  padding: var(--nf-s3) var(--nf-s5);
+  border: 0;
+  border-radius: var(--nf-r-full);
+  cursor: pointer;
+  background: var(--nf-gradient-action);
+  color: var(--nf-on-dark);
+  font: 700 var(--nf-fs-13) / 1 var(--nf-font);
+  box-shadow: var(--nf-glow-primary);
+  transition: filter var(--nf-t-fast) var(--nf-ease);
+}
+.nf-welcome__next:hover { filter: brightness(1.08); }
+.nf-welcome__skip:focus-visible, .nf-welcome__next:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .nf-welcome__dot { transition: none; } }

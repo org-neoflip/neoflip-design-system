@@ -63,6 +63,10 @@ export interface SidebarProps {
    */
   mobileOpen?: boolean
   onMobileOpenChange?: (open: boolean) => void
+  /** Campo de busca no topo do menu (filtra os itens pelo nome). Na gaveta mobile sempre aparece. */
+  searchable?: boolean
+  searchLabel?: string
+  searchPlaceholder?: string
 }
 
 function SidebarBranch({ item }: { item: SidebarItem }) {
@@ -116,12 +120,17 @@ export function Sidebar({
   labels = DEFAULT_SIDEBAR_LABELS,
   mobileOpen = false,
   onMobileOpenChange,
+  searchable = false,
+  searchLabel = 'Buscar no menu',
+  searchPlaceholder = 'Buscar no menu…',
 }: SidebarProps) {
   const toggleLabel = collapsed ? labels.expand : labels.collapse
   const Toggle = collapsed ? IndentIncrease : IndentDecrease
   const asideRef = useRef<HTMLElement>(null)
 
   const closeMobile = () => onMobileOpenChange?.(false)
+  const [query, setQuery] = useState('')
+  const matchesQuery = (label: string) => label.toLowerCase().includes(query.trim().toLowerCase())
   // Navegar pela gaveta fecha ela: embrulha o onSelect de cada item e subitem.
   const wrapSelect =
     (fn?: (event: MouseEvent<HTMLAnchorElement>) => void) =>
@@ -129,14 +138,18 @@ export function Sidebar({
       fn?.(event)
       if (!event.defaultPrevented || mobileOpen) closeMobile()
     }
-  const mobileGroups: SidebarGroup[] = groups.map((g) => ({
-    ...g,
-    items: g.items.map((it) => ({
-      ...it,
-      onSelect: wrapSelect(it.onSelect),
-      children: it.children?.map((c) => ({ ...c, onSelect: wrapSelect(c.onSelect) })),
-    })),
-  }))
+  const mobileGroups: SidebarGroup[] = groups
+    .map((g) => ({
+      ...g,
+      items: g.items
+        .map((it) => ({
+          ...it,
+          onSelect: wrapSelect(it.onSelect),
+          children: it.children?.map((c) => ({ ...c, onSelect: wrapSelect(c.onSelect) })),
+        }))
+        .filter((it) => !query.trim() || matchesQuery(it.label) || it.children?.some((c) => matchesQuery(c.label))),
+    }))
+    .filter((g) => g.items.length > 0)
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -172,6 +185,17 @@ export function Sidebar({
           <Toggle size={18} aria-hidden="true" />
         </button>
       </div>
+      {(searchable || mobileOpen) && !collapsed ? (
+        <div className="nf-sidebar__search">
+          <input
+            type="search"
+            aria-label={searchLabel}
+            placeholder={searchPlaceholder}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+      ) : null}
       <nav className="nf-sidebar__nav" aria-label={labels.nav}>
         {mobileGroups.map((g) => (
           <ul key={g.key} className="nf-sidebar__group" aria-label={g.label}>

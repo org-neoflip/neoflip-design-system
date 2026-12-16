@@ -9,8 +9,9 @@
   border-radius: var(--nf-r-lg);
   background: var(--nf-surface);
   color: var(--nf-text);
+  box-shadow: var(--nf-shadow-sm);
 }
-.nf-kpi::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--nf-s1); background: var(--nf-kpi-bar); }
+.nf-kpi::before { content: ''; position: absolute; inset: 0 0 auto 0; height: var(--nf-s1); background: var(--nf-kpi-bar); }
 .nf-kpi[data-tone='ok'] { --nf-kpi-bar: var(--nf-ok); }
 .nf-kpi[data-tone='warn'] { --nf-kpi-bar: var(--nf-warn); }
 .nf-kpi[data-tone='err'] { --nf-kpi-bar: var(--nf-err); }

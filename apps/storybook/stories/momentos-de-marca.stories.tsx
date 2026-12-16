@@ -1,0 +1,91 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { Rocket, Search, SlidersHorizontal, LayoutGrid } from 'lucide-react'
+import { Button, FormField, HeroBanner, Input, LoginScreen, WelcomeDialog } from '@org-neoflip/ui'
+import { Sparkline } from '@org-neoflip/charts'
+
+const meta: Meta = { title: 'Momentos de marca (wireframe)' }
+export default meta
+type Story = StoryObj
+
+export const Login: Story = {
+  name: 'Tela de login (LoginScreen)',
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <LoginScreen
+      logo={<span style={{ font: '800 var(--nf-fs-20) var(--nf-font-display)', color: 'var(--nf-on-dark)' }}>NeoFlip◆</span>}
+      headline="Todo o ecossistema NeoFlip no"
+      headlineAccent="NeoFlip ONE."
+      sub="FlipOps, FlipGuard e FlipMine como workspaces dentro de uma plataforma única — com licenças, auditoria e acessos sob controle."
+      bullets={['SSO unificado', 'Licenças transparentes', 'LGPD by design']}
+      showcase={
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', font: '600 var(--nf-fs-12) var(--nf-font)', color: 'var(--nf-on-dark-muted)' }}>
+            <span>Economia potencial · FlipOps</span>
+            <span style={{ color: 'var(--nf-accent)' }}>▲ 12,4%</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 8 }}>
+            <b style={{ font: '800 var(--nf-fs-28) var(--nf-font-display)', color: 'var(--nf-on-dark)' }}>R$ 41,9 mil</b>
+            <Sparkline data={[3, 5, 4, 7, 6, 9, 8, 12]} label="Tendência de economia" />
+          </div>
+        </div>
+      }
+    >
+      <div>
+        <h1 style={{ margin: 0, font: '800 var(--nf-fs-28) var(--nf-font-display)' }}>Bem-vindo de volta</h1>
+        <p style={{ margin: 'var(--nf-s2) 0 0', color: 'var(--nf-text-muted)', fontSize: 'var(--nf-fs-14)' }}>
+          Você entrará em <b style={{ color: 'var(--nf-text)' }}>Empresa Alpha — Produção</b>, sua organização padrão.
+        </p>
+      </div>
+      <FormField label="E-mail" required><Input type="email" defaultValue="ana@empresa-alpha.com" /></FormField>
+      <FormField label="Senha" required><Input type="password" defaultValue="demo1234" /></FormField>
+      <Button variant="primary" size="lg" style={{ width: '100%' }}>Entrar</Button>
+      <button type="button" style={{ border: 0, background: 'none', cursor: 'pointer', color: 'var(--nf-text-muted)', font: '500 var(--nf-fs-12) var(--nf-font)' }}>Esqueci minha senha</button>
+      <button type="button" style={{ border: 0, background: 'none', cursor: 'pointer', color: 'var(--nf-primary-text)', font: '600 var(--nf-fs-13) var(--nf-font)' }}>Entrar com SSO corporativo</button>
+      <p style={{ margin: 0, textAlign: 'center', color: 'var(--nf-text-muted)', font: '400 var(--nf-fs-12) / 1.5 var(--nf-font)' }}>
+        Troque de organização a qualquer momento pelo topo da plataforma.
+      </p>
+    </LoginScreen>
+  ),
+}
+
+export const BoasVindas: Story = {
+  name: 'Passeio de boas-vindas (WelcomeDialog)',
+  render: function Demo() {
+    const [open, setOpen] = useState(true)
+    return (
+      <div style={{ padding: 24 }}>
+        <Button onClick={() => setOpen(true)}>Reabrir o passeio</Button>
+        <WelcomeDialog
+          open={open}
+          onClose={() => setOpen(false)}
+          steps={[
+            { icon: <Rocket aria-hidden="true" />, title: 'Bem-vinda ao NeoFlip ONE', body: 'Seus produtos, licenças e acessos em um só lugar. Vamos fazer um passeio de 30 segundos.' },
+            { icon: <LayoutGrid aria-hidden="true" />, title: 'Hub e workspaces', body: 'No Hub você abre cada produto licenciado como um workspace — sem novo login.' },
+            { icon: <Search aria-hidden="true" />, title: 'Busca em tudo: Ctrl K', body: 'Pule para qualquer tela, produto, pessoa ou ação digitando. Funciona de qualquer lugar.' },
+            { icon: <SlidersHorizontal aria-hidden="true" />, title: 'Troque de organização', body: 'Use o seletor no topo e monte a sua própria visão nos workspaces.' },
+          ]}
+        />
+      </div>
+    )
+  },
+}
+
+export const FaixaDeBoasVindas: Story = {
+  name: 'HeroBanner (página inicial)',
+  render: function Demo() {
+    const [q, setQ] = useState('')
+    const [cat, setCat] = useState('Todos')
+    return (
+      <div style={{ padding: 24, maxWidth: 1100 }}>
+        <HeroBanner
+          title="Bem-vinda ao NeoFlip ONE, Ana 👋"
+          sub={<>Conta <b>2 de 3 produtos ativos</b> · próxima renovação em <b>Dez/2026</b></>}
+          action={<Button variant="secondary">Ver Licenças & Consumo →</Button>}
+          search={{ value: q, onChange: setQ, placeholder: 'Buscar no marketplace… (riscos, inventário, custos)' }}
+          pills={['Todos', 'Licenciados', 'Marketplace'].map((c) => ({ key: c, label: c, active: cat === c, onSelect: () => setCat(c) }))}
+        />
+      </div>
+    )
+  },
+}
