@@ -26,3 +26,9 @@
 }
 .nf-hint__title { margin: 0 0 var(--nf-s1); font: 700 var(--nf-fs-14) / 1.3 var(--nf-font); }
 .nf-hint__text { color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.55 var(--nf-font); white-space: pre-line; }
+
+/* Explicação estruturada em seções (padrão das páginas NeoFlip). */
+.nf-hint__sections { display: grid; gap: var(--nf-s3); }
+.nf-hint__section { margin: 0; display: grid; gap: 2px; }
+.nf-hint__section-label { color: var(--nf-text); font: 700 var(--nf-fs-12) / 1.3 var(--nf-font); letter-spacing: 0.04em; text-transform: uppercase; }
+.nf-hint__note { margin: var(--nf-s3) 0 0; padding-top: var(--nf-s2); border-top: 1px solid var(--nf-border-subtle); color: var(--nf-text-muted); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }

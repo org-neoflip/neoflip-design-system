@@ -35,6 +35,33 @@ describe('InfoHint', () => {
     render(<InfoHint title="Margem">Explicação</InfoHint>)
     expect(screen.getByRole('button', { name: 'Ajuda: Margem' })).toBeInTheDocument()
   })
+
+  it('explicação estruturada mostra seções rotuladas e nota', async () => {
+    const user = userEvent.setup()
+    render(
+      <InfoHint
+        title="Score de Cyber"
+        sections={[
+          { label: 'O que é', text: 'Nota de 0 a 100 da postura de segurança.' },
+          { label: 'O que protege', text: 'Os controles listados estando presentes.' },
+          { label: 'Se faltar', text: 'Falhas abrem caminho para invasão.' },
+        ]}
+        note="A verificação automática confirma presença, não ausência de outras falhas."
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Ajuda: Score de Cyber' }))
+    expect(await screen.findByText('O que é')).toBeInTheDocument()
+    expect(screen.getByText('Nota de 0 a 100 da postura de segurança.')).toBeInTheDocument()
+    expect(screen.getByText('Se faltar')).toBeInTheDocument()
+    expect(screen.getByText(/verificação automática confirma presença/)).toBeInTheDocument()
+  })
+
+  it('sem violações de acessibilidade no padrão estruturado (axe)', async () => {
+    const { container } = render(
+      <InfoHint title="Painel" sections={[{ label: 'O que é', text: 'Texto.' }]} />,
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })
 
 describe('Kpi', () => {

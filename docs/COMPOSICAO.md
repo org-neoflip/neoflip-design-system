@@ -112,9 +112,41 @@ Regras:
 - **Atalhos passam pelo `useHotkey`**, nunca por `addEventListener` solto: assim entram no painel "?", respeitam campos de texto (letra solta não dispara durante a digitação) e saem do painel quando a tela desmonta. `mod` = Ctrl no Windows/Linux e Cmd no Mac — prefira `mod+k` a `ctrl+k`.
 - O `CommandPalette` já abre com Ctrl+K sozinho; registre no `useHotkey` apenas se quiser que ele apareça no painel de atalhos (sem duplicar a ação).
 
+## 8. Ajuda contextual (regra 16 — obrigatória)
+
+Toda página se explica. Quem abre a tela pela primeira vez precisa entender o que está vendo sem treinamento.
+
+```tsx
+<PageHeader
+  title="Score de Cyber"
+  subtitle="Postura de segurança da organização, verificada continuamente"
+  help={[                                        // array = seções estruturadas (o padrão)
+    { label: 'O que é', text: 'Nota de 0 a 100 sobre as verificações automáticas de segurança.' },
+    { label: 'Por que importa', text: 'Resumo executivo da postura — uma queda indica controle que regrediu.' },
+    { label: 'Como usar', text: 'Abra cada verificação para ver o que fazer e a evidência.' },
+  ]}
+/>
+
+<Kpi label="Score" value="87" hint={[
+  { label: 'O que é', text: 'Média ponderada: ok vale 1, alerta 0,5, falha 0.' },
+  { label: 'Se faltar', text: 'Controles ausentes abrem caminho para invasão.' },
+]} />
+
+// painel, gráfico ou controle não trivial: InfoHint solto ao lado do título
+<InfoHint title="Custo por ambiente" sections={[...]} note="Ressalva ou escopo da explicação." />
+```
+
+Rótulos de referência — adapte ao assunto, sempre em linguagem de usuário final, sem jargão:
+- leitura de dados: **O que é / Por que importa / Como usar** (ou Como ler)
+- controles e segurança: **O que é / O que protege / Se faltar** (padrão nascido no Score de Cyber do hub)
+- cálculo: **Como é calculado** + fonte dos dados
+
+Texto livre de uma linha (`help="texto"`) só para o autoevidente. Ressalvas e limitações vão em `note`.
+
 ## Checklist da página
 
 - [ ] Headline antes do detalhe; KPIs no topo (no máximo 4–5)
+- [ ] **Ajuda: `help` do PageHeader preenchido em seções; `hint` em todo KPI/painel/gráfico não trivial (regra 16)**
 - [ ] Estados: loading com skeleton da forma real, erro com recuperação, vazio com próximo passo
 - [ ] Números tabulares em KPIs e métricas (`nf-num` já vem no Kpi)
 - [ ] Uma primary por tela; status com ícone + texto

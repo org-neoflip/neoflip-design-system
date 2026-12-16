@@ -58,3 +58,40 @@ export const Carregando: S = {
     </div>
   ),
 }
+
+export const AjudaEstruturada: S = {
+  name: 'Ajuda em seções (padrão de todas as páginas)',
+  render: () => (
+    <div style={{ display: 'grid', gap: 24, maxWidth: 'calc(var(--nf-s12) * 14)' }}>
+      <PageHeader
+        title="Score de Cyber"
+        subtitle="Postura de segurança da organização, verificada continuamente"
+        help={[
+          { label: 'O que é', text: 'Nota de 0 a 100 calculada sobre as verificações automáticas de segurança: cada controle ok vale 1 ponto, alerta vale meio, falha vale zero.' },
+          { label: 'Por que importa', text: 'É o resumo executivo da postura de segurança — uma queda no score indica que um controle regrediu e precisa de ação.' },
+          { label: 'Como usar', text: 'Abra cada verificação na lista abaixo para ver o que fazer e a evidência. Controles com falha aparecem primeiro.' },
+        ]}
+        actions={<Button variant="primary">Executar auditoria</Button>}
+      />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(calc(var(--nf-s12) * 4), 1fr))', gap: 16 }}>
+        <Kpi
+          label="Score de Cyber"
+          value="87"
+          sub="4 pontos acima do mês anterior"
+          tone="ok"
+          hint={[
+            { label: 'O que é', text: 'Média ponderada das verificações: ok vale 1, alerta vale 0,5 e falha vale 0. N/A não entra na conta.' },
+            { label: 'O que protege', text: 'Score alto indica que os controles essenciais (senhas, sessões, permissões, criptografia) estão presentes e configurados.' },
+            { label: 'Se faltar', text: 'Controles ausentes abrem caminho para roubo de sessão, vazamento entre clientes e escalada de privilégio.' },
+          ]}
+        />
+        <Kpi label="Verificações ok" value="31 de 38" tone="accent" hint="Controles que passaram na última auditoria automática." />
+      </div>
+      <p style={{ color: 'var(--nf-text2)', fontSize: 'var(--nf-fs-13)', margin: 0 }}>
+        Padrão NeoFlip: toda página se explica pelo botão “i” no título, e todo indicador não trivial pelo “i” ao lado do rótulo.
+        Use seções com rótulos curtos — O que é / Por que importa / Como usar, ou O que protege / Se faltar em segurança —
+        em linguagem de usuário final, sem jargão. Texto livre ainda é aceito para explicações simples de uma linha.
+      </p>
+    </div>
+  ),
+}

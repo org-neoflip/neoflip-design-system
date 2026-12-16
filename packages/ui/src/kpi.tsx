@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { InfoHint } from './info-hint.js'
+import { InfoHint, type InfoHintSection } from './info-hint.js'
 
 export type KpiTone = 'accent' | 'ok' | 'warn' | 'err' | 'info' | 'neutral'
 
@@ -12,7 +12,8 @@ export interface KpiProps {
   /** Cor da barra lateral: decorativa; o estado deve estar também em `sub`. */
   tone?: KpiTone
   /** Explicação do indicador, aberta por um botão "i". */
-  hint?: ReactNode
+  /** Ajuda do indicador: texto livre ou seções estruturadas (padrão NeoFlip). */
+  hint?: ReactNode | InfoHintSection[]
   /** Tamanho do valor: lg usa o display 40 (KPI principal da página). */
   size?: 'md' | 'lg'
   /** Momento de destaque: pano gradient-hero e, no tom accent, brilho de assinatura. */
@@ -25,7 +26,7 @@ export function Kpi({ label, value, sub, tone = 'accent', hint, size, hero }: Kp
     <div className="nf-kpi" data-tone={tone} data-size={size} data-hero={hero ? '' : undefined}>
       <div className="nf-kpi__label">
         <span>{label}</span>
-        {hint ? <InfoHint title={label}>{hint}</InfoHint> : null}
+        {hint ? (Array.isArray(hint) ? <InfoHint title={label} sections={hint} /> : <InfoHint title={label}>{hint}</InfoHint>) : null}
       </div>
       <div className="nf-kpi__value">{value}</div>
       <div className="nf-kpi__sub">{sub}</div>
