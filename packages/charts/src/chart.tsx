@@ -196,7 +196,7 @@ export interface ChartAnnotation {
 
 
 /** Gradiente de barra do design system: cor da série cheia na base e dissolvendo na ponta.
- *  Empilhado e colorBy seguem chapados (o degradê por segmento/célula vira ruído visual). */
+ *  Empilhado segue chapado; com colorBy cada cor única ganha o seu degradê (cores repetidas o dividem). */
 export function BarGradientDefs({ id, colors, horizontal }: { id: string; colors: string[]; horizontal?: boolean }) {
   return (
     <defs>
@@ -227,7 +227,7 @@ export interface BarChartProps extends ChartBaseProps {
   categoryWidth?: number
   /** Cor por linha de dados (série única), ex.: nível de risco. Cor nunca é a única pista: use junto com o rótulo da categoria. */
   colorBy?: (row: Record<string, unknown>) => string | undefined
-  /** Preenchimento em degradê da cor da série (padrão true; não se aplica a empilhado nem a colorBy). */
+  /** Preenchimento em degradê da cor da série (padrão true; não se aplica a empilhado). */
   gradient?: boolean
 }
 
