@@ -1,6 +1,6 @@
 {
   "name": "@org-neoflip/charts",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Gráficos do design system NeoFlip (Recharts + tokens --nf-*): BarChart, AreaChart, LineChart, DonutChart, ComboChart, RadarChart, Treemap e MatrixChart acessíveis. Importe também @org-neoflip/tokens/css e @org-neoflip/charts/styles.css.",
   "type": "module",
   "publishConfig": {

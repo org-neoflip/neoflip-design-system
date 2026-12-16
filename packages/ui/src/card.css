@@ -9,6 +9,8 @@
   box-shadow: var(--nf-shadow-sm);
   position: relative;
 }
+.nf-card { transition: box-shadow var(--nf-t-fast) var(--nf-ease), border-color var(--nf-t-fast) var(--nf-ease); }
+.nf-card:hover { box-shadow: var(--nf-shadow-md); border-color: color-mix(in srgb, var(--nf-primary) 32%, var(--nf-border-subtle)); }
 .nf-card__band { display: block; height: calc(var(--nf-s1) + 1px); background: var(--nf-card-band, var(--nf-gradient-brand)); }
 .nf-card[data-band='action'] { --nf-card-band: var(--nf-gradient-action); }
 .nf-card[data-band='primary'] { --nf-card-band: var(--nf-gradient-primary); }
@@ -23,4 +25,4 @@
 .nf-card[data-interactive] { cursor: pointer; transition: box-shadow var(--nf-t-fast) var(--nf-ease), transform var(--nf-t-fast) var(--nf-ease); }
 .nf-card[data-interactive]:hover { box-shadow: var(--nf-shadow-md); transform: translateY(-1px); }
 .nf-card[data-interactive]:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .nf-card[data-interactive] { transition: none; } .nf-card[data-interactive]:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nf-card, .nf-card[data-interactive] { transition: none; } .nf-card[data-interactive]:hover { transform: none; } }

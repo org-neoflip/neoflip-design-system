@@ -231,6 +231,9 @@ export interface BarChartProps extends ChartBaseProps {
   gradient?: boolean
 }
 
+/** Brilho suave sob a barra, da própria cor (norma, regra 7): nunca sombra preta. */
+const barGlow = (c: string) => ({ filter: `drop-shadow(0 var(--nf-s1) var(--nf-s2) color-mix(in srgb, ${c} 32%, transparent))` })
+
 export function BarChart(p: BarChartProps) {
   const { data, xKey, series, orientation = 'columns', stacked, showValues, categoryWidth = 112, colorBy, gradient = true, formatValue, formatX, annotations } = p
   const rows = orientation === 'rows'
@@ -262,7 +265,9 @@ export function BarChart(p: BarChartProps) {
         <Annotations items={annotations} />
         {series.map((s, i) => (
           <Bar key={s.key} dataKey={s.key} name={s.label} fill={useGrad ? `url(#${gradId}-${i})` : color(s, i)} stackId={stacked ? 's' : undefined} radius={stacked ? 0 : 6} hide={hidden.has(s.key)} isAnimationActive={!reduced}>
-            {colorBy ? data.map((row, j) => { const cc = cellColors[j]; return <Cell key={j} fill={useGrad ? `url(#${gradId}-${gradIndex.get(cc)})` : cc} /> }) : null}
+            {colorBy
+              ? data.map((row, j) => { const cc = cellColors[j]; return <Cell key={j} fill={useGrad ? `url(#${gradId}-${gradIndex.get(cc)})` : cc} style={stacked ? undefined : barGlow(cc)} /> })
+              : stacked ? null : data.map((_row, j) => <Cell key={j} fill={useGrad ? `url(#${gradId}-${i})` : color(s, i)} style={barGlow(color(s, i))} />)}
             {showValues ? <LabelList dataKey={s.key} position={rows ? 'right' : 'top'} formatter={(v: unknown) => (formatValue ? formatValue(asNum(v)) : String(v))} /> : null}
           </Bar>
         ))}
