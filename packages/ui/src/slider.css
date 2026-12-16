@@ -1,0 +1,15 @@
+/* Slider do design system NeoFlip. */
+.nf-slider { display: grid; gap: var(--nf-s3); }
+.nf-slider__control { display: flex; align-items: center; height: var(--nf-s6); touch-action: none; }
+.nf-slider__track { position: relative; width: 100%; height: var(--nf-s2); border-radius: var(--nf-r-full); background: var(--nf-surface2); box-shadow: inset 0 0 0 1px var(--nf-border-subtle); }
+.nf-slider__fill { height: 100%; border-radius: var(--nf-r-full); background: var(--nf-gradient-action); }
+.nf-slider__thumb { width: var(--nf-s5); height: var(--nf-s5); border-radius: var(--nf-r-full); border: 2px solid var(--nf-surface); background: var(--nf-primary); box-shadow: var(--nf-shadow-md); cursor: grab; }
+.nf-slider__thumb:focus-within { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+.nf-slider[data-disabled] .nf-slider__thumb { cursor: not-allowed; opacity: 0.55; }
+.nf-slider__foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--nf-s3); }
+.nf-slider__value { font: 700 var(--nf-fs-24) / 1.1 var(--nf-font-display); }
+.nf-slider__status { font: 700 var(--nf-fs-14) / 1.2 var(--nf-font); color: var(--nf-text2); }
+.nf-slider__status[data-tone='ok'] { color: var(--nf-ok); }
+.nf-slider__status[data-tone='warn'] { color: var(--nf-warn); }
+.nf-slider__status[data-tone='err'] { color: var(--nf-err); }
+@media (forced-colors: active) { .nf-slider__fill { background: Highlight; } .nf-slider__thumb { background: ButtonText; } }

@@ -1,8 +1,13 @@
 /* PageHeader do design system NeoFlip. */
 .nf-page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--nf-s4); flex-wrap: wrap; margin-bottom: var(--nf-s6); }
 .nf-page-header__main { min-width: 0; }
+.nf-page-header__eyebrow { margin-bottom: var(--nf-s1); color: var(--nf-text2); font: 500 var(--nf-fs-12) / 1.3 var(--nf-font); }
 .nf-page-header__row { display: flex; align-items: center; gap: var(--nf-s1); }
-.nf-page-header__title { margin: 0; color: var(--nf-text); font: 700 var(--nf-fs-24) / 1.25 var(--nf-font-display); }
+.nf-page-header__title { margin: 0; color: var(--nf-primary-text); font: 800 var(--nf-fs-32) / 1.2 var(--nf-font-display); letter-spacing: -0.02em; }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .nf-page-header__title { background: var(--nf-gradient-title); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+@media (forced-colors: active) { .nf-page-header__title { background: none; color: CanvasText; } }
 .nf-page-header__subtitle { margin: var(--nf-s1) 0 0; color: var(--nf-text2); font: 400 var(--nf-fs-14) / 1.45 var(--nf-font); }
 .nf-page-header__related { display: flex; align-items: center; gap: var(--nf-s2); flex-wrap: wrap; margin-top: var(--nf-s2); }
 .nf-page-header__actions { display: flex; align-items: center; gap: var(--nf-s3); flex-wrap: wrap; }

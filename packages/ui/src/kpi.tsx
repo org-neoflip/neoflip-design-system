@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { InfoHint, type InfoHintSection } from './info-hint.js'
 
-export type KpiTone = 'accent' | 'ok' | 'warn' | 'err' | 'info' | 'neutral'
+export type KpiTone = 'accent' | 'ok' | 'warn' | 'err' | 'info' | 'neutral' | 'brand'
 
 export interface KpiProps {
   label: string

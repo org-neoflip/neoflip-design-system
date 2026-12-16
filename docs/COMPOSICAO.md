@@ -67,6 +67,32 @@ Regras: busca e filtros server-side quando a massa de dados é grande; o chip de
 
 Regras: uma única `primary` por tela (a ação final); destrutivo é `danger` e passa por Dialog de confirmação; Drawer para edição rápida, página própria para formulário longo.
 
+## 3b. Licenciamento, consumo e volumes (cotas, custo e simulação)
+
+Referência visual: wireframe NeoFlip ONE. Em `apps/storybook`: **Composição/Licenciamento, custos e volumes**.
+
+```tsx
+<div className="nf-page-bg">
+  <PageHeader eyebrow="NeoFlip ONE › Licenciamento" title="Licenciamento, Custos e Volumes" subtitle="Consumo de cotas, alertas e histórico financeiro" help={[...]} />
+  <div className="grid-kpis">
+    <Kpi tone="brand" label="Custo mensal estimado" value="R$ 8.100,00" sub="2 produto(s) licenciado(s)" />
+    <Kpi tone="warn" label="Alertas de cota" value="1" sub="FlipOps: Contas Cloud Monitoradas" />
+  </div>
+  <Card band="action" title={<>FlipOps <Badge status="ok">Ativo</Badge></>}>
+    <QuotaMeter variant="panel" label="Contas Cloud Monitoradas" used={8} total={10} unit="contas" onAdjust={ajusta} />
+  </Card>
+  <Card title="Faturamento por competência (R$ mil)"><BarChart showValues colorBy={porStatus} … /></Card>
+  <Card title="Composição do custo mensal"><DonutChart centerLabel="custo mensal" colorBy={porProduto} … /></Card>
+  <Card title="Simulador: e se o consumo crescer?"><Slider label="Crescimento do consumo" value={g} onValueChange={setG} formatValue={(v) => `+${v}%`} status="dentro da cota" statusTone="ok" /></Card>
+</div>
+```
+
+Regras: `nf-page-bg` só atrás da página; faixa (`band`) identifica produto ou categoria e nunca carrega o nome sozinha; o estado da cota é sempre em texto (selo), a cor do anel só reforça; barras por situação usam `colorBy` com a legenda no título ou nos rótulos.
+
+## 3c. Página inicial
+
+A página inicial abre com `HeroBanner` (saudação em display, resumo do dia e, se houver, busca e pílulas) seguido do `PageHeader` só quando a página precisa de título próprio; um único `h1` por página. Depois vêm os KPIs (um `hero size="lg"`), o aviso de atenção e os painéis.
+
 ## 4. Entrada escalonada e movimento
 
 - Cards e linhas: `className="nf-rise"` + `style={{ '--i': i }}` no item (i = posição). Máximo ~8 itens animados por tela; acima disso, só os primeiros.

@@ -10,15 +10,18 @@ export interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
   footer?: ReactNode
   /** Sem padding interno no corpo: use para tabelas que vão de ponta a ponta. */
   flush?: boolean
+  /** Faixa de cor no topo (identifica produto ou categoria): degradê de marca, ação, primário ou acento. Decorativa — o nome vai no título. */
+  band?: 'brand' | 'action' | 'primary' | 'accent'
   children?: ReactNode
 }
 
 /** Superfície com título, ação e rodapé opcionais. Com `title`, vira região nomeada para leitores de tela. */
-export function Card({ title, headingLevel = 2, action, footer, flush, className, children, ...rest }: CardProps) {
+export function Card({ title, headingLevel = 2, action, footer, flush, band, className, children, ...rest }: CardProps) {
   const H = `h${headingLevel}` as 'h2'
   const hasHead = title || action
   return (
-    <section {...rest} className={['nf-card', className].filter(Boolean).join(' ')} aria-label={rest['aria-label'] ?? (typeof title === 'string' ? title : undefined)}>
+    <section {...rest} data-band={band} className={['nf-card', className].filter(Boolean).join(' ')} aria-label={rest['aria-label'] ?? (typeof title === 'string' ? title : undefined)}>
+      {band ? <span className="nf-card__band" aria-hidden="true" /> : null}
       {hasHead ? (
         <header className="nf-card__head">
           {title ? <H className="nf-card__title">{title}</H> : <span />}

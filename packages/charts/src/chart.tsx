@@ -196,7 +196,7 @@ export interface ChartAnnotation {
 
 
 /** Gradiente de barra do design system: cor da série cheia na base e dissolvendo na ponta.
- *  Empilhado e colorBy seguem chapados (o degradê por segmento/célula vira ruído visual). */
+ *  Empilhado segue chapado; com colorBy cada cor única ganha o seu degradê (cores repetidas o dividem). */
 export function BarGradientDefs({ id, colors, horizontal }: { id: string; colors: string[]; horizontal?: boolean }) {
   return (
     <defs>
@@ -227,9 +227,12 @@ export interface BarChartProps extends ChartBaseProps {
   categoryWidth?: number
   /** Cor por linha de dados (série única), ex.: nível de risco. Cor nunca é a única pista: use junto com o rótulo da categoria. */
   colorBy?: (row: Record<string, unknown>) => string | undefined
-  /** Preenchimento em degradê da cor da série (padrão true; não se aplica a empilhado nem a colorBy). */
+  /** Preenchimento em degradê da cor da série (padrão true; não se aplica a empilhado). */
   gradient?: boolean
 }
+
+/** Brilho suave sob a barra, da própria cor (norma, regra 7): nunca sombra preta. */
+const barGlow = (c: string) => ({ filter: `drop-shadow(0 var(--nf-s1) var(--nf-s2) color-mix(in srgb, ${c} 32%, transparent))` })
 
 export function BarChart(p: BarChartProps) {
   const { data, xKey, series, orientation = 'columns', stacked, showValues, categoryWidth = 112, colorBy, gradient = true, formatValue, formatX, annotations } = p
@@ -262,7 +265,9 @@ export function BarChart(p: BarChartProps) {
         <Annotations items={annotations} />
         {series.map((s, i) => (
           <Bar key={s.key} dataKey={s.key} name={s.label} fill={useGrad ? `url(#${gradId}-${i})` : color(s, i)} stackId={stacked ? 's' : undefined} radius={stacked ? 0 : 6} hide={hidden.has(s.key)} isAnimationActive={!reduced}>
-            {colorBy ? data.map((row, j) => { const cc = cellColors[j]; return <Cell key={j} fill={useGrad ? `url(#${gradId}-${gradIndex.get(cc)})` : cc} /> }) : null}
+            {colorBy
+              ? data.map((row, j) => { const cc = cellColors[j]; return <Cell key={j} fill={useGrad ? `url(#${gradId}-${gradIndex.get(cc)})` : cc} style={stacked ? undefined : barGlow(cc)} /> })
+              : stacked ? null : data.map((_row, j) => <Cell key={j} fill={useGrad ? `url(#${gradId}-${i})` : color(s, i)} style={barGlow(color(s, i))} />)}
             {showValues ? <LabelList dataKey={s.key} position={rows ? 'right' : 'top'} formatter={(v: unknown) => (formatValue ? formatValue(asNum(v)) : String(v))} /> : null}
           </Bar>
         ))}

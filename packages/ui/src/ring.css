@@ -1,7 +1,7 @@
 /* Ring e QuotaMeter do design system NeoFlip. */
 .nf-ring { --nf-ring-color: var(--nf-accent); position: relative; display: inline-block; }
 .nf-ring[data-tone='ok'] { --nf-ring-color: var(--nf-ok); }
-.nf-ring[data-tone='warn'] { --nf-ring-color: var(--nf-warn); }
+.nf-ring[data-tone='warn'] { --nf-ring-color: var(--nf-chart-2); }
 .nf-ring[data-tone='err'] { --nf-ring-color: var(--nf-err); }
 .nf-ring[data-tone='info'] { --nf-ring-color: var(--nf-info); }
 .nf-ring[data-tone='neutral'] { --nf-ring-color: var(--nf-text2); }
@@ -32,3 +32,17 @@
 }
 .nf-quota__step:hover { border-color: var(--nf-border); background: var(--nf-surface2); }
 .nf-quota__step:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
+
+/* Variante painel: caixa tingida, anel com legenda e selo de estado (texto, nunca só cor). */
+.nf-quota[data-variant='panel'] { padding: var(--nf-s3); border-radius: var(--nf-r-lg); background: var(--nf-surface2); }
+.nf-quota[data-variant='panel'] .nf-quota__info { min-width: 0; flex: 1; }
+.nf-quota[data-variant='panel'] .nf-quota__label { color: var(--nf-text); font: 600 var(--nf-fs-14) / 1.3 var(--nf-font); letter-spacing: 0; text-transform: none; }
+.nf-quota[data-variant='panel'] .nf-quota__numbers { font: 600 var(--nf-fs-13) / 1.5 var(--nf-mono); color: var(--nf-text2); }
+.nf-quota__cap { display: block; color: var(--nf-text2); font: 500 var(--nf-fs-11) / 1.2 var(--nf-font); }
+.nf-quota[data-variant='panel'] .nf-ring__center { text-align: center; }
+.nf-quota__status { justify-self: start; padding: 0 var(--nf-s2); border-radius: var(--nf-r-full); font: 600 var(--nf-fs-12) / 1.6 var(--nf-font); }
+.nf-quota__status[data-tone='warn'] { background: var(--nf-warn-bg); color: var(--nf-warn); }
+.nf-quota__status[data-tone='err'] { background: var(--nf-err-bg); color: var(--nf-err); }
+.nf-quota[data-variant='panel'] .nf-ring__center { align-content: center; gap: var(--nf-s1); }
+.nf-quota[data-variant='panel'] .nf-quota__pct { font: 800 var(--nf-fs-20) / 1 var(--nf-font-display); }
+.nf-quota[data-variant='panel'] .nf-ring__track { stroke: var(--nf-border-subtle); }

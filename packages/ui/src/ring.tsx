@@ -52,22 +52,28 @@ export interface QuotaMeterProps {
   onAdjust?: (delta: 1 | -1) => void
   /** Unidade para o nome acessível dos botões (ex.: "contas"). */
   unit?: string
+  /** 'panel': caixa tingida com anel maior e selo de estado em texto (80% = atenção, 100% = esgotada). */
+  variant?: 'inline' | 'panel'
 }
 
 /** Medidor de cota: anel + números tabulares. Tons por limiar: ok ate 70%, warn ate 90%, err acima. */
-export function QuotaMeter({ label, used, total, sub, onAdjust, unit }: QuotaMeterProps) {
+export function QuotaMeter({ label, used, total, sub, onAdjust, unit, variant = 'inline' }: QuotaMeterProps) {
   const pct = total > 0 ? (used / total) * 100 : 0
-  const tone = pct > 90 ? 'err' : pct > 70 ? 'warn' : 'ok'
+  const panel = variant === 'panel'
+  const tone = panel ? (pct >= 100 ? 'err' : pct >= 80 ? 'warn' : 'accent') : pct > 90 ? 'err' : pct > 70 ? 'warn' : 'ok'
+  const status = panel ? (pct >= 100 ? { text: 'Cota esgotada', tone: 'err' } : pct >= 80 ? { text: 'Atenção: acima de 80%', tone: 'warn' } : null) : null
   return (
-    <div className="nf-quota">
-      <Ring value={pct} label={label} size={72} tone={tone}>
+    <div className="nf-quota" data-variant={variant}>
+      <Ring value={pct} label={label} size={panel ? 80 : 72} tone={tone}>
         <span className="nf-quota__pct">{Math.round(pct)}%</span>
+        {panel ? <span className="nf-quota__cap">da cota</span> : null}
       </Ring>
       <div className="nf-quota__info">
         <span className="nf-quota__label">{label}</span>
         <span className="nf-quota__numbers nf-num">
           {used.toLocaleString('pt-BR')} de {total.toLocaleString('pt-BR')}
         </span>
+        {status ? <span className="nf-quota__status" data-tone={status.tone}>{status.text}</span> : null}
         {sub ? <span className="nf-quota__sub">{sub}</span> : null}
       </div>
       {onAdjust ? (
