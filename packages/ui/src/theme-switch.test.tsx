@@ -76,9 +76,9 @@ const ratio = (a: string, b: string) => {
 describe.each(['light', 'dark'] as const)('contraste do ThemeSwitch, tema %s (WCAG 2.2 AA)', (mode) => {
   const c = (tokens.color as Record<string, Tok>)[mode]
   const v = (k: string) => c[k].$value
-  it('ícone comum >= 3:1 sobre surface; selecionado >= 3:1 sobre info-bg', () => {
+  it('ícone comum >= 3:1 sobre surface; selecionado >= 3:1 sobre surface2 (seleção por fundo cinza)', () => {
     expect(ratio(v('text2'), v('surface'))).toBeGreaterThanOrEqual(3)
-    expect(ratio(v('primary-text'), v('info-bg'))).toBeGreaterThanOrEqual(3)
+    expect(ratio(v('primary-text'), v('surface2'))).toBeGreaterThanOrEqual(3)
   })
   it('borda do grupo >= 3:1 sobre bg e anel de foco >= 3:1', () => {
     expect(ratio(v('border'), v('bg'))).toBeGreaterThanOrEqual(3)

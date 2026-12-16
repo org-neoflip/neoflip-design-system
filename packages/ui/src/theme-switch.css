@@ -1,4 +1,4 @@
-/* ThemeSwitch: três opções em ícones (Automático, Claro, Escuro). Selecionada: fundo + borda (não só cor). */
+/* ThemeSwitch: três opções em ícones (Automático, Claro, Escuro). Seleção: fundo cinza + cor/peso do conteúdo; a cor da borda nunca muda (regra de seleção). */
 .nf-theme-switch {
   display: inline-flex;
   gap: var(--nf-s1);
@@ -23,9 +23,8 @@
 }
 .nf-theme-switch__opt:hover { background: var(--nf-surface2); color: var(--nf-text); }
 .nf-theme-switch__opt[aria-checked='true'] {
-  background: var(--nf-info-bg);
+  background: var(--nf-surface2);
   color: var(--nf-primary-text);
-  border-color: var(--nf-primary-text);
 }
 .nf-theme-switch__opt:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-theme-switch__opt[data-disabled] { opacity: 0.5; cursor: not-allowed; }
