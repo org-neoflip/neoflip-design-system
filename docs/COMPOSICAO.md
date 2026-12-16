@@ -50,7 +50,7 @@ Regras: no máximo um `Kpi hero size="lg"` por página (é o número da manchete
 </Drawer>
 ```
 
-Regras: busca e filtros server-side quando a massa de dados é grande; o chip de filtro mostra o estado no texto (`aria-pressed`); seleção em lote só quando existe ação em lote.
+Regras: **ordenação por coluna e filtros são obrigatórios por padrão** (regra 19 da norma) — `sort`/`onSortChange` em toda coluna comparável, `search` e/ou `filters` sempre que houver o que explorar, e a ordenação inicial traz primeiro o que pede atenção; busca e filtros server-side quando a massa de dados é grande; o chip de filtro mostra o estado no texto (`aria-pressed`); seleção em lote só quando existe ação em lote.
 
 ## 3. Detalhe / formulário
 
