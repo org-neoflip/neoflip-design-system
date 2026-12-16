@@ -14,6 +14,10 @@ export interface ButtonProps extends Omit<ComponentProps<typeof BaseButton>, 'ch
   icon?: ReactNode
   /** Mostra andamento e bloqueia o clique; mantém o foco no botão. */
   loading?: boolean
+  /** Botão só de ícone (editar, excluir, fechar): quadrado compacto, ícone de 16 px e traço fino. Detectado sozinho quando há `icon` e não há texto. */
+  iconOnly?: boolean
+  /** `danger` tinge o hover de vermelho no botão só de ícone (excluir, remover). */
+  tone?: 'danger'
   children?: ReactNode
 }
 
@@ -21,6 +25,8 @@ export function Button({
   variant = 'secondary',
   size = 'md',
   icon,
+  iconOnly,
+  tone,
   loading = false,
   disabled,
   className,
@@ -35,6 +41,8 @@ export function Button({
       className={['nf-btn', className].filter(Boolean).join(' ')}
       data-variant={variant}
       data-size={size}
+      data-icon-only={(iconOnly ?? (Boolean(icon) && !children)) || undefined}
+      data-tone={tone}
       data-loading={loading || undefined}
       disabled={blocked}
       focusableWhenDisabled={loading}

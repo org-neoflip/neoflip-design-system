@@ -5,6 +5,8 @@ import { Card } from './card'
 import { Kpi } from './kpi'
 import { PageHeader } from './page-header'
 import { QuotaMeter } from './ring'
+import { Button } from './button'
+import { Pencil } from 'lucide-react'
 
 describe('Slider', () => {
   it('tem nome acessível, valor em texto e estado em texto', async () => {
@@ -37,5 +39,11 @@ describe('composição do wireframe', () => {
     expect(screen.getByText('Cota esgotada')).toBeInTheDocument()
     rerender(<QuotaMeter variant="panel" label="Contas" used={4} total={10} />)
     expect(screen.queryByText(/Atenção|esgotada/)).toBeNull()
+  })
+  it('Button só com ícone vira botão compacto e o tom danger fica marcado', () => {
+    render(<><Button variant="ghost" icon={<Pencil aria-hidden />} aria-label="Editar" /><Button variant="ghost" tone="danger" icon={<Pencil aria-hidden />} aria-label="Excluir" /><Button icon={<Pencil aria-hidden />}>Com texto</Button></>)
+    expect(screen.getByRole('button', { name: 'Editar' })).toHaveAttribute('data-icon-only', 'true')
+    expect(screen.getByRole('button', { name: 'Excluir' })).toHaveAttribute('data-tone', 'danger')
+    expect(screen.getByRole('button', { name: 'Com texto' })).not.toHaveAttribute('data-icon-only')
   })
 })

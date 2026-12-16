@@ -43,7 +43,7 @@
   border-radius: var(--nf-r-md);
 }
 .nf-sidebar__toggle:hover,
-.nf-sidebar__link:hover { background: var(--nf-sidebar-active); color: var(--nf-sidebar-active-text); }
+.nf-sidebar__link:hover { background: var(--nf-sidebar-hover); color: var(--nf-sidebar-active-text); }
 .nf-sidebar__toggle:focus-visible,
 .nf-sidebar__link:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 
