@@ -13,12 +13,16 @@ export interface KpiProps {
   tone?: KpiTone
   /** Explicação do indicador, aberta por um botão "i". */
   hint?: ReactNode
+  /** Tamanho do valor: lg usa o display 40 (KPI principal da página). */
+  size?: 'md' | 'lg'
+  /** Momento de destaque: pano gradient-hero e, no tom accent, brilho de assinatura. */
+  hero?: boolean
 }
 
 /** Indicador-chave: rótulo, valor grande e linha de apoio. Fica no topo da página, antes do detalhe. */
-export function Kpi({ label, value, sub, tone = 'accent', hint }: KpiProps) {
+export function Kpi({ label, value, sub, tone = 'accent', hint, size, hero }: KpiProps) {
   return (
-    <div className="nf-kpi" data-tone={tone}>
+    <div className="nf-kpi" data-tone={tone} data-size={size} data-hero={hero ? '' : undefined}>
       <div className="nf-kpi__label">
         <span>{label}</span>
         {hint ? <InfoHint title={label}>{hint}</InfoHint> : null}

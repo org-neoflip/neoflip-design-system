@@ -1,31 +1,4 @@
-/* Paleta categórica dos gráficos. Valores verificados em chart.contrast.test.ts (>= 3:1 sobre a superfície, WCAG 1.4.11).
-   Proposta: promover para tokens.json do standards; até lá vivem aqui. */
-:root {
-  --nf-chart-1: #1F4FFF; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-2: #E8650A; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-3: #00967F; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-4: #7A1FFF; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-5: #E5003D; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-6: #566179; /* nf-lint-ignore: paleta categórica */
-}
-:root[data-theme='dark'] {
-  --nf-chart-1: #4D7DFF; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-2: #FF9F1A; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-3: #14E0C0; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-4: #A66BFF; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-5: #FF4D6D; /* nf-lint-ignore: paleta categórica */
-  --nf-chart-6: #94A3B8; /* nf-lint-ignore: paleta categórica */
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-theme='dark']) {
-    --nf-chart-1: #4D7DFF; /* nf-lint-ignore: paleta categórica */
-    --nf-chart-2: #FF9F1A; /* nf-lint-ignore: paleta categórica */
-    --nf-chart-3: #14E0C0; /* nf-lint-ignore: paleta categórica */
-    --nf-chart-4: #A66BFF; /* nf-lint-ignore: paleta categórica */
-    --nf-chart-5: #FF4D6D; /* nf-lint-ignore: paleta categórica */
-    --nf-chart-6: #94A3B8; /* nf-lint-ignore: paleta categórica */
-  }
-}
+/* Paleta categorica --nf-chart-1..10 e escalas sequencial e divergente: fonte unica em @org-neoflip/tokens/css (tokens.json do standards). */
 
 .nf-chart { box-sizing: border-box; width: 100%; margin: 0; display: grid; gap: var(--nf-s2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); color: var(--nf-text2); }
 .nf-chart__plot { width: 100%; }
@@ -58,3 +31,66 @@
 .nf-chart__plot .recharts-polar-angle-axis-tick-value { fill: var(--nf-text2); font-size: var(--nf-fs-12); }
 .nf-chart__block-name { fill: var(--nf-text); font-size: var(--nf-fs-12); font-weight: 700; }
 .nf-chart__block-val { fill: var(--nf-text); font-size: var(--nf-fs-12); }
+
+/* Legenda interativa: botao com estado apagado. */
+.nf-chart__legendbtn { display: inline-flex; align-items: center; gap: var(--nf-s2); border: 0; background: transparent; color: var(--nf-text); font: inherit; cursor: pointer; padding: var(--nf-s1) var(--nf-s2); border-radius: var(--nf-r-sm); min-height: var(--nf-size-target-min); }
+.nf-chart__legendbtn:hover { background: var(--nf-surface2); }
+.nf-chart__legendbtn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
+.nf-chart__legendbtn[data-off] { color: var(--nf-text2); }
+.nf-chart__legendbtn[data-off] .nf-chart__swatch { opacity: 0.35; }
+
+/* Sparkline. */
+.nf-spark { display: block; overflow: visible; }
+
+/* Heatmap. */
+.nf-heat { margin: 0; display: grid; gap: var(--nf-s2); }
+.nf-heat__scroll { overflow-x: auto; }
+.nf-heat__grid { border-collapse: separate; border-spacing: 2px; }
+.nf-heat__colh, .nf-heat__rowh { padding: var(--nf-s1) var(--nf-s2); color: var(--nf-text2); font: 600 var(--nf-fs-11) / 1.3 var(--nf-font); text-align: left; white-space: nowrap; }
+.nf-heat__cell { padding: 0; text-align: center; }
+.nf-heat__cell--none { color: var(--nf-muted); font: 400 var(--nf-fs-11) / 1 var(--nf-font); }
+.nf-heat__val { display: grid; place-items: center; min-width: var(--nf-s8); height: var(--nf-s6); padding: 0 var(--nf-s1); border-radius: var(--nf-r-sm); color: var(--nf-text); font: 600 var(--nf-fs-11) / 1 var(--nf-font); font-variant-numeric: tabular-nums; }
+.nf-heat__btn { display: block; width: 100%; border: 0; background: transparent; padding: 0; cursor: pointer; }
+.nf-heat__btn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; border-radius: var(--nf-r-sm); }
+
+/* Tinta do valor por degrau da escala, calculada pelo contraste de tokens.json (rebuild: tokens:build). */
+:root {
+  .nf-heat__val[data-step='seq-1'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-2'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-3'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-4'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-5'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-neg-2'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-neg-1'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-mid'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-pos-1'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-pos-2'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+}
+:root[data-theme='dark'] {
+  .nf-heat__val[data-step='seq-1'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-2'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-3'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-4'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-5'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-neg-2'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-neg-1'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-mid'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-pos-1'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-pos-2'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    .nf-heat__val[data-step='seq-1'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-2'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-3'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-4'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='seq-5'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-neg-2'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-neg-1'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-mid'] { color: #FFFFFF; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-pos-1'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  .nf-heat__val[data-step='div-pos-2'] { color: #0B1220; } /* nf-lint-ignore: tinta calculada pelo contraste do degrau em tokens.json */
+  }
+}
+
+.nf-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

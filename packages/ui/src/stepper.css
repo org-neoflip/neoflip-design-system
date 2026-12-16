@@ -1,0 +1,22 @@
+/* Stepper do design system NeoFlip. */
+.nf-stepper { display: flex; gap: var(--nf-s4); margin: 0; padding: 0; list-style: none; counter-reset: nf-step; }
+.nf-stepper__step { position: relative; display: flex; flex: 1; align-items: flex-start; gap: var(--nf-s3); }
+.nf-stepper__step:not(:last-child)::after {
+  content: ''; position: absolute; top: calc(var(--nf-s4)); left: calc(var(--nf-s8) - 1px); right: calc(-1 * var(--nf-s2));
+  height: 2px; background: var(--nf-border-subtle);
+}
+.nf-stepper__step[data-state='done']:not(:last-child)::after { background: var(--nf-ok); }
+.nf-stepper__dot {
+  display: grid; place-items: center; flex: none; z-index: 1;
+  width: var(--nf-s8); height: var(--nf-s8); border-radius: var(--nf-r-full);
+  background: var(--nf-surface2); color: var(--nf-text2);
+  font: 700 var(--nf-fs-13) / 1 var(--nf-font);
+}
+.nf-stepper__step[data-state='current'] .nf-stepper__dot { background: var(--nf-primary); color: var(--nf-on-primary); box-shadow: var(--nf-glow-primary); }
+.nf-stepper__step[data-state='done'] .nf-stepper__dot { background: var(--nf-ok-bg); color: var(--nf-ok); }
+.nf-stepper__text { display: grid; gap: var(--nf-s1); min-width: 0; padding-top: var(--nf-s1); }
+.nf-stepper__label { font: 600 var(--nf-fs-13) / 1.3 var(--nf-font); color: var(--nf-text2); }
+.nf-stepper__step[data-state='current'] .nf-stepper__label { color: var(--nf-text); }
+.nf-stepper__desc { color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
+@media (max-width: 768px) { /* nf-lint-ignore: breakpoint tablet — var() nao vale em media query */ .nf-stepper { flex-direction: column; } .nf-stepper__step:not(:last-child)::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nf-stepper__dot { box-shadow: none; } }

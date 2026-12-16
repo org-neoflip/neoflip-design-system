@@ -1,0 +1,8 @@
+/* Breadcrumb do design system NeoFlip. */
+.nf-crumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-s1); margin: 0; padding: 0; list-style: none; }
+.nf-crumb__item { display: flex; align-items: center; gap: var(--nf-s1); font: 400 var(--nf-fs-13) / 1.4 var(--nf-font); }
+.nf-crumb__sep { color: var(--nf-text2); }
+.nf-crumb__link { color: var(--nf-primary-text); text-decoration: none; }
+.nf-crumb__link:hover { text-decoration: underline; }
+.nf-crumb__link:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; border-radius: var(--nf-r-sm); }
+.nf-crumb__current { color: var(--nf-text); font-weight: 600; }

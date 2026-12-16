@@ -1,0 +1,96 @@
+# Guia de composição de páginas — design system NeoFlip
+
+Modelos de página prontos para copiar. Quem monta uma tela nova começa daqui, não do zero: assim todas as telas nascem com headline antes do detalhe, KPIs no topo, estados bem desenhados e movimento com critério (norma, regras 8–11).
+
+Imports base:
+
+```tsx
+import { Badge, Button, Card, DataTable, EmptyState, ErrorState, Kpi, KpiSkeleton, PageHeader, Sparkline?, StatDelta, TableSkeleton, useCountUp } from '@org-neoflip/ui'
+// gráficos: import { LineChart, Heatmap } from '@org-neoflip/charts' (+ styles.css dos dois pacotes)
+```
+
+## 1. Dashboard (visão executiva)
+
+```tsx
+<>
+  <PageHeader title="A economia desacelerou em dezembro" sub="Últimos 30 dias · todas as contas" actions={<Button size="sm" variant="secondary">Exportar</Button>} />
+  {erro ? <ErrorState title="Não foi possível carregar" action={<Button onClick={refetch}>Tentar novamente</Button>} /> : loading ? (
+    <div className="grid-kpis"><KpiSkeleton /><KpiSkeleton /><KpiSkeleton /></div>
+  ) : (
+    <div className="grid-kpis">
+      <Kpi hero size="lg" label="Custo do mês" value={fmt(useCountUp(custo))} sub={<StatDelta value={-8.2} goodWhen="down" period="vs. mês anterior" />} />
+      <Kpi label="Economia capturada" value="R$ 96 mil" tone="ok" sub={<Sparkline data={serie} label="Tendência" />} />
+      <Kpi label="Recursos ociosos" value="134" tone="warn" sub="12% do inventário" />
+    </div>
+  )}
+  {/* um insight por gráfico, título com a conclusão */}
+</>
+```
+
+Regras: no máximo um `Kpi hero size="lg"` por página (é o número da manchete); `useCountUp` só em KPI principal; sparkline nunca substitui o número.
+
+## 2. Listagem operacional
+
+```tsx
+<Card title="Recursos" flush action={<Button size="sm" variant="secondary">Exportar CSV</Button>}>
+  <DataTable
+    density="compact"            // telas operacionais; padrão é 'standard'
+    search={q} onSearchChange={setQ}
+    filters={[{ key: 'atencao', label: 'Só com atenção', active, onToggle }]}
+    selection={{ selected, onChange }}
+    sort={sort} onSortChange={setSort}
+    rows={rows} columns={cols} rowKey={(r) => r.id}
+    onRowClick={(r) => setDetalhe(r)}   // abre Drawer, não navega
+    emptyMessage="Nenhum recurso no filtro. Ajuste a busca ou o período."
+  />
+  <Pagination ... />
+</Card>
+<Drawer open={!!detalhe} onOpenChange={() => setDetalhe(null)} title={detalhe?.nome} footer={<Button size="sm">Ação principal</Button>}>
+  {/* propriedades, histórico, ações rápidas */}
+</Drawer>
+```
+
+Regras: busca e filtros server-side quando a massa de dados é grande; o chip de filtro mostra o estado no texto (`aria-pressed`); seleção em lote só quando existe ação em lote.
+
+## 3. Detalhe / formulário
+
+```tsx
+<PageHeader title={<Breadcrumb items={[...]} />} />
+<Stepper current={passo} steps={etapas} />   // fluxos em etapas (onboarding, wizard)
+<Card title="Dados do conector">
+  <FormField label="Conta" required><Input /></FormField>
+  <Combobox label="Projeto" options={projetos} value={p} onChange={setP} />
+  <TagInput label="Etiquetas" tags={tags} onChange={setTags} />
+  <DateRangePicker label="Período de cobrança" value={range} onChange={setRange} />
+</Card>
+```
+
+Regras: uma única `primary` por tela (a ação final); destrutivo é `danger` e passa por Dialog de confirmação; Drawer para edição rápida, página própria para formulário longo.
+
+## 4. Entrada escalonada e movimento
+
+- Cards e linhas: `className="nf-rise"` + `style={{ '--i': i }}` no item (i = posição). Máximo ~8 itens animados por tela; acima disso, só os primeiros.
+- Tema: transição suave já vem dos tokens; não anime `background` de página inteira.
+- Tudo desliga sozinho com `prefers-reduced-motion` — nunca force animação.
+
+## 5. Identidade (regra 8)
+
+- Verde-água (`accent`): barra do item ativo (já vem na Sidebar), sparkline de destaque, Ring de saúde, brilho `nf-glow-accent` no KPI herói.
+- `gradient-brand`: login, capa de onboarding e momentos de marca — nunca atrás de texto corrido.
+- `gradient-hero` (classe `nf-hero`): pano de fundo do bloco de destaque da página.
+- Vidro (`nf-glass`): header fixo, paleta de comandos e popovers — nunca em tabela ou formulário.
+
+## 6. Gráficos
+
+- Título com a conclusão ("O gasto cresce 2× mais rápido que a receita"), um insight por gráfico.
+- Linha/área: use `annotations` para meta (`type: 'line'`) e projeção (`type: 'area'`); legenda é clicável por padrão (ocultar série).
+- Heatmap: escala `sequential` para magnitude, `diverging` para desvio de centro (variação, risco).
+- Até 10 séries categóricas com contraste verificado; acima disso, agrupe em "outros".
+
+## Checklist da página
+
+- [ ] Headline antes do detalhe; KPIs no topo (no máximo 4–5)
+- [ ] Estados: loading com skeleton da forma real, erro com recuperação, vazio com próximo passo
+- [ ] Números tabulares em KPIs e métricas (`nf-num` já vem no Kpi)
+- [ ] Uma primary por tela; status com ícone + texto
+- [ ] Testada nos três temas (auto/claro/escuro) e com teclado

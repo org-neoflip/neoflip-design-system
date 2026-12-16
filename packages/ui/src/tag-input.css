@@ -1,0 +1,21 @@
+/* TagInput do design system NeoFlip. */
+.nf-taginput { display: grid; gap: var(--nf-s1); }
+.nf-taginput__label { color: var(--nf-text); font: 600 var(--nf-fs-13) / 1.3 var(--nf-font); }
+.nf-taginput__box {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-s2);
+  min-height: var(--nf-size-control-md); padding: var(--nf-s1) var(--nf-s3);
+  border: 1px solid var(--nf-border); border-radius: var(--nf-r-md);
+  background: var(--nf-surface); cursor: text;
+}
+.nf-taginput__box:focus-within { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
+.nf-taginput__tag {
+  display: inline-flex; align-items: center; gap: var(--nf-s1);
+  padding: var(--nf-s1) var(--nf-s2); border-radius: var(--nf-r-full);
+  background: var(--nf-info-bg); color: var(--nf-info);
+  font: 600 var(--nf-fs-12) / 1.2 var(--nf-font);
+}
+.nf-taginput__x { display: grid; place-items: center; width: var(--nf-s4); height: var(--nf-s4); border: 0; border-radius: var(--nf-r-full); background: transparent; color: inherit; cursor: pointer; padding: 0; }
+.nf-taginput__x:hover { background: var(--nf-info); color: var(--nf-on-primary); }
+.nf-taginput__x:focus-visible { outline: 3px solid var(--nf-focus); }
+.nf-taginput__input { flex: 1; min-width: var(--nf-s12); border: 0; outline: 0; background: transparent; color: var(--nf-text); font: 400 var(--nf-fs-14) / 1.4 var(--nf-font); padding: var(--nf-s1) 0; }
+.nf-taginput__hint { margin: 0; color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }

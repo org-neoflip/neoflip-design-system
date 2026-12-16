@@ -1,7 +1,20 @@
-import { useId, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
+
+/** prefers-reduced-motion: desliga a animacao de entrada dos graficos. */
+export function useReducedMotion() {
+  const [r, setR] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    if (!mq) return
+    const on = () => setR(mq.matches)
+    mq.addEventListener?.('change', on)
+    return () => mq.removeEventListener?.('change', on)
+  }, [])
+  return r
+}
 import {
   Area, AreaChart as RAreaChart, Bar, BarChart as RBarChart, CartesianGrid, Cell, ComposedChart as RComposedChart, Line, LineChart as RLineChart,
-  LabelList, Pie, PieChart as RPieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  LabelList, Pie, PieChart as RPieChart, ReferenceArea, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 
 export interface ChartSeries {
@@ -36,9 +49,11 @@ export interface ChartBaseProps {
   /** Texto quando `data` vem vazio. */
   emptyText?: string
   className?: string
+  /** Linhas de meta/referência e faixas de destaque sobre o gráfico. */
+  annotations?: readonly ChartAnnotation[]
 }
 
-export const color = (s: ChartSeries, i: number) => s.color ?? `var(--nf-chart-${(i % 6) + 1})`
+export const color = (s: ChartSeries, i: number) => s.color ?? `var(--nf-chart-${(i % 10) + 1})`
 export const asNum = (v: unknown) => (typeof v === 'number' ? v : Number(v))
 /** Texto de um valor: ausente vira travessão e intervalo vira "a – b". */
 export const asText = (v: unknown, fv: (n: number) => string): string => {
@@ -63,10 +78,14 @@ export function Tip({ active, payload, label, formatValue, formatX }: any) {
   )
 }
 
-export function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolean; legendNode?: ReactNode; overlay?: ReactNode
+export function Frame(props: ChartBaseProps & { children: ReactNode; showLegend: boolean; legendNode?: ReactNode; overlay?: ReactNode;
+  /** Series ocultas pela legenda interativa. */
+  hiddenKeys?: ReadonlySet<string>
+  /** Alterna a visibilidade de uma serie (legenda vira botoes). */
+  onToggleSeries?: (key: string) => void
   /** Colunas próprias da tabela de leitor de tela (padrão: uma por série). */
   columns?: { key: string; label: string; cell: (row: Record<string, unknown>) => string }[] }) {
-  const { label, data, xKey, xLabel, series, height = 'md', formatValue, formatX, emptyText = 'Sem dados no período.', className, showLegend, legendNode, overlay, children } = props
+  const { label, data, xKey, xLabel, series, height = 'md', formatValue, formatX, emptyText = 'Sem dados no período.', className, showLegend, legendNode, overlay, children, hiddenKeys = new Set<string>(), onToggleSeries } = props
   const cap = useId()
   const fv = formatValue ?? ((v: number) => String(v))
   const fx = formatX ?? ((v: string | number) => String(v))
@@ -83,7 +102,15 @@ export function Frame(props: ChartBaseProps & { children: ReactNode; showLegend:
       {legendNode ?? (showLegend ? (
         <ul className="nf-chart__legend" aria-hidden="true">
           {series.map((s, i) => (
-            <li key={s.key}><span className="nf-chart__swatch" style={{ background: color(s, i) }} />{s.label}</li>
+            <li key={s.key}>
+              {onToggleSeries ? (
+                <button type="button" className="nf-chart__legendbtn" aria-pressed={!hiddenKeys.has(s.key)} data-off={hiddenKeys.has(s.key) ? '' : undefined} onClick={() => onToggleSeries(s.key)}>
+                  <span className="nf-chart__swatch" style={{ background: color(s, i) }} />{s.label}
+                </button>
+              ) : (
+                <><span className="nf-chart__swatch" style={{ background: color(s, i) }} />{s.label}</>
+              )}
+            </li>
           ))}
         </ul>
       ) : null)}
@@ -103,8 +130,69 @@ export function Frame(props: ChartBaseProps & { children: ReactNode; showLegend:
   )
 }
 
+
+/** Anotações renderizadas dentro do gráfico cartesiano. */
+export function Annotations({ items }: { items?: readonly ChartAnnotation[] }) {
+  if (!items?.length) return null
+  return (
+    <>
+      {items.map((a, i) =>
+        a.type === 'line' ? (
+          <ReferenceLine
+            key={i}
+            y={a.y}
+            x={a.x}
+            stroke={a.color ?? 'var(--nf-err)'}
+            strokeDasharray={a.dashed === false ? undefined : '5 4'}
+            strokeWidth={2}
+            label={a.label ? { value: a.label, position: 'insideTopRight', fill: 'var(--nf-text2)', fontSize: 12 } : undefined}
+          />
+        ) : (
+          <ReferenceArea
+            key={i}
+            x1={a.x1}
+            x2={a.x2}
+            fill={a.color ?? 'var(--nf-surface2)'}
+            fillOpacity={0.5}
+            label={a.label ? { value: a.label, position: 'insideTop', fill: 'var(--nf-text2)', fontSize: 12 } : undefined}
+          />
+        ),
+      )}
+    </>
+  )
+}
+
 export const AXIS = { tickLine: false } as const
 export const showLegend = (p: ChartBaseProps) => p.legend ?? p.series.length > 1
+
+/** Estado da legenda interativa: quais series estao ocultas. Passe `hidden` e `toggle` ao Frame/grafico. */
+export function useSeriesVisibility() {
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
+  const toggle = (key: string) =>
+    setHidden((h) => {
+      const next = new Set(h)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  return { hidden, toggle }
+}
+
+/** Linha de referencia (meta, orcamento) ou faixa de destaque (projecao, incidente). */
+export interface ChartAnnotation {
+  type: 'line' | 'area'
+  /** Valor no eixo de valores (linha horizontal). */
+  y?: number
+  /** Categoria no eixo x (linha vertical). */
+  x?: string | number
+  /** Faixa no eixo x. */
+  x1?: string | number
+  x2?: string | number
+  label?: string
+  /** Cor do traco/faixa. Padrão: err para linha, surface2 para faixa. */
+  color?: string
+  dashed?: boolean
+}
 
 export interface BarChartProps extends ChartBaseProps {
   /** 'columns' (colunas, padrão) ou 'rows' (barras horizontais, bom para rankings e rótulos longos). */
@@ -119,10 +207,12 @@ export interface BarChartProps extends ChartBaseProps {
 }
 
 export function BarChart(p: BarChartProps) {
-  const { data, xKey, series, orientation = 'columns', stacked, showValues, categoryWidth = 112, colorBy, formatValue, formatX } = p
+  const { data, xKey, series, orientation = 'columns', stacked, showValues, categoryWidth = 112, colorBy, formatValue, formatX, annotations } = p
   const rows = orientation === 'rows'
+  const reduced = useReducedMotion()
+  const { hidden, toggle } = useSeriesVisibility()
   return (
-    <Frame {...p} showLegend={showLegend(p)}>
+    <Frame {...p} showLegend={showLegend(p)} hiddenKeys={hidden} onToggleSeries={toggle}>
       <RBarChart data={data} layout={rows ? 'vertical' : 'horizontal'} accessibilityLayer={false} margin={{ top: 12, right: showValues ? 32 : 8, left: 0, bottom: 0 }}>
         <CartesianGrid vertical={rows} horizontal={!rows} />
         {rows ? (
@@ -137,8 +227,9 @@ export function BarChart(p: BarChartProps) {
           </>
         )}
         <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} cursor={{ fill: 'var(--nf-surface2)' }} />
+        <Annotations items={annotations} />
         {series.map((s, i) => (
-          <Bar key={s.key} dataKey={s.key} name={s.label} fill={color(s, i)} stackId={stacked ? 's' : undefined} radius={stacked ? 0 : 4} isAnimationActive={false}>
+          <Bar key={s.key} dataKey={s.key} name={s.label} fill={color(s, i)} stackId={stacked ? 's' : undefined} radius={stacked ? 0 : 4} hide={hidden.has(s.key)} isAnimationActive={!reduced}>
             {colorBy ? data.map((row, j) => <Cell key={j} fill={colorBy(row) ?? color(s, i)} />) : null}
             {showValues ? <LabelList dataKey={s.key} position={rows ? 'right' : 'top'} formatter={(v: unknown) => (formatValue ? formatValue(asNum(v)) : String(v))} /> : null}
           </Bar>
@@ -167,19 +258,22 @@ export interface ComboChartProps extends Omit<ChartBaseProps, 'series'> {
 
 /** Barras, linhas, áreas e faixa no mesmo eixo (ex.: realizado x orçamento x previsão). Um único eixo de valores. */
 export function ComboChart(p: ComboChartProps) {
-  const { data, xKey, series, yDomain = 'zero', formatValue, formatX } = p
+  const { data, xKey, series, yDomain = 'zero', formatValue, formatX, annotations } = p
+  const reduced = useReducedMotion()
+  const { hidden, toggle } = useSeriesVisibility()
   const dash = (s: ComboSeries) => (s.dashed ? '5 4' : undefined)
   const auto = yDomain === 'auto' && !series.some((s) => (s.type ?? 'bar') === 'bar')
   return (
-    <Frame {...p} showLegend={showLegend(p)}>
+    <Frame {...p} showLegend={showLegend(p)} hiddenKeys={hidden} onToggleSeries={toggle}>
       <RComposedChart data={data} accessibilityLayer={false} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey={xKey} tickFormatter={formatX} {...AXIS} />
         <YAxis tickFormatter={formatValue} width={96} allowDecimals={false} domain={auto ? ['auto', 'auto'] : undefined} {...AXIS} axisLine={false} />
         <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} cursor={{ fill: 'var(--nf-surface2)' }} />
+        <Annotations items={annotations} />
         {series.map((s, i) => {
           const c = color(s, i)
-          const common = { key: s.key, dataKey: s.key, name: s.label, isAnimationActive: false }
+          const common = { key: s.key, dataKey: s.key, name: s.label, isAnimationActive: !reduced, hide: hidden.has(s.key) }
           if (s.type === 'line') return <Line {...common} key={s.key} type="monotone" stroke={c} strokeWidth={2} strokeDasharray={dash(s)} dot={s.dots ? { r: 3 } : false} />
           if (s.type === 'area') return <Area {...common} key={s.key} type="monotone" stroke={c} strokeWidth={2} strokeDasharray={dash(s)} fill={c} fillOpacity={0.15} dot={s.dots ? { r: 3 } : false} />
           if (s.type === 'range') return <Area {...common} key={s.key} type="monotone" stroke="none" fill={c} fillOpacity={0.16} />
@@ -197,16 +291,28 @@ export function ComboChart(p: ComboChartProps) {
 export interface AreaChartProps extends ChartBaseProps { stacked?: boolean }
 
 export function AreaChart(p: AreaChartProps) {
-  const { data, xKey, series, stacked, formatValue, formatX } = p
+  const { data, xKey, series, stacked, formatValue, formatX, annotations } = p
+  const reduced = useReducedMotion()
+  const { hidden, toggle } = useSeriesVisibility()
+  const gid = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
-    <Frame {...p} showLegend={showLegend(p)}>
+    <Frame {...p} showLegend={showLegend(p)} hiddenKeys={hidden} onToggleSeries={toggle}>
       <RAreaChart data={data} accessibilityLayer={false} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>
+        <defs>
+          {series.map((s, i) => (
+            <linearGradient key={s.key} id={`nf-ag-${gid}-${i}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={color(s, i)} stopOpacity={0.32} />
+              <stop offset="100%" stopColor={color(s, i)} stopOpacity={0.02} />
+            </linearGradient>
+          ))}
+        </defs>
         <CartesianGrid vertical={false} />
         <XAxis dataKey={xKey} tickFormatter={formatX} {...AXIS} />
         <YAxis tickFormatter={formatValue} width={96} allowDecimals={false} {...AXIS} axisLine={false} />
-        <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} />
+        <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} cursor={{ stroke: 'var(--nf-border)', strokeDasharray: '4 4' }} />
+        <Annotations items={annotations} />
         {series.map((s, i) => (
-          <Area key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={color(s, i)} strokeWidth={2} fill={color(s, i)} fillOpacity={0.15} stackId={stacked ? 's' : undefined} isAnimationActive={false} />
+          <Area key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={color(s, i)} strokeWidth={2} fill={`url(#nf-ag-${gid}-${i})`} stackId={stacked ? 's' : undefined} hide={hidden.has(s.key)} isAnimationActive={!reduced} />
         ))}
       </RAreaChart>
     </Frame>
@@ -214,16 +320,19 @@ export function AreaChart(p: AreaChartProps) {
 }
 
 export function LineChart(p: ChartBaseProps) {
-  const { data, xKey, series, formatValue, formatX } = p
+  const { data, xKey, series, formatValue, formatX, annotations } = p
+  const reduced = useReducedMotion()
+  const { hidden, toggle } = useSeriesVisibility()
   return (
-    <Frame {...p} showLegend={showLegend(p)}>
+    <Frame {...p} showLegend={showLegend(p)} hiddenKeys={hidden} onToggleSeries={toggle}>
       <RLineChart data={data} accessibilityLayer={false} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey={xKey} tickFormatter={formatX} {...AXIS} />
         <YAxis tickFormatter={formatValue} width={96} allowDecimals={false} {...AXIS} axisLine={false} />
-        <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} />
+        <Tooltip content={<Tip formatValue={formatValue} formatX={formatX} />} cursor={{ stroke: 'var(--nf-border)', strokeDasharray: '4 4' }} />
+        <Annotations items={annotations} />
         {series.map((s, i) => (
-          <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={color(s, i)} strokeWidth={2} dot={false} isAnimationActive={false} />
+          <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={color(s, i)} strokeWidth={2} dot={false} hide={hidden.has(s.key)} isAnimationActive={!reduced} />
         ))}
       </RLineChart>
     </Frame>

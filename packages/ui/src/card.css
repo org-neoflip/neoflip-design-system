@@ -13,3 +13,8 @@
 .nf-card__body { padding: var(--nf-s5); }
 .nf-card__body[data-flush] { padding: 0; }
 .nf-card__foot { padding: var(--nf-s3) var(--nf-s5); border-top: 1px solid var(--nf-border-subtle); color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.4 var(--nf-font); }
+
+.nf-card[data-interactive] { cursor: pointer; transition: box-shadow var(--nf-t-fast) var(--nf-ease), transform var(--nf-t-fast) var(--nf-ease); }
+.nf-card[data-interactive]:hover { box-shadow: var(--nf-shadow-sm); transform: translateY(-1px); }
+.nf-card[data-interactive]:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .nf-card[data-interactive] { transition: none; } .nf-card[data-interactive]:hover { transform: none; } }

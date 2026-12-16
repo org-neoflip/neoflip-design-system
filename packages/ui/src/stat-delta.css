@@ -1,0 +1,6 @@
+/* StatDelta do design system NeoFlip: variacao com icone, sinal e texto. */
+.nf-delta { display: inline-flex; align-items: center; gap: var(--nf-s1); font: 600 var(--nf-fs-12) / 1.3 var(--nf-font); }
+.nf-delta[data-good='good'] { color: var(--nf-ok); }
+.nf-delta[data-good='bad'] { color: var(--nf-err); }
+.nf-delta[data-good='neutral'] { color: var(--nf-text2); }
+.nf-delta__period { color: var(--nf-text2); font-weight: 400; }

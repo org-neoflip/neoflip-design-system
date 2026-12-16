@@ -31,6 +31,17 @@ export interface DataTableProps<Row> {
   /** Texto quando não há linhas; diga o que falta e como resolver. */
   emptyMessage?: ReactNode
   className?: string
+  /** Densidade das linhas: compacta (telas operacionais), padrão ou confortável. */
+  density?: 'compact' | 'standard' | 'comfortable'
+  /** Busca controlada exibida na barra de ferramentas da tabela. */
+  search?: string
+  onSearchChange?: (q: string) => void
+  searchPlaceholder?: string
+  /** Filtros como chips de alternância (ex.: status). */
+  filters?: readonly { key: string; label: string; active: boolean; onToggle: () => void }[]
+  /** Seleção de linhas com checkbox: ids selecionados e callback. */
+  selection?: { selected: ReadonlySet<string | number>; onChange: (next: Set<string | number>) => void }
+  selectionLabel?: string
 }
 
 /**
@@ -47,7 +58,31 @@ export function DataTable<Row>({
   onRowClick,
   emptyMessage = 'Nenhum registro.',
   className,
+  density = 'standard',
+  search,
+  onSearchChange,
+  searchPlaceholder = 'Buscar…',
+  filters,
+  selection,
+  selectionLabel = 'Selecionar linha',
 }: DataTableProps<Row>) {
+  const allKeys = rows.map(rowKey)
+  const allSelected = selection ? allKeys.length > 0 && allKeys.every((k) => selection.selected.has(k)) : false
+  const toggleAll = () => {
+    if (!selection) return
+    const next = new Set(selection.selected)
+    if (allSelected) allKeys.forEach((k) => next.delete(k))
+    else allKeys.forEach((k) => next.add(k))
+    selection.onChange(next)
+  }
+  const toggleOne = (k: string | number) => {
+    if (!selection) return
+    const next = new Set(selection.selected)
+    if (next.has(k)) next.delete(k)
+    else next.add(k)
+    selection.onChange(next)
+  }
+  const hasToolbar = onSearchChange || (filters && filters.length > 0)
   const toggle = (c: DataTableColumn<Row>) => {
     if (!c.sortKey || !onSortChange) return
     const same = sort?.key === c.sortKey
@@ -60,11 +95,49 @@ export function DataTable<Row>({
     }
   }
   return (
+    <div className="nf-table__wrap">
+      {hasToolbar ? (
+        <div className="nf-table__toolbar">
+          {onSearchChange ? (
+            <input
+              type="search"
+              className="nf-table__search"
+              value={search ?? ''}
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
+              onChange={(e) => onSearchChange(e.target.value)}
+            />
+          ) : null}
+          {filters?.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              className="nf-table__chip"
+              aria-pressed={f.active}
+              data-active={f.active ? '' : undefined}
+              onClick={f.onToggle}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
     <div className={['nf-table__scroll', className].filter(Boolean).join(' ')} role="region" aria-label={caption} tabIndex={0}>
-      <table className="nf-table">
+      <table className="nf-table" data-density={density}>
         <caption className="nf-sr-only">{caption}</caption>
         <thead>
           <tr>
+            {selection ? (
+              <th scope="col" className="nf-table__selcol">
+                <input
+                  type="checkbox"
+                  className="nf-table__check"
+                  checked={allSelected}
+                  aria-label="Selecionar todas as linhas"
+                  onChange={toggleAll}
+                />
+              </th>
+            ) : null}
             {columns.map((c) => {
               const active = c.sortKey && sort?.key === c.sortKey
               const Icon = !active ? ArrowUpDown : sort?.direction === 'asc' ? ArrowUp : ArrowDown
@@ -91,7 +164,7 @@ export function DataTable<Row>({
         <tbody>
           {rows.length === 0 ? (
             <tr>
-              <td className="nf-table__empty" colSpan={columns.length}>
+              <td className="nf-table__empty" colSpan={columns.length + (selection ? 1 : 0)}>
                 {emptyMessage}
               </td>
             </tr>
@@ -100,10 +173,22 @@ export function DataTable<Row>({
               <tr
                 key={rowKey(row)}
                 data-clickable={onRowClick ? '' : undefined}
+                data-selected={selection?.selected.has(rowKey(row)) ? '' : undefined}
                 tabIndex={onRowClick ? 0 : undefined}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 onKeyDown={onRowClick ? (e) => onKey(e, row) : undefined}
               >
+                {selection ? (
+                  <td className="nf-table__selcol" onClick={(e) => e.stopPropagation()}>
+                    <input
+                      type="checkbox"
+                      className="nf-table__check"
+                      checked={selection.selected.has(rowKey(row))}
+                      aria-label={`${selectionLabel}: ${rowKey(row)}`}
+                      onChange={() => toggleOne(rowKey(row))}
+                    />
+                  </td>
+                ) : null}
                 {columns.map((c) => (
                   <td key={c.key} data-align={c.align}>
                     {c.cell ? c.cell(row) : ((row as Record<string, unknown>)[c.key] as ReactNode) ?? '—'}
@@ -114,6 +199,7 @@ export function DataTable<Row>({
           )}
         </tbody>
       </table>
+    </div>
     </div>
   )
 }
