@@ -1,0 +1,26 @@
+name: tokens-drift
+# Compara packages/tokens/tokens.json com a fonte única no repositório de standards.
+# Falha se as duas cópias divergirem (normas/fonte-unica-tokens.md, regra T1).
+# Requer o secret STANDARDS_REPO_TOKEN (PAT com leitura em org-neoflip/neoflip-engineering-standards).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout do repositório de standards
+        uses: actions/checkout@v4
+        with:
+          repository: org-neoflip/neoflip-engineering-standards
+          token: ${{ secrets.STANDARDS_REPO_TOKEN }}
+          path: standards
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-tokens-drift.mjs standards/normas/design-system/tokens.json
