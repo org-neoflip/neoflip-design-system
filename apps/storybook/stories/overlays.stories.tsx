@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Button, CommandPalette, Drawer, type CommandItem } from '@org-neoflip/ui'
+import { Button, CommandPalette, ConfirmDialog, Drawer, type CommandItem } from '@org-neoflip/ui'
 
 const meta = { title: 'Camadas/Drawer e paleta' } satisfies Meta
 export default meta
@@ -34,6 +34,30 @@ export const PaletaDeComandos: S = {
       <>
         <p>Abra com Ctrl+K ou pelo botão: <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>Abrir paleta</Button></p>
         <CommandPalette items={ITEMS} open={open} onOpenChange={setOpen} />
+      </>
+    )
+  },
+}
+
+export const ConfirmacaoDeExclusao: S = {
+  name: 'Confirmação de exclusão (regra 22)',
+  render: () => {
+    const [open, setOpen] = useState(false)
+    const [feita, setFeita] = useState(false)
+    return (
+      <>
+        <p>
+          Excluir, remover ou revogar nunca acontece no clique: sempre abre o <code>ConfirmDialog</code>.{' '}
+          <Button size="sm" variant="danger" onClick={() => setOpen(true)}>Excluir cliente…</Button>{' '}
+          {feita ? <strong>Excluído (simulação).</strong> : null}
+        </p>
+        <ConfirmDialog
+          open={open}
+          onOpenChange={setOpen}
+          title="Excluir cliente?"
+          description="O cliente Alpha e os vínculos dele serão removidos. Essa ação não pode ser desfeita."
+          onConfirm={async () => { await new Promise((r) => setTimeout(r, 600)); setFeita(true) }}
+        />
       </>
     )
   },
