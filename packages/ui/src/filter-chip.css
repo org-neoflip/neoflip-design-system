@@ -1,0 +1,24 @@
+/* FilterChip do design system NeoFlip. */
+.nf-chip {
+  display: inline-flex; align-items: center; gap: var(--nf-s2);
+  min-height: calc(var(--nf-size-control-sm) - 2px); padding: 0 var(--nf-s4);
+  border: 1px solid var(--nf-border-subtle); border-radius: var(--nf-r-full);
+  background: var(--nf-surface); color: var(--nf-text);
+  font: 600 var(--nf-fs-12) / 1 var(--nf-font); cursor: pointer;
+  transition: background var(--nf-t-fast) var(--nf-ease);
+}
+.nf-chip:hover:not(:disabled) { background: var(--nf-surface2); }
+/* Seleção = fundo cinza + peso (regra 17); a cor da borda nunca muda para indicar seleção. */
+.nf-chip[data-active] { background: var(--nf-surface2); font-weight: 700; }
+.nf-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+.nf-chip:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
+.nf-chip__count {
+  min-width: var(--nf-s4); height: var(--nf-s4); padding: 0 var(--nf-s1);
+  border-radius: var(--nf-r-full); display: inline-grid; place-items: center;
+  background: var(--nf-border-subtle); color: var(--nf-text2);
+  font: 700 var(--nf-fs-11) / 1 var(--nf-font);
+}
+.nf-chip__count[data-tone='err'] { background: var(--nf-err); color: var(--nf-on-primary); }
+@media (forced-colors: active) {
+  .nf-chip[data-active] { outline: 2px solid ButtonText; outline-offset: -2px; }
+}

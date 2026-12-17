@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import { axe } from 'vitest-axe'
 import { AreaChart, BarChart, ComboChart, DonutChart, LineChart, MatrixChart, RadarChart, Treemap } from './index.js'
 import { niceMax } from './shapes.js'
+import { barCellProps } from './chart.js'
 
 const data = [
   { mes: 'Jan', receita: 10, custo: 4 },
@@ -131,5 +132,39 @@ describe('MatrixChart', () => {
   it('sem violações de acessibilidade (axe)', async () => {
     const { container } = render(el)
     expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('BarChart com projeção', () => {
+  it('barCellProps: linha projected vira contorno tracejado sem preenchimento', () => {
+    const proj = barCellProps({ v: 140, projected: true }, 'var(--nf-chart-1)', 'var(--nf-chart-1)')
+    expect(proj.fill).toBe('transparent')
+    expect(proj.strokeDasharray).toBeTruthy()
+    expect(proj.stroke).toBe('var(--nf-chart-1)')
+    expect(proj.style).toBeUndefined()
+  })
+  it('barCellProps: linha normal mantém preenchimento e brilho', () => {
+    const normal = barCellProps({ v: 100 }, 'var(--nf-chart-1)', 'var(--nf-chart-1)') as { fill: string; style: unknown }
+    expect(normal.fill).toBe('var(--nf-chart-1)')
+    expect(normal.style).toBeTruthy()
+    expect('strokeDasharray' in normal).toBe(false)
+  })
+  it('barCellProps: projeção não se aplica a empilhado', () => {
+    const st = barCellProps({ v: 140, projected: true }, 'var(--nf-chart-1)', 'var(--nf-chart-1)', true)
+    expect(st.fill).toBe('var(--nf-chart-1)')
+  })
+  it('renderiza sem quebrar com linhas projetadas', () => {
+    render(
+      <BarChart
+        label="Faturamento"
+        data={[
+          { l: 'out', v: 100 },
+          { l: 'dez (proj.)', v: 140, projected: true },
+        ]}
+        xKey="l"
+        series={[{ key: 'v', label: 'Receita' }]}
+      />,
+    )
+    expect(screen.getByText('Faturamento')).toBeInTheDocument()
   })
 })

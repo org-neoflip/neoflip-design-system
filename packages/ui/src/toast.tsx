@@ -3,16 +3,26 @@ import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { STATUS_ICONS, type FeedbackStatus } from './status-icons.js'
 
+export interface ToastAction {
+  /** Rótulo do botão de ação (ex.: "Desfazer"). */
+  label: string
+  onClick: () => void
+}
+
 export interface ToastOptions {
   status?: FeedbackStatus
   title: ReactNode
   description?: ReactNode
-  /** ms até sumir; 0 mantém até o usuário fechar. Padrão: 5000 (erros: 0). */
+  /** ms até sumir; 0 mantém até o usuário fechar. Padrão: 5000 (erros: 0; com ação: 8000). */
   timeout?: number
+  /** Ação no toast (ex.: Desfazer) — para o que é reversível; nunca para navegar. */
+  action?: ToastAction
 }
 
 function Toasts({ closeLabel }: { closeLabel: string }) {
-  const { toasts } = BaseToast.useToastManager()
+  const manager = BaseToast.useToastManager()
+  const { toasts } = manager
+  const m_close = (id: string) => manager.close(id)
   return (
     <>
       {toasts.map((t) => {
@@ -26,6 +36,18 @@ function Toasts({ closeLabel }: { closeLabel: string }) {
                 <BaseToast.Title className="nf-toast__title" />
                 <BaseToast.Description className="nf-toast__desc" />
               </div>
+              {(t as { action?: ToastAction }).action ? (
+                <button
+                  type="button"
+                  className="nf-toast__action"
+                  onClick={() => {
+                    ;(t as { action?: ToastAction }).action?.onClick()
+                    m_close(t.id)
+                  }}
+                >
+                  {(t as { action?: ToastAction }).action?.label}
+                </button>
+              ) : null}
               <BaseToast.Close className="nf-toast__close" aria-label={closeLabel}>
                 <X size={16} aria-hidden="true" />
               </BaseToast.Close>
@@ -58,14 +80,15 @@ export function ToastProvider({ children, closeLabel = 'Fechar' }: { children: R
 export function useToast() {
   const m = BaseToast.useToastManager()
   return {
-    show: ({ status = 'info', title, description, timeout }: ToastOptions) =>
+    show: ({ status = 'info', title, description, timeout, action }: ToastOptions) =>
       m.add({
         type: status,
         title,
         description,
-        timeout: timeout ?? (status === 'err' ? 0 : undefined),
+        timeout: timeout ?? (status === 'err' ? 0 : action ? 8000 : undefined),
         priority: status === 'err' || status === 'warn' ? 'high' : 'low',
-      }),
+        ...(action ? { action } : {}),
+      } as Parameters<typeof m.add>[0]),
     close: (id?: string) => m.close(id),
   }
 }

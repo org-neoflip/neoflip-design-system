@@ -229,6 +229,23 @@ export interface BarChartProps extends ChartBaseProps {
   colorBy?: (row: Record<string, unknown>) => string | undefined
   /** Preenchimento em degradê da cor da série (padrão true; não se aplica a empilhado). */
   gradient?: boolean
+  /** Linha de dados com `projected: true` vira barra projetada: contorno tracejado sem preenchimento
+   * (previsão, meta projetada) — sempre com rótulo ou legenda explicando o que é projeção. Não se aplica a empilhado. */
+}
+
+/** A projeção se vê e se explica: contorno tracejado, sem preenchimento nem brilho. */
+const projectedCell = (c: string) => ({
+  fill: 'transparent',
+  stroke: c,
+  strokeWidth: 1.6,
+  strokeDasharray: '5 3',
+})
+const isProjected = (row: Record<string, unknown>) => row.projected === true
+
+/** Decide a pintura da célula: projetada (tracejada) ou preenchida com brilho. Exportada para teste. */
+export function barCellProps(row: Record<string, unknown>, c: string, fill: string, stacked?: boolean): Record<string, unknown> {
+  if (!stacked && isProjected(row)) return projectedCell(c)
+  return { fill, style: stacked ? undefined : barGlow(c) }
 }
 
 /** Brilho suave sob a barra, da própria cor (norma, regra 7): nunca sombra preta. */
@@ -266,8 +283,8 @@ export function BarChart(p: BarChartProps) {
         {series.map((s, i) => (
           <Bar key={s.key} dataKey={s.key} name={s.label} fill={useGrad ? `url(#${gradId}-${i})` : color(s, i)} stackId={stacked ? 's' : undefined} radius={stacked ? 0 : 6} hide={hidden.has(s.key)} isAnimationActive={!reduced}>
             {colorBy
-              ? data.map((row, j) => { const cc = cellColors[j]; return <Cell key={j} fill={useGrad ? `url(#${gradId}-${gradIndex.get(cc)})` : cc} style={stacked ? undefined : barGlow(cc)} /> })
-              : stacked ? null : data.map((_row, j) => <Cell key={j} fill={useGrad ? `url(#${gradId}-${i})` : color(s, i)} style={barGlow(color(s, i))} />)}
+              ? data.map((row, j) => { const cc = cellColors[j]; return <Cell key={j} {...barCellProps(row, cc, useGrad ? `url(#${gradId}-${gradIndex.get(cc)})` : cc, stacked)} /> })
+              : stacked ? null : data.map((row, j) => <Cell key={j} {...barCellProps(row, color(s, i), useGrad ? `url(#${gradId}-${i})` : color(s, i), stacked)} />)}
             {showValues ? <LabelList dataKey={s.key} position={rows ? 'right' : 'top'} formatter={(v: unknown) => (formatValue ? formatValue(asNum(v)) : String(v))} /> : null}
           </Bar>
         ))}

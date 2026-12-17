@@ -1,0 +1,27 @@
+/* Telas de estado de autenticação do design system NeoFlip. */
+.nf-authstate {
+  min-height: 100vh; display: grid; place-items: center;
+  padding: var(--nf-s6); background: var(--nf-bg);
+}
+.nf-authstate__card {
+  width: calc(var(--nf-s12) * 9); max-width: 100%; padding: var(--nf-s8);
+  border-radius: var(--nf-r-xl); text-align: center;
+  background: var(--nf-surface); border: 1px solid var(--nf-border-subtle);
+  box-shadow: var(--nf-shadow-lg);
+  display: grid; justify-items: center; gap: var(--nf-s2);
+}
+.nf-authstate__icon {
+  width: calc(var(--nf-s8) * 2); height: calc(var(--nf-s8) * 2); border-radius: var(--nf-r-xl);
+  display: grid; place-items: center; margin-bottom: var(--nf-s2);
+}
+.nf-authstate__icon[data-tone='warn'] { background: var(--nf-warn-bg); color: var(--nf-warn); }
+.nf-authstate__icon[data-tone='err'] { background: var(--nf-err-bg); color: var(--nf-err); }
+.nf-authstate__icon[data-tone='ok'] { background: var(--nf-ok-bg); color: var(--nf-ok); }
+.nf-authstate__icon[data-tone='primary'] { background: var(--nf-info-bg); color: var(--nf-primary-text); }
+.nf-authstate__icon--inline { margin: 0 auto var(--nf-s2); }
+.nf-authstate__title { margin: 0; color: var(--nf-text); font: 800 var(--nf-fs-24) / 1.2 var(--nf-font-display); }
+.nf-authstate__text { margin: 0 0 var(--nf-s4); color: var(--nf-text2); font: 400 var(--nf-fs-14) / 1.6 var(--nf-font); }
+.nf-forbidden {
+  display: grid; place-items: center; justify-items: center; gap: var(--nf-s2);
+  padding: var(--nf-s8) var(--nf-s4); text-align: center; max-width: calc(var(--nf-s12) * 9); margin: 0 auto;
+}

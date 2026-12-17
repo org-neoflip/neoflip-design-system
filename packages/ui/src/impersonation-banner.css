@@ -1,0 +1,19 @@
+/* ImpersonationBanner do design system NeoFlip. */
+.nf-imperson {
+  display: flex; align-items: center; justify-content: center; gap: var(--nf-s3);
+  padding: var(--nf-s2) var(--nf-s4);
+  background: var(--nf-warn-bg); color: var(--nf-text);
+  border-bottom: 1px solid var(--nf-border-subtle);
+  font: 500 var(--nf-fs-13) / 1.4 var(--nf-font);
+}
+.nf-imperson svg { color: var(--nf-warn); flex-shrink: 0; }
+.nf-imperson__text strong { font-weight: 700; }
+.nf-imperson__end {
+  display: inline-flex; align-items: center; gap: var(--nf-s1);
+  padding: var(--nf-s1) var(--nf-s3); border-radius: var(--nf-r-full);
+  border: 1px solid var(--nf-border); background: var(--nf-surface);
+  color: var(--nf-text); font: 700 var(--nf-fs-12) / 1 var(--nf-font); cursor: pointer;
+  flex-shrink: 0;
+}
+.nf-imperson__end:hover { background: var(--nf-surface2); }
+.nf-imperson__end:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }

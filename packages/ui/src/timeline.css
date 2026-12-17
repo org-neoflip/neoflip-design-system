@@ -1,0 +1,23 @@
+/* Timeline do design system NeoFlip. */
+.nf-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nf-s2); }
+.nf-timeline__item {
+  display: flex; align-items: flex-start; gap: var(--nf-s3);
+  padding: var(--nf-s2) var(--nf-s3); border-radius: var(--nf-r-md);
+  border: 1px solid var(--nf-border-subtle); background: var(--nf-surface);
+}
+.nf-timeline__icon {
+  width: var(--nf-s8); height: var(--nf-s8); border-radius: var(--nf-r-sm); flex-shrink: 0;
+  display: grid; place-items: center;
+  background: var(--nf-surface2); color: var(--nf-primary-text);
+}
+.nf-timeline__body { flex: 1; min-width: 0; display: grid; gap: var(--nf-s1); }
+.nf-timeline__head { display: flex; align-items: center; gap: var(--nf-s2); }
+.nf-timeline__type {
+  color: var(--nf-muted); font: 700 var(--nf-fs-11) / 1.2 var(--nf-font);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.nf-timeline__at { margin-left: auto; color: var(--nf-muted); font: 400 var(--nf-fs-11) / 1.2 var(--nf-mono); white-space: nowrap; }
+.nf-timeline__main { display: flex; align-items: center; gap: var(--nf-s2); flex-wrap: wrap; }
+.nf-timeline__title { flex: 1; min-width: 0; color: var(--nf-text); font: 600 var(--nf-fs-13) / 1.4 var(--nf-font); overflow-wrap: anywhere; }
+.nf-timeline__detail { color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }
+.nf-timeline__empty { margin: 0; color: var(--nf-muted); font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); }

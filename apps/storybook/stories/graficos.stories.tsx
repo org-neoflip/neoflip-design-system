@@ -107,6 +107,24 @@ export const MatrizDePriorizacao: S = {
     details={[{ label: 'Risco', value: (r) => String(r.risco) }]}
     quadrants={{ topLeft: { label: 'QUICK WINS', color: 'var(--nf-ok)' }, topRight: { label: 'ESTRATÉGICOS', color: 'var(--nf-primary)' }, bottomLeft: { label: 'PREENCHER LACUNAS', color: 'var(--nf-chart-6)' }, bottomRight: { label: 'REAVALIAR', color: 'var(--nf-err)' } }} />,
 }
+export const BarrasComProjecao: S = {
+  render: () => (
+    <div>
+      <p style={{ color: 'var(--nf-text2)', fontSize: 'var(--nf-fs-14)', maxWidth: 720, margin: '0 0 var(--nf-s3)' }}>
+        Regra 36: o projetado é contorno tracejado sem preenchimento — nunca a mesma barra cheia com outra cor.
+        O rótulo da categoria diz que é projeção; quem lê sabe o que é fato e o que é estimativa.
+      </p>
+      <BarChart label="Receita realizada e projetada" xKey="mes" xLabel="Mês" formatValue={brl}
+        data={[
+          ...MESES.slice(0, 4).map((m) => ({ mes: m.mes, receita: m.receita })),
+          { mes: 'nov', receita: 190000 },
+          { mes: 'dez (proj.)', receita: 212000, projected: true },
+          { mes: 'jan (proj.)', receita: 228000, projected: true },
+        ]}
+        series={[{ key: 'receita', label: 'Receita' }]} />
+    </div>
+  ),
+}
 export const SemDados: S = {
   render: () => <BarChart label="Receita por mês" data={[]} xKey="mes" series={SERIES} emptyText="Nenhum lançamento ainda. Cadastre ou importe um CSV." />,
 }

@@ -48,3 +48,13 @@
 .nf-toast__close:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) { .nf-toast { transition: none; } }
 
+
+/* Ação no toast (ex.: Desfazer). */
+.nf-toast__action {
+  flex-shrink: 0; align-self: center;
+  padding: var(--nf-s1) var(--nf-s3); border-radius: var(--nf-r-full);
+  border: 1px solid var(--nf-accent); background: transparent;
+  color: var(--nf-accent); font: 700 var(--nf-fs-12) / 1 var(--nf-font); cursor: pointer;
+}
+.nf-toast__action:hover { background: color-mix(in srgb, var(--nf-accent) 14%, transparent); }
+.nf-toast__action:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
