@@ -8,10 +8,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm ci
+      - name: Changeset obrigatório quando packages/ mudam
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-changeset.mjs origin/${{ github.base_ref }}
       - run: npm run tokens:build
       - run: npm run tokens:check
       - run: npm -w @org-neoflip/ui run typecheck

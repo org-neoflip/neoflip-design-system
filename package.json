@@ -3,11 +3,22 @@
   "private": true,
   "version": "0.0.0",
   "description": "Design system NeoFlip: @org-neoflip/tokens, @org-neoflip/ui e marcas.",
-  "workspaces": ["packages/*", "apps/*"],
-  "engines": { "node": ">=20" },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "tokens:sync": "node scripts/sync-tokens.mjs",
     "tokens:build": "node packages/tokens/build.mjs",
-    "tokens:check": "node scripts/check-tokens.mjs"
+    "tokens:check": "node scripts/check-tokens.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "changeset:check": "node scripts/check-changeset.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.9"
   }
 }
