@@ -10,6 +10,7 @@ import { Timeline } from './timeline'
 import { PasswordStrength, passwordScore } from './password-strength'
 import { OtpInput } from './otp-input'
 import { SlaBadge } from './sla-badge'
+import { DashboardGrid } from './dashboard-grid'
 import { ImpersonationBanner } from './impersonation-banner'
 import { ForbiddenState, SessionExpiredScreen } from './auth-screens'
 import { AttachmentChips, formatFileSize } from './file-upload'
@@ -269,3 +270,42 @@ function ToastTrigger({ onUndo }: { onUndo: () => void }) {
   const toast = useToast()
   return <button onClick={() => toast.show({ status: 'ok', title: 'Sessão encerrada', action: { label: 'Desfazer', onClick: onUndo } })}>disparar</button>
 }
+
+describe('DashboardGrid', () => {
+  const widgets = [
+    { id: 'a', title: 'Faturamento', children: 'AA' },
+    { id: 'b', title: 'Clientes', children: 'BB' },
+    { id: 'c', title: 'Alertas', children: 'CC' },
+  ]
+  it('move por setas com anúncio — alternativa a arrastar', async () => {
+    const onChange = vi.fn()
+    render(<DashboardGrid widgets={widgets} onChange={onChange} ariaLabel="Workspace" />)
+    await userEvent.click(screen.getByRole('button', { name: 'Mover Clientes para antes' }))
+    const [novos] = onChange.mock.calls[0]
+    expect(novos.map((w: { id: string }) => w.id)).toEqual(['b', 'a', 'c'])
+    expect(screen.getByRole('status')).toHaveTextContent(/Clientes movido/)
+  })
+  it('redimensiona ciclando os tamanhos', async () => {
+    const onChange = vi.fn()
+    render(<DashboardGrid widgets={widgets} onChange={onChange} ariaLabel="Workspace" />)
+    await userEvent.click(screen.getByRole('button', { name: /Redimensionar Alertas/ }))
+    const [novos] = onChange.mock.calls[0]
+    expect(novos.find((w: { id: string }) => w.id === 'c').size).toBe('lg')
+  })
+  it('oculta e restaura painel', async () => {
+    const onChange = vi.fn()
+    const { rerender } = render(<DashboardGrid widgets={widgets} hidden={[]} onChange={onChange} ariaLabel="Workspace" />)
+    await userEvent.click(screen.getByRole('button', { name: 'Ocultar Alertas' }))
+    const [, ocultos] = onChange.mock.calls[0]
+    expect(ocultos).toEqual(['c'])
+    rerender(<DashboardGrid widgets={widgets} hidden={['c']} onChange={onChange} ariaLabel="Workspace" />)
+    expect(screen.queryByText('CC')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /Alertas/ }))
+    const [, restaurado] = onChange.mock.calls[1]
+    expect(restaurado).toEqual([])
+  })
+  it('sem violações axe', async () => {
+    const { container } = render(<DashboardGrid widgets={widgets} hidden={['c']} onChange={() => undefined} ariaLabel="Workspace" />)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})

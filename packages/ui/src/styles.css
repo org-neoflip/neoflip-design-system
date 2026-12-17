@@ -52,6 +52,7 @@
 @import './impersonation-banner.css';
 @import './auth-screens.css';
 @import './file-upload.css';
+@import './dashboard-grid.css';
 @import './kanban.css';
 @import './chat.css';
 @import './ai-panel.css';
