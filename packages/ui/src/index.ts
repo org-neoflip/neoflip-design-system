@@ -74,6 +74,23 @@ export type { DateRange, DateRangePickerProps, DateRangePreset } from './date-ra
 export { CommandPalette } from './command-palette.js'
 export type { CommandItem, CommandPaletteProps } from './command-palette.js'
 export { useCountUp, usePrefersReducedMotion } from './use-count-up.js'
+export {
+  celular,
+  cep,
+  cnpj,
+  composeValidators,
+  email,
+  maskCelular,
+  maskCep,
+  maskCnpj,
+  maskTelefone,
+  masks,
+  onlyDigits,
+  required,
+  telefone,
+  validators,
+} from './validation.js'
+export type { Validator } from './validation.js'
 export type { CountUpOptions } from './use-count-up.js'
 export type { ProgressProps, ProgressTone } from './progress.js'
 export { formatCombo, ShortcutsProvider, useHotkey } from './shortcuts.js'
