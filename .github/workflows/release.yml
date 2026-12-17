@@ -1,0 +1,28 @@
+name: release
+# Abre/atualiza o PR "Version Packages" com changelogs gerados pelos changesets.
+# NÃO publica no npm: publicação continua manual via publish.yml (tag v*).
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Criar PR de versionamento (changelog, sem publicar)
+        uses: changesets/action@v1
+        with:
+          version: npm run version-packages
+          title: "chore: version packages (changelogs)"
+          commit: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
