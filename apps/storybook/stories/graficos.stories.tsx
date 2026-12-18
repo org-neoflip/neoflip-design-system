@@ -22,7 +22,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
-    // a11y-todo: contraste da paleta categórica seq-* com texto escuro mede 4,38:1 (abaixo de 4,5 para 11px) — decisão de design pendente (par de texto das cores de série); aria-hidden-focus no plot recharts sob investigação. Não mascarar outras violações: qualquer uma nova deve ser tratada como erro.
+    // a11y-todo: contraste da paleta categórica seq-* com texto escuro mede 4,38:1 (abaixo de 4,5 para 11 px) — decisão de design pendente (par de texto das cores de série); aria-hidden-focus no plot recharts sob investigação. Não mascarar outras violações: qualquer uma nova deve ser tratada como erro.
     a11y: { test: 'todo' },
     docs: {
       description: {

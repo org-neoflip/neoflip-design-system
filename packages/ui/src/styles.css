@@ -8,6 +8,7 @@
 @import './input.css';
 @import './select.css';
 @import './checkbox.css';
+@import './radio.css';
 @import './switch.css';
 @import './alert.css';
 @import './tooltip.css';
@@ -56,3 +57,5 @@
 @import './kanban.css';
 @import './chat.css';
 @import './ai-panel.css';
+@import './popover.css';
+@import './menu.css';

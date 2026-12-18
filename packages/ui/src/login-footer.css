@@ -1,0 +1,12 @@
+/* Rodapé do cartão de login (LoginFooter) — padrão visual do wireframe, em tokens. */
+.nf-login-footer {
+  display: grid;
+  justify-items: center;
+  gap: var(--nf-s2);
+  margin-top: var(--nf-s2);
+  padding-top: var(--nf-s4);
+  border-top: 1px solid var(--nf-border-subtle);
+}
+.nf-login-footer__mark img,
+.nf-login-footer__mark svg { display: block; height: calc(var(--nf-s12) * 2); width: auto; max-width: 100%; border-radius: var(--nf-r-xl); }
+.nf-login-footer__legal { margin: 0; text-align: center; color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }
