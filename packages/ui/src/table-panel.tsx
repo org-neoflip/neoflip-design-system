@@ -22,6 +22,10 @@ export interface TablePanelProps<Row> extends DataTableProps<Row> {
   /** Paginação controlada — normalmente resolvida no servidor. Omita só em tabela pequena e fechada
    *  (poucos itens conhecidos, sem crescimento). */
   pagination?: TablePanelPagination
+  /** Ações do cabeçalho do painel (lado direito, na linha do título) — filtros de escopo e
+   *  utilitários do painel como um todo, ex.: toggle "Só ociosas" + "Recuperar ociosas".
+   *  Ações de linha ou de exportação ficam na toolbar da tabela. */
+  actions?: ReactNode
 }
 
 /**
@@ -33,9 +37,9 @@ export interface TablePanelProps<Row> extends DataTableProps<Row> {
  * A ordem das ações da toolbar é contrato: Exportar e utilitários antes, ação primária por último,
  * e utilitários de mesma natureza com a mesma variante.
  */
-export function TablePanel<Row>({ title, subtitle, pagination, ...table }: TablePanelProps<Row>) {
+export function TablePanel<Row>({ title, subtitle, pagination, actions, ...table }: TablePanelProps<Row>) {
   return (
-    <Card title={title}>
+    <Card title={title} action={actions}>
       {subtitle ? <p className="nf-table-panel__subtitle">{subtitle}</p> : null}
       <DataTable<Row> {...table} />
       {pagination ? <Pagination {...pagination} /> : null}
