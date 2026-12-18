@@ -2,16 +2,17 @@
 .nf-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .nf-table__scroll { overflow-x: auto; }
 .nf-table__scroll:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: -3px; }
-.nf-table { width: 100%; border-collapse: collapse; color: var(--nf-text); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }
+.nf-table { width: 100%; border-collapse: collapse; color: var(--nf-text); font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); }
 .nf-table th {
-  padding: var(--nf-s2) var(--nf-s4);
+  padding: var(--nf-s2) var(--nf-s3);
   border-bottom: 1px solid var(--nf-border-subtle);
-  color: var(--nf-text2);
-  font: 600 var(--nf-fs-11) / 1.3 var(--nf-font);
+  color: var(--nf-muted);
+  font: 700 var(--nf-fs-11) / 1 var(--nf-font);
   text-align: start;
+  text-transform: uppercase;
   white-space: nowrap;
 }
-.nf-table td { padding: var(--nf-s3) var(--nf-s4); border-bottom: 1px solid var(--nf-border-subtle); vertical-align: middle; white-space: nowrap; }
+.nf-table td { padding: var(--nf-s3) calc(var(--nf-s4) - 2px); border-bottom: 1px solid var(--nf-border-subtle); vertical-align: middle; white-space: nowrap; }
 .nf-table th[data-align='end'],
 .nf-table td[data-align='end'] { text-align: end; }
 .nf-table tbody tr:last-child td { border-bottom: 0; }
@@ -36,23 +37,24 @@
 .nf-table__sort svg[data-active] { opacity: 1; color: var(--nf-primary-text); }
 
 /* Barra de ferramentas: busca + chips de filtro. */
-.nf-table__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-s2); padding: var(--nf-s3) 0; }
+.nf-table__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--nf-s2) + 2px); padding: 0 0 var(--nf-s3); }
 .nf-table__search {
-  height: var(--nf-size-control-sm); width: calc(var(--nf-s12) * 3); padding: 0 var(--nf-s3);
-  border: 1px solid var(--nf-border); border-radius: var(--nf-r-md);
+  height: calc(var(--nf-size-control-sm) + 2px); width: calc(var(--nf-s12) * 5); padding: 0 calc(var(--nf-s3) - 2px) 0 calc(var(--nf-s8) - 2px);
+  border: 1px solid var(--nf-border-subtle); border-radius: var(--nf-r-md);
   background: var(--nf-surface); color: var(--nf-text);
   font: 400 var(--nf-fs-12) / 1 var(--nf-font);
 }
+.nf-table__searchwrap { position: relative; display: inline-flex; align-items: center; }
+.nf-table__searchicon { position: absolute; left: calc(var(--nf-s3) - 2px); color: var(--nf-muted); pointer-events: none; display: inline-flex; }
 .nf-table__search:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
 .nf-table__chip {
-  padding: var(--nf-s1) var(--nf-s3); border: 1px solid var(--nf-border); border-radius: var(--nf-r-full);
-  background: var(--nf-surface); color: var(--nf-text2); cursor: pointer;
-  font: 600 var(--nf-fs-11) / 1.4 var(--nf-font);
-  min-height: var(--nf-size-target-min);
+  padding: var(--nf-s2) var(--nf-s4); border: 1px solid var(--nf-border-subtle); border-radius: var(--nf-r-full);
+  background: var(--nf-surface); color: var(--nf-text); cursor: pointer;
+  font: 600 var(--nf-fs-11) / 1 var(--nf-font);
   transition: background var(--nf-t-fast) var(--nf-ease);
 }
 .nf-table__chip:hover { background: var(--nf-surface2); color: var(--nf-text); }
-.nf-table__chip[data-active] { background: var(--nf-primary); border-color: var(--nf-primary); color: var(--nf-on-primary); }
+.nf-table__chip[data-active] { background: var(--nf-primary); color: var(--nf-on-primary); }
 .nf-table__chip:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
 
 /* Densidade. */
@@ -101,3 +103,8 @@
 .nf-table__emptyicon { color: var(--nf-text2); opacity: 0.7; }
 .nf-table__emptytitle { color: var(--nf-text); font: 700 var(--nf-fs-13) / 1.3 var(--nf-font); }
 .nf-table__emptytext { color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }
+
+/* Ordenação com glifos de texto (anatomia do wireframe de referência): inativo ↕ com
+   opacidade reduzida, ativo ↑/↓ na cor de marca — tamanho miúdo como na referência. */
+.nf-table__sortglyph { font-size: var(--nf-fs-10); opacity: 0.35; line-height: 1; }
+.nf-table__sortglyph[data-active] { opacity: 1; color: var(--nf-primary); }

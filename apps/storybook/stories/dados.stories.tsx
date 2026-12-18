@@ -16,11 +16,16 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `DataTable — a tabela corporativa: ordenação, filtros, paginação, seleção em lote e densidade \`compact\`/\`standard\`/\`comfortable\`.
+        component: `DataTable — a tabela corporativa. **Toda tabela dos produtos NeoFlip é desta forma** (regra 40 — anatomia canonizada a partir da tela de referência Gestão de Clientes › Relacionamento do wireframe):
+
+- **Toolbar:** busca à esquerda com ícone de lupa (altura 34, raio 10, padding \`0 10 px 0 30 px\`), chips de filtro em seguida (pill, padding 8/16, ativo em \\\`primary\\\` com borda sutil inalterada), espaçador, ações à direita (Exportar secundário, ação primária por último)
+- **Cabeçalho:** versalhete \\\`700 11 px/1\\\` em \\\`--nf-muted\\\`, padding 8/12, ordenação com glifos de texto — \\\`↕\\\` inativo a 35% de opacidade, \\\`↑\\\`/\\\`↓\\\` ativo na cor de marca, 10 px
+- **Corpo:** \\\`400 13 px/1.5\\\`, célula com padding 12/14 e borda inferior sutil; nenhuma célula quebra linha — trunca com reticências e tooltip (regra 39)
+- **Paginação:** botões 32×32 com \\\`«‹›»\\\`, faixa \\\`primeiro–último de N registros\\\` à esquerda, seletor \\\`N por página\\\`
 
 **Use:** densidade compacta em telas operacionais de volume; paginação server-side acima de ~mil linhas.
 
-**Não use:** tabela HTML crua fora dela; coluna de ações não pode ser cortada nem forçar rolagem (use ações fixas).`,
+**Não use:** tabela HTML crua fora dela; não mude a anatomia — variação exige ADR.`,
       },
     },
   }, title: 'Dados', component: DataTable } satisfies Meta<typeof DataTable>

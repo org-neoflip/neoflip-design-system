@@ -1,21 +1,22 @@
 /* Pagination do design system NeoFlip. */
-.nf-pagination { display: flex; align-items: center; justify-content: flex-end; gap: var(--nf-s4); flex-wrap: wrap; padding: var(--nf-s2) var(--nf-s4); color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
+.nf-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--nf-s3); flex-wrap: wrap; padding: var(--nf-s3) var(--nf-s1) 0; color: var(--nf-text2); font: 500 var(--nf-fs-11) / 1.4 var(--nf-font); }
 .nf-pagination__size { display: flex; align-items: center; gap: var(--nf-s2); }
-.nf-pagination__size .nf-select { width: auto; min-width: calc(var(--nf-s12) * 1.5); }
-.nf-pagination__nav { display: flex; gap: var(--nf-s1); }
+.nf-pagination__size .nf-select { width: auto; min-width: calc(var(--nf-s12) * 1.5); height: var(--nf-size-control-sm); border-radius: calc(var(--nf-r-md) - 2px); font: 500 var(--nf-fs-11) / 1 var(--nf-font); }
+.nf-pagination__nav { display: flex; align-items: center; gap: calc(var(--nf-s1) + 2px); }
 .nf-pagination__btn {
   display: grid;
   place-items: center;
   width: var(--nf-size-control-sm);
   height: var(--nf-size-control-sm);
   padding: 0;
-  border: 1px solid var(--nf-border);
-  border-radius: var(--nf-r-md);
-  background: var(--nf-surface);
-  color: var(--nf-text);
+  border: 1px solid var(--nf-border-subtle);
+  border-radius: calc(var(--nf-r-md) - 2px);
+  background: transparent;
+  color: var(--nf-text2);
   cursor: pointer;
+  font: 600 var(--nf-fs-12) / 1 var(--nf-font);
 }
 .nf-pagination__btn:hover:not(:disabled) { background: var(--nf-surface2); }
 .nf-pagination__btn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
-.nf-pagination__btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.nf-pagination__page { font: 600 var(--nf-fs-12) / 1.4 var(--nf-font); color: var(--nf-text); white-space: nowrap; }
+.nf-pagination__btn:disabled { opacity: 0.5; cursor: default; color: var(--nf-muted); }
+.nf-pagination__page { font: 600 var(--nf-fs-11) / 1 var(--nf-font); color: var(--nf-text); white-space: nowrap; padding: 0 calc(var(--nf-s2) - 2px); }

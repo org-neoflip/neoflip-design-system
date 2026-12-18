@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
+import { Search } from 'lucide-react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { Tooltip } from './tooltip'
 
@@ -123,6 +123,19 @@ export function DataTable<Row>({
     <div className="nf-table__wrap">
       {hasToolbar ? (
         <div className="nf-table__toolbar">
+          {onSearchChange ? (
+            <span className="nf-table__searchwrap">
+              <span className="nf-table__searchicon" aria-hidden="true"><Search size={14} /></span>
+              <input
+                type="search"
+                className="nf-table__search"
+                value={search ?? ''}
+                placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
+                onChange={(e) => onSearchChange(e.target.value)}
+              />
+            </span>
+          ) : null}
           {filters?.map((f) => (
             <button
               key={f.key}
@@ -136,16 +149,6 @@ export function DataTable<Row>({
             </button>
           ))}
           <span className="nf-table__toolbar-end">
-            {onSearchChange ? (
-              <input
-                type="search"
-                className="nf-table__search"
-                value={search ?? ''}
-                placeholder={searchPlaceholder}
-                aria-label={searchPlaceholder}
-                onChange={(e) => onSearchChange(e.target.value)}
-              />
-            ) : null}
             {selects?.map((s) => (
               <span key={s.key} className="nf-table__selectwrap">
                 <label className="nf-table__selectlabel" htmlFor={`nf-table-select-${s.key}`}>{s.label}:</label>
@@ -181,7 +184,7 @@ export function DataTable<Row>({
             ) : null}
             {columns.map((c) => {
               const active = c.sortKey && sort?.key === c.sortKey
-              const Icon = !active ? ArrowUpDown : sort?.direction === 'asc' ? ArrowUp : ArrowDown
+              const glyph = !active ? '↕' : sort?.direction === 'asc' ? '↑' : '↓'
               return (
                 <th
                   key={c.key}
@@ -192,7 +195,7 @@ export function DataTable<Row>({
                   {c.sortKey && onSortChange ? (
                     <button type="button" className="nf-table__sort" onClick={() => toggle(c)}>
                       {c.header}
-                      <Icon size={14} aria-hidden="true" data-active={active ? '' : undefined} />
+                      <span className="nf-table__sortglyph" aria-hidden="true" data-active={active ? '' : undefined}>{glyph}</span>
                     </button>
                   ) : (
                     c.header

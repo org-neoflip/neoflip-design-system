@@ -1,4 +1,3 @@
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
 import { Select } from './select.js'
 
 export interface PaginationLabels {
@@ -71,16 +70,16 @@ export function Pagination({
       <span className="nf-pagination__page" aria-current="page">{labels.pageOf(page, pages)}</span>
       <div className="nf-pagination__nav">
         <button type="button" className="nf-pagination__btn" aria-label={labels.first} disabled={page <= 1} onClick={() => onPageChange(1)}>
-          <ChevronsLeft size={18} aria-hidden="true" />
+          <span aria-hidden="true">«</span>
         </button>
         <button type="button" className="nf-pagination__btn" aria-label={labels.previous} disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
-          <ChevronLeft size={18} aria-hidden="true" />
+          <span aria-hidden="true">‹</span>
         </button>
         <button type="button" className="nf-pagination__btn" aria-label={labels.next} disabled={page >= pages} onClick={() => onPageChange(page + 1)}>
-          <ChevronRight size={18} aria-hidden="true" />
+          <span aria-hidden="true">›</span>
         </button>
         <button type="button" className="nf-pagination__btn" aria-label={labels.last} disabled={page >= pages} onClick={() => onPageChange(pages)}>
-          <ChevronsRight size={18} aria-hidden="true" />
+          <span aria-hidden="true">»</span>
         </button>
       </div>
     </nav>
