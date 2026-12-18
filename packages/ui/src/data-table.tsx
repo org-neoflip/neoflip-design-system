@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import type { KeyboardEvent, ReactNode } from 'react'
+import { Tooltip } from './tooltip'
 
 export type SortDirection = 'asc' | 'desc'
 export interface SortState {
@@ -16,6 +17,14 @@ export interface DataTableColumn<Row> {
   /** Chave de ordenação enviada ao servidor. Sem ela, a coluna não ordena. */
   sortKey?: string
   align?: 'start' | 'end'
+  /** Fonte mono miúda na célula — anatomia de identificador e data/hora (regra 40). */
+  mono?: boolean
+  /** Linha secundária miúda e apagada sob o valor principal — célula de duas linhas
+   *  (nome + e-mail, assunto + produto). O principal trunca com reticências (regra 39). */
+  sub?: (row: Row) => ReactNode
+  /** Texto trunca com reticências e se revela completo no tooltip (mouse ou foco de teclado).
+   *  Padrão: true para valores de texto simples; false em colunas de número/data/badge. */
+  truncate?: boolean
 }
 
 export interface DataTableProps<Row> {
@@ -42,6 +51,19 @@ export interface DataTableProps<Row> {
   /** Seleção de linhas com checkbox: ids selecionados e callback. */
   selection?: { selected: ReadonlySet<string | number>; onChange: (next: Set<string | number>) => void }
   selectionLabel?: string
+  /** Dropdowns de filtro na barra de ferramentas, com micro-rótulo em versalhete
+   *  (regra 40: busca, depois os dropdowns, na lateral direita da toolbar). */
+  selects?: readonly {
+    key: string
+    label: string
+    value: string
+    options: readonly { value: string; label: string }[]
+    onChange: (value: string) => void
+  }[]
+  /** Ações utilitárias no fim da barra de ferramentas (ex.: exportar CSV). */
+  toolbarActions?: ReactNode
+  /** Estado vazio rico (regra 40): ícone, título que diz o que falta e texto que orienta a ação. */
+  emptyState?: { icon?: ReactNode; title: string; text: string }
 }
 
 /**
@@ -65,6 +87,9 @@ export function DataTable<Row>({
   filters,
   selection,
   selectionLabel = 'Selecionar linha',
+  selects,
+  toolbarActions,
+  emptyState,
 }: DataTableProps<Row>) {
   const allKeys = rows.map(rowKey)
   const allSelected = selection ? allKeys.length > 0 && allKeys.every((k) => selection.selected.has(k)) : false
@@ -82,7 +107,7 @@ export function DataTable<Row>({
     else next.add(k)
     selection.onChange(next)
   }
-  const hasToolbar = onSearchChange || (filters && filters.length > 0)
+  const hasToolbar = onSearchChange || (filters && filters.length > 0) || (selects && selects.length > 0) || toolbarActions
   const toggle = (c: DataTableColumn<Row>) => {
     if (!c.sortKey || !onSortChange) return
     const same = sort?.key === c.sortKey
@@ -98,16 +123,6 @@ export function DataTable<Row>({
     <div className="nf-table__wrap">
       {hasToolbar ? (
         <div className="nf-table__toolbar">
-          {onSearchChange ? (
-            <input
-              type="search"
-              className="nf-table__search"
-              value={search ?? ''}
-              placeholder={searchPlaceholder}
-              aria-label={searchPlaceholder}
-              onChange={(e) => onSearchChange(e.target.value)}
-            />
-          ) : null}
           {filters?.map((f) => (
             <button
               key={f.key}
@@ -120,6 +135,32 @@ export function DataTable<Row>({
               {f.label}
             </button>
           ))}
+          <span className="nf-table__toolbar-end">
+            {onSearchChange ? (
+              <input
+                type="search"
+                className="nf-table__search"
+                value={search ?? ''}
+                placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
+                onChange={(e) => onSearchChange(e.target.value)}
+              />
+            ) : null}
+            {selects?.map((s) => (
+              <span key={s.key} className="nf-table__selectwrap">
+                <label className="nf-table__selectlabel" htmlFor={`nf-table-select-${s.key}`}>{s.label}:</label>
+                <select
+                  id={`nf-table-select-${s.key}`}
+                  className="nf-table__select"
+                  value={s.value}
+                  onChange={(e) => s.onChange(e.target.value)}
+                >
+                  {s.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                </select>
+              </span>
+            ))}
+            {toolbarActions}
+          </span>
         </div>
       ) : null}
     <div className={['nf-table__scroll', className].filter(Boolean).join(' ')} role="region" aria-label={caption} tabIndex={0}>
@@ -165,7 +206,13 @@ export function DataTable<Row>({
           {rows.length === 0 ? (
             <tr>
               <td className="nf-table__empty" colSpan={columns.length + (selection ? 1 : 0)}>
-                {emptyMessage}
+                {emptyState ? (
+                  <span className="nf-table__emptybox">
+                    {emptyState.icon ? <span className="nf-table__emptyicon" aria-hidden="true">{emptyState.icon}</span> : null}
+                    <b className="nf-table__emptytitle">{emptyState.title}</b>
+                    <span className="nf-table__emptytext">{emptyState.text}</span>
+                  </span>
+                ) : emptyMessage}
               </td>
             </tr>
           ) : (
@@ -189,11 +236,22 @@ export function DataTable<Row>({
                     />
                   </td>
                 ) : null}
-                {columns.map((c) => (
-                  <td key={c.key} data-align={c.align}>
-                    {c.cell ? c.cell(row) : ((row as Record<string, unknown>)[c.key] as ReactNode) ?? '—'}
-                  </td>
-                ))}
+                {columns.map((c) => {
+                  const raw = c.cell ? c.cell(row) : ((row as Record<string, unknown>)[c.key] as ReactNode) ?? '—'
+                  const isText = typeof raw === 'string'
+                  const trunc = c.truncate ?? (isText && raw.length > 0)
+                  const main = isText && trunc ? <Truncated text={raw} /> : raw
+                  return (
+                    <td key={c.key} data-align={c.align} data-mono={c.mono ? '' : undefined}>
+                      {c.sub ? (
+                        <span className="nf-table__twoline">
+                          {main}
+                          <span className="nf-table__sub">{c.sub(row)}</span>
+                        </span>
+                      ) : main}
+                    </td>
+                  )
+                })}
               </tr>
             ))
           )}
@@ -202,4 +260,16 @@ export function DataTable<Row>({
     </div>
     </div>
   )
+}
+
+/** Texto em linha única truncado com reticências; o conteúdo completo aparece no
+ *  tooltip ao passar o mouse ou focar com o teclado (regra 39). Focável para o
+ *  tooltip abrir sem mouse. */
+export function Truncated({ text, className }: { text: string; className?: string }) {
+  const span = (
+    <span tabIndex={0} className={['nf-table__trunc', className].filter(Boolean).join(' ')}>
+      {text}
+    </span>
+  )
+  return <Tooltip content={text}>{span}</Tooltip>
 }

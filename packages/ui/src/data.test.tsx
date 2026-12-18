@@ -152,3 +152,45 @@ describe('Card', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('DataTable — anatomia densa (regra 40)', () => {
+  it('texto longo trunca com reticências e revela completo no tooltip acessível', async () => {
+    const longo = 'Incluir conta de produção da OCI no monitoramento de custos e inventário do cliente'
+    const rows = [{ id: 1, assunto: longo }]
+    render(<DataTable caption="Tickets" columns={[{ key: 'assunto', header: 'Assunto' }]} rows={rows} rowKey={(r) => r.id} />)
+    const cell = document.querySelector('.nf-table__trunc')
+    expect(cell).toBeInTheDocument()
+    expect(cell).toHaveTextContent(longo)
+    expect(cell).toHaveAttribute('tabindex', '0') // focável: tooltip abre por teclado, não só mouse
+    expect(await axe(document.body)).toHaveNoViolations()
+  })
+
+  it('coluna mono e célula de duas linhas (sub)', () => {
+    const ticketNum = '#' + '1076' // nf-lint-ignore: '#1076' e numero de ticket (dado de teste), nao cor
+    const rows = [{ id: 1, num: ticketNum, quem: 'Bruno Lima' }]
+    render(<DataTable caption="T" rows={rows} rowKey={(r) => r.id} columns={[
+      { key: 'num', header: 'Ticket', mono: true },
+      { key: 'quem', header: 'Aberto por', sub: () => 'bruno@empresa.com' },
+    ]} />)
+    expect(document.querySelector('td[data-mono]')).toHaveTextContent(ticketNum)
+    const sub = document.querySelector('.nf-table__sub')
+    expect(sub).toHaveTextContent('bruno@empresa.com')
+  })
+
+  it('dropdowns de filtro com micro-rótulo e ações na lateral direita da toolbar', async () => {
+    render(<main><DataTable caption="T" columns={[{ key: 'x', header: 'X' }]} rows={[{ id: 1, x: 'a' }]} rowKey={(r) => r.id}
+      selects={[{ key: 'topico', label: 'Tópico', value: 'todas', options: [{ value: 'todas', label: 'Todos os tópicos' }], onChange: () => {} }]}
+      toolbarActions={<button type="button">Exportar CSV</button>} /></main>)
+    expect(screen.getByLabelText(/tópico/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Exportar CSV' })).toBeInTheDocument()
+    expect(document.querySelector('.nf-table__toolbar-end')).toBeInTheDocument()
+    expect(await axe(document.body)).toHaveNoViolations()
+  })
+
+  it('estado vazio rico: ícone, título e texto orientando a ação', () => {
+    render(<DataTable caption="T" columns={[{ key: 'x', header: 'X' }]} rows={[]} rowKey={(r: any) => r.id}
+      emptyState={{ icon: <svg data-testid="ico" />, title: 'Nenhum ticket', text: 'Nenhum ticket com os filtros atuais.' }} />)
+    expect(screen.getByText('Nenhum ticket')).toBeInTheDocument()
+    expect(screen.getByText(/filtros atuais/)).toBeInTheDocument()
+  })
+})

@@ -128,3 +128,52 @@ export const IdentificadoresLongos: StoryObj = {
     )
   },
 }
+
+/** Referência canônica da regra 40: a lista de tickets do Suporte (wireframe NeoFlip ONE).
+ *  Anatomia densa: id mono, pessoa em duas linhas, prosa truncada com tooltip, data mono,
+ *  status em Badge, chips à esquerda, busca+dropdowns+exportar à direita, linha clicável. */
+export const TabelaOperacionalDensa: StoryObj = {
+  name: 'Tabela operacional densa — tickets (regra 40)',
+  render: () => {
+    const [chip, setChip] = useState('todos')
+    const [q, setQ] = useState('')
+    const [topico, setTopico] = useState('todos')
+    const [sort, setSort] = useState<SortState | null>({ key: 'data', direction: 'desc' })
+    const T = [
+      { id: 1076, cliente: 'Empresa Alpha', assunto: 'Incluir conta de produção da OCI no monitoramento de custos e inventário', produto: 'FlipOps', topico: 'Acesso e permissões', por: 'Bruno Lima', email: 'bruno@empresa-alpha.com', data: '17/12/2026, 15:52', status: 'Em atendimento', tone: 'warn' as const },
+      { id: 1061, cliente: 'Grupo Aurora', assunto: 'Dúvida sobre cobrança de excedente no trial', produto: 'FlipMine', topico: 'Dúvidas', por: 'Felipe Arruda', email: 'felipe.arruda@grupoaurora.com.br', data: '17/12/2026, 10:37', status: 'Aberto', tone: 'info' as const },
+      { id: 1063, cliente: 'Varejo Prisma', assunto: 'Solicitação de acesso para novo analista no FlipOps com perfil de leitura financeira', produto: 'FlipOps', topico: 'Acesso e permissões', por: 'Patricia Lemos', email: 'patricia.lemos@varejoprisma.com.br', data: '16/12/2026, 16:11', status: 'Aberto', tone: 'info' as const },
+      { id: 1048, cliente: 'Banco Vértice', assunto: 'Alertas de conformidade duplicados no FlipGuard', produto: 'FlipGuard', topico: 'Sugestões', por: 'André Nogueira', email: 'andre.nogueira@bancovertice.com.br', data: '15/12/2026, 11:56', status: 'Resolvido', tone: 'ok' as const },
+    ]
+    const rows = T.filter((r) => chip === 'todos' || r.status === chip).filter((r) => topico === 'todos' || r.topico === topico)
+      .filter((r) => !q || String(r.id).includes(q) || r.assunto.toLowerCase().includes(q.toLowerCase()))
+    return (
+      <Card title="Suporte — tickets" flush>
+        <DataTable
+          caption="Tickets de suporte"
+          rows={rows}
+          rowKey={(r) => r.id}
+          sort={sort}
+          onSortChange={setSort}
+          search={q}
+          onSearchChange={setQ}
+          searchPlaceholder="Nº do ticket ou assunto…"
+          filters={['todos', 'Aberto', 'Em atendimento', 'Resolvido'].map((s) => ({ key: s, label: s === 'todos' ? 'Todos' : s, active: chip === s, onToggle: () => setChip(s) }))}
+          selects={[{ key: 'topico', label: 'Tópico', value: topico, onChange: setTopico, options: [{ value: 'todos', label: 'Todos os tópicos' }, ...[...new Set(T.map((r) => r.topico))].map((x) => ({ value: x, label: x }))] }]}
+          toolbarActions={<Button size="sm" variant="secondary">Exportar CSV</Button>}
+          onRowClick={(r) => alert(`Abrir ticket #${r.id}`)}
+          emptyState={{ icon: null, title: 'Nenhum ticket', text: 'Nenhum ticket com os filtros atuais — ajuste os filtros ou aguarde novos chamados.' }}
+          columns={[
+            { key: 'id', header: 'Ticket', sortKey: 'id', mono: true, cell: (r) => `#${r.id}` },
+            { key: 'cliente', header: 'Cliente', sortKey: 'cliente' },
+            { key: 'assunto', header: 'Assunto', sortKey: 'assunto', sub: (r) => r.produto },
+            { key: 'topico', header: 'Tópico', cell: (r) => <Badge>{r.topico}</Badge> },
+            { key: 'por', header: 'Aberto por', sortKey: 'por', sub: (r) => r.email },
+            { key: 'data', header: 'Data/hora', sortKey: 'data', mono: true, truncate: false },
+            { key: 'status', header: 'Situação', sortKey: 'status', cell: (r) => <Badge status={r.tone}>{r.status}</Badge> },
+          ]}
+        />
+      </Card>
+    )
+  },
+}
