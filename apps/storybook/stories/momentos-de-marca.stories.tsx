@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Rocket, Search, SlidersHorizontal, LayoutGrid } from 'lucide-react'
-import { Button, FormField, HeroBanner, Input, LoginScreen, WelcomeDialog } from '@org-neoflip/ui'
+import { Button, FormField, HeroBanner, Input, LoginFooter, LoginScreen, WelcomeDialog } from '@org-neoflip/ui'
 import { Sparkline } from '@org-neoflip/charts'
 
 const meta: Meta = {
@@ -57,6 +57,35 @@ export const Login: Story = {
       <p style={{ margin: 0, textAlign: 'center', color: 'var(--nf-text-muted)', font: '400 var(--nf-fs-12) / 1.5 var(--nf-font)' }}>
         Troque de organização a qualquer momento pelo topo da plataforma.
       </p>
+    </LoginScreen>
+  ),
+}
+
+export const LoginComRodape: Story = {
+  name: 'Tela de login com rodapé (LoginFooter)',
+  render: () => (
+    <LoginScreen
+      logo={<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%231D4ED8'/%3E%3Ctext x='48' y='62' font-size='44' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3ENF%3C/text%3E%3C/svg%3E" alt="Produto Demo" />}
+      headline="Todo o ecossistema NeoFlip no"
+      headlineAccent="NeoFlip ONE."
+      sub="Workspaces de produto com acesso sob controle."
+      bullets={['SSO unificado', 'LGPD by design']}
+      footer={
+        <LoginFooter
+          mark={<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%230F172A'/%3E%3Ctext x='48' y='62' font-size='44' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3ENF%3C/text%3E%3C/svg%3E" alt="NeoFlip" />}
+        >
+          Produto Demo é um produto NeoFlip.<br />© {new Date().getFullYear()} NeoFlip. Todos os direitos reservados.
+        </LoginFooter>
+      }
+    >
+      <div>
+        <h1 style={{ margin: 0, font: '800 var(--nf-fs-28) var(--nf-font-display)' }}>Bem-vindo de volta</h1>
+        <p style={{ margin: 'var(--nf-s2) 0 0', color: 'var(--nf-text-muted)', fontSize: 'var(--nf-fs-14)' }}>Acesse o painel do produto.</p>
+      </div>
+      <FormField label="E-mail" required><Input type="email" defaultValue="ana@empresa.com" /></FormField>
+      <FormField label="Senha" required><Input type="password" defaultValue="demo1234" /></FormField>
+      <Button variant="primary" size="lg" style={{ width: '100%' }}>Entrar</Button>
+      <button type="button" style={{ border: 0, background: 'none', cursor: 'pointer', color: 'var(--nf-primary-text)', font: '600 var(--nf-fs-13) var(--nf-font)' }}>Entrar com SSO corporativo</button>
     </LoginScreen>
   ),
 }

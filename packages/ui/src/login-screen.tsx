@@ -15,6 +15,8 @@ export interface LoginScreenProps {
   showcase?: ReactNode
   /** O formulário de autenticação do produto (campos, botões, links). */
   children: ReactNode
+  /** Rodapé do cartão de login (ex.: <LoginFooter /> com marca NeoFlip e texto legal). */
+  footer?: ReactNode
   /** Rótulo acessível do painel de marca. */
   brandLabel?: string
 }
@@ -24,7 +26,7 @@ export interface LoginScreenProps {
  * Padrão visual do wireframe NeoFlip ONE, em tokens. A lógica de autenticação é do produto —
  * este componente é só a composição. Abaixo de 900 px o painel de marca vira um topo compacto.
  */
-export function LoginScreen({ logo, headline, headlineAccent, sub, bullets, showcase, children, brandLabel = 'Apresentação da marca' }: LoginScreenProps) {
+export function LoginScreen({ logo, headline, headlineAccent, sub, bullets, showcase, children, footer, brandLabel = 'Apresentação da marca' }: LoginScreenProps) {
   return (
     <div className="nf-login">
       <aside className="nf-login__brand" aria-label={brandLabel}>
@@ -46,7 +48,10 @@ export function LoginScreen({ logo, headline, headlineAccent, sub, bullets, show
         ) : null}
       </aside>
       <main className="nf-login__main">
-        <div className="nf-login__card">{children}</div>
+        <div className="nf-login__card">
+          {children}
+          {footer}
+        </div>
       </main>
     </div>
   )
