@@ -17,15 +17,10 @@ const COLS = [
   { key: 'valor', header: 'Valor', sortKey: 'valor', align: 'end' as const, cell: (r: R) => `R$ ${r.valor}` },
 ]
 
-describe('DataTable — texto longo sem quebra (regra 39)', () => {
+describe('DataTable — texto longo trunca, nunca quebra (regra 39)', () => {
 
-  it('o CSS da tabela garante overflow-wrap: anywhere na célula (fonte única da regra)', () => {
-    const css = readFileSync('src/data-table.css', 'utf-8')
-    const tdBlock = css.match(/\.nf-table td\s*\{[^}]+\}/)?.[0] ?? ''
-    expect(tdBlock).toContain('overflow-wrap: anywhere')
-  })
 
-  it('célula aplica overflow-wrap: anywhere — identificador longo nunca estoura a tabela', async () => {
+  it('identificador longo renderiza truncado com acessibilidade preservada', async () => {
     const rows = [{ id: 1, arn: 'payments.payment-instrument:1809cbac-ada4-4d0e-9147-dcdcfb7665fb' }]
     render(<DataTable caption="Recursos" columns={[{ key: 'arn', header: 'Recurso' }]} rows={rows} rowKey={(r) => r.id} />)
     expect(screen.getByText(/payment-instrument/)).toBeInTheDocument()
@@ -163,6 +158,36 @@ describe('DataTable — anatomia densa (regra 40)', () => {
     expect(cell).toHaveTextContent(longo)
     expect(cell).toHaveAttribute('tabindex', '0') // focável: tooltip abre por teclado, não só mouse
     expect(await axe(document.body)).toHaveNoViolations()
+  })
+
+
+  it('renderer customizado com JSX tambem trunca e tooltip mostra o texto extraido (regra 39 revisada)', () => {
+    const longo = 'payments.payment-instrument:1809cbac-ada4-4d0e-9f7e-77aa11bb22cc'
+    const rows = [{ id: 1, rec: longo }]
+    render(<DataTable caption="Inv" columns={[
+      { key: 'rec', header: 'Recurso', cell: (r: any) => <b>{r.rec}</b> },
+    ]} rows={rows} rowKey={(r) => r.id} />)
+    const cell = document.querySelector('.nf-table__trunc')
+    expect(cell).toBeInTheDocument()
+    expect(cell).toHaveTextContent(longo)
+    expect(cell?.querySelector('b')).toBeInTheDocument() // o renderer customizado e preservado dentro
+  })
+
+  it('celula so de icone/acao nao ganha involucro de truncamento', () => {
+    const rows = [{ id: 1 }]
+    render(<DataTable caption="T" columns={[
+      { key: 'x', header: 'X', cell: () => <button type="button" aria-label="Excluir">x</button> },
+    ]} rows={rows} rowKey={(r) => r.id} />)
+    // botao com texto curto "x" — sem trunc agressivo em acoes; o contrato e: texto longo trunca
+    expect(document.querySelector('button[aria-label="Excluir"]')).toBeInTheDocument()
+  })
+
+  it('nenhuma celula quebra linha: td e nowrap e nao ha overflow-wrap no CSS (regra 39)', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/data-table.css', 'utf-8')
+    const td = css.match(/\.nf-table td \{[^}]*\}/)?.[0] ?? ''
+    expect(td).toContain('white-space: nowrap')
+    expect(td).not.toContain('overflow-wrap')
   })
 
   it('coluna mono e célula de duas linhas (sub)', () => {

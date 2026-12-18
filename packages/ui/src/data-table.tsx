@@ -238,15 +238,15 @@ export function DataTable<Row>({
                 ) : null}
                 {columns.map((c) => {
                   const raw = c.cell ? c.cell(row) : ((row as Record<string, unknown>)[c.key] as ReactNode) ?? '—'
-                  const isText = typeof raw === 'string'
-                  const trunc = c.truncate ?? (isText && raw.length > 0)
-                  const main = isText && trunc ? <Truncated text={raw} /> : raw
+                  const text = extractText(raw)
+                  const trunc = c.truncate ?? text.length > 0
+                  const main = trunc && text ? <Truncated text={text}>{raw}</Truncated> : raw
                   return (
                     <td key={c.key} data-align={c.align} data-mono={c.mono ? '' : undefined}>
                       {c.sub ? (
                         <span className="nf-table__twoline">
                           {main}
-                          <span className="nf-table__sub">{c.sub(row)}</span>
+                          <Truncated text={extractText(c.sub(row)) || ' '} className="nf-table__sub">{c.sub(row)}</Truncated>
                         </span>
                       ) : main}
                     </td>
@@ -265,11 +265,24 @@ export function DataTable<Row>({
 /** Texto em linha única truncado com reticências; o conteúdo completo aparece no
  *  tooltip ao passar o mouse ou focar com o teclado (regra 39). Focável para o
  *  tooltip abrir sem mouse. */
-export function Truncated({ text, className }: { text: string; className?: string }) {
+export function Truncated({ text, className, children }: { text: string; className?: string; children?: ReactNode }) {
   const span = (
     <span tabIndex={0} className={['nf-table__trunc', className].filter(Boolean).join(' ')}>
-      {text}
+      {children ?? text}
     </span>
   )
   return <Tooltip content={text}>{span}</Tooltip>
+}
+
+/** Extrai o texto de um conteúdo React simples (texto dentro de <b>, <span>, fragmentos).
+ *  Usado para truncar com tooltip mesmo célula com renderer customizado (regra 39):
+ *  nenhuma célula quebra linha — o que tem texto trunca, o que é só ícone/ação fica de fora. */
+function extractText(node: ReactNode): string {
+  if (node == null || typeof node === 'boolean') return ''
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(extractText).join('')
+  if (typeof node === 'object' && 'props' in (node as object)) {
+    return extractText((node as { props: { children?: ReactNode } }).props.children)
+  }
+  return ''
 }

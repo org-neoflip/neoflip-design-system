@@ -12,7 +12,7 @@
   text-align: start;
   white-space: nowrap;
 }
-.nf-table td { padding: var(--nf-s3) var(--nf-s4); border-bottom: 1px solid var(--nf-border-subtle); vertical-align: middle; overflow-wrap: anywhere; }
+.nf-table td { padding: var(--nf-s3) var(--nf-s4); border-bottom: 1px solid var(--nf-border-subtle); vertical-align: middle; white-space: nowrap; }
 .nf-table th[data-align='end'],
 .nf-table td[data-align='end'] { text-align: end; }
 .nf-table tbody tr:last-child td { border-bottom: 0; }
@@ -65,8 +65,9 @@
 .nf-table__check { width: var(--nf-s4); height: var(--nf-s4); accent-color: var(--nf-primary); cursor: pointer; }
 .nf-table tr[data-selected] td { background: var(--nf-info-bg); }
 
-/* Texto truncado com reticências (regra 39): linha única, medida tipográfica máxima,
-   conteúdo completo no tooltip. Focável para abrir o tooltip sem mouse. */
+/* Texto truncado com reticências (regra 39): nenhuma célula quebra linha — o que tem
+   texto trunca (inclusive renderer customizado), conteúdo completo no tooltip. */
+/* Linha única garantida em toda a tabela: o nowrap da célula é o contrato visual. */
 .nf-table__trunc {
   display: inline-block;
   max-width: 36ch;
@@ -79,7 +80,7 @@
 
 /* Célula de duas linhas (regra 40): principal trunca, complemento miúdo e apagado. */
 .nf-table__twoline { display: block; }
-.nf-table__sub { display: block; margin-top: var(--nf-s1); color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
+.nf-table__sub { display: block; margin-top: var(--nf-s1); color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Coluna mono (regra 40): identificador e data/hora em fonte mono miúda. */
 .nf-table td[data-mono] { font-family: var(--nf-mono); font-size: var(--nf-fs-13); white-space: nowrap; }
