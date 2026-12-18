@@ -118,11 +118,16 @@ describe('Pagination', () => {
 })
 
 describe('Card', () => {
-  it('com título vira região nomeada e mostra a ação', () => {
+  it('com título NÃO vira marco por padrão (evita marcos duplicados/ruído em leitor de tela) e mostra a ação', () => {
     render(<Card title="Projetos" action={<button type="button">Novo</button>}>Conteúdo</Card>)
-    expect(screen.getByRole('region', { name: 'Projetos' })).toBeInTheDocument()
+    expect(screen.queryByRole('region')).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'Projetos' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Novo' })).toBeInTheDocument()
+  })
+
+  it('com aria-label explícito vira região nomeada (decisão do consumidor)', () => {
+    render(<Card title="Projetos" aria-label="Projetos do cliente Alfa">Conteúdo</Card>)
+    expect(screen.getByRole('region', { name: 'Projetos do cliente Alfa' })).toBeInTheDocument()
   })
 
   it('sem violações de acessibilidade (axe)', async () => {

@@ -4,8 +4,6 @@ import { Heatmap, LineChart, AreaChart, Sparkline, type HeatmapCell } from '@org
 const meta = {
   tags: ['autodocs'],
   parameters: {
-    // a11y-todo: idem graficos.stories — contraste seq-* e aria-hidden-focus no plot. Pendência de decisão, listada no PR.
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component: `RadarChart, Treemap, MatrixChart e ComboChart.

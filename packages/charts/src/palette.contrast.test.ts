@@ -27,3 +27,23 @@ describe.each(['light', 'dark'] as const)('paleta dos gráficos, tema %s', (mode
   })
   it('cores distintas entre si', () => expect(new Set(cores).size).toBe(10))
 })
+
+/** Emparelhamento tinta × degrau do heatmap (o que styles.css aplica por data-step).
+ *  Se um token de degrau mudar e o par cair abaixo de AA (4,5:1 no texto de 11 px), este teste quebra —
+ *  é a proteção da decisão medida em dez/2026: seq-4 foi clareado o mínimo possível nos dois temas
+ *  porque nem tinta escura nem branca alcançavam 4,5:1 nos valores anteriores (zona morta). */
+const TINTA_ESCURA = '#0B1220' // nf-lint-ignore: tinta de referência medida contra os degraus (não é cor de componente)
+const TINTA_CLARA = '#FFFFFF' // nf-lint-ignore: idem
+const PARES: Record<'light' | 'dark', Record<string, string>> = {
+  light: { 'seq-1': TINTA_ESCURA, 'seq-2': TINTA_ESCURA, 'seq-3': TINTA_ESCURA, 'seq-4': TINTA_ESCURA, 'seq-5': TINTA_CLARA },
+  dark: { 'seq-1': TINTA_CLARA, 'seq-2': TINTA_CLARA, 'seq-3': TINTA_CLARA, 'seq-4': TINTA_ESCURA, 'seq-5': TINTA_ESCURA },
+}
+
+describe.each(['light', 'dark'] as const)('tinta do heatmap sobre os degraus seq, tema %s', (mode) => {
+  const c = (tokens.color as Record<string, Tok>)[mode]
+  for (const [degrau, tinta] of Object.entries(PARES[mode])) {
+    it(`${degrau} com tinta ${tinta === TINTA_ESCURA ? 'escura' : 'clara'}: >= 4.5:1 (WCAG AA)`, () => {
+      expect(ratio(c[degrau].$value, tinta)).toBeGreaterThanOrEqual(4.5)
+    })
+  }
+})

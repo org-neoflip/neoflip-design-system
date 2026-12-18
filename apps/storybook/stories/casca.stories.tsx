@@ -7,8 +7,6 @@ import { productGradients } from '@org-neoflip/brands'
 const meta: Meta = {
   tags: ['autodocs'],
   parameters: {
-    // a11y-todo: landmark-unique — cartões com mesmo título viram landmarks duplicados nesta composição; exige decisão: Card como landmark (section+aria-label) ou não.
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component: `A casca do produto: sidebar, header e área de conteúdo compostos como no wireframe NeoFlip ONE.

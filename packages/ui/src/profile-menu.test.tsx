@@ -80,7 +80,7 @@ describe('ProfileMenu', () => {
 
   it('recolhido: só o avatar, com nome acessível', () => {
     render(<Demo collapsed />)
-    const b = screen.getByRole('button', { name: 'Adriano Dias' })
+    const b = screen.getByRole('button', { name: 'AD Adriano Dias' })
     expect(b).toHaveTextContent('AD')
     expect(b).not.toHaveTextContent('Administrador')
   })

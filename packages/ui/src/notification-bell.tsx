@@ -42,9 +42,11 @@ export function NotificationBell({ items, labels = DEFAULT_LABELS }: Notificatio
 
   return (
     <div className="nf-bell" ref={rootRef}>
-      <button type="button" className="nf-bell__button" aria-label={unread ? `${labels.button} (${unread} não lidas)` : labels.button} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
+      <button type="button" className="nf-bell__button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
+        <span className="nf-sr-only">{`${labels.button} `}</span>
         <Bell size={17} aria-hidden="true" />
-        {unread > 0 ? <span className="nf-bell__count" aria-hidden="true">{unread > 99 ? '99+' : unread}</span> : null}
+        {unread > 0 ? <span className="nf-bell__count">{unread > 99 ? '99+' : unread}</span> : null}
+        {unread > 0 ? <span className="nf-sr-only"> não lidas</span> : null}
       </button>
       {open ? (
         <div className="nf-bell__panel" role="region" aria-label={labels.heading}>

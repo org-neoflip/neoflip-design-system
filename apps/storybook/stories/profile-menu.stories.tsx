@@ -6,8 +6,6 @@ import { ProfileMenu, type ThemePreference } from '@org-neoflip/ui'
 const meta = {
   tags: ['autodocs'],
   parameters: {
-    // a11y-todo: label-content-name-mismatch no NotificationBell — tensão real entre contador visual (aria-hidden) e nome acessível; exige decisão de padrão acessível para badges de contagem em botões de ícone.
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component: `ProfileMenu: janela de conta ancorada no rodapé da sidebar — conta, tema e sair.

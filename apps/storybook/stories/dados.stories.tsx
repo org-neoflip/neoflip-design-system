@@ -14,8 +14,6 @@ const ROTULO = { ok: 'No prazo', warn: 'Atenção', err: 'Atrasado' } as const
 const meta = {
   tags: ['autodocs'],
   parameters: {
-    // a11y-todo: mesma pendência dos gráficos nesta composição.
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component: `DataTable — a tabela corporativa: ordenação, filtros, paginação, seleção em lote e densidade \`compact\`/\`standard\`/\`comfortable\`.
