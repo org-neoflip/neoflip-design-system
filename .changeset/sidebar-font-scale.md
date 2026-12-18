@@ -2,4 +2,4 @@
 "@org-neoflip/ui": patch
 ---
 
-Sidebar na escala tipográfica do wireframe ONE: item principal 12px (era 13), subitem 11px (era 12), busca do menu 11px (era 12).
+Sidebar na escala tipográfica do wireframe ONE: item principal 12px (era 13), subitem 11px (era 12), busca do menu 11px (era 12); removido o min-height de 40px/32px que esticava os itens — densidade do menu agora é a do wireframe (~30px por item, padding 8/12).
