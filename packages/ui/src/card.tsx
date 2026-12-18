@@ -10,8 +10,10 @@ export interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
   footer?: ReactNode
   /** Sem padding interno no corpo: use para tabelas que vão de ponta a ponta. */
   flush?: boolean
-  /** Faixa de cor no topo (identifica produto ou categoria): degradê de marca, ação, primário ou acento. Decorativa — o nome vai no título. */
+  /** Faixa de cor no topo — azul único do sistema em todos os cartões (regra de identidade). Decorativa — o nome vai no título. */
   band?: 'brand' | 'action' | 'primary' | 'accent'
+  /** Cartão selecionado: marcado por fundo tingido (regra 17 — seleção por fundo, nunca por cor de borda). */
+  selected?: boolean
   children?: ReactNode
 }
 
@@ -22,11 +24,11 @@ export interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
  * (área importante da página), passe `aria-label` ou `aria-labelledby` explicitamente — e garanta
  * que o nome seja único na página (axe landmark-unique).
  */
-export function Card({ title, headingLevel = 2, action, footer, flush, band, className, children, ...rest }: CardProps) {
+export function Card({ title, headingLevel = 2, action, footer, flush, band, selected, className, children, ...rest }: CardProps) {
   const H = `h${headingLevel}` as 'h2'
   const hasHead = title || action
   return (
-    <section {...rest} data-band={band} className={['nf-card', className].filter(Boolean).join(' ')}>
+    <section {...rest} data-band={band} data-selected={selected ? '' : undefined} className={['nf-card', className].filter(Boolean).join(' ')}>
       {band ? <span className="nf-card__band" aria-hidden="true" /> : null}
       {hasHead ? (
         <header className="nf-card__head">

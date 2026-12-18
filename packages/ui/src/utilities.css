@@ -32,3 +32,9 @@
 
 /* Fundo de página (norma, regra 8): chapado, sem degrade — a lavagem de marca fica so em herois e momentos de marca. */
 .nf-page-bg { background: var(--nf-bg); }
+
+/* Grade de formulário (CRUD): campos alinhados entre si na horizontal e na vertical;
+   campo longo ocupa a linha inteira com nf-form-grid__full. */
+.nf-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nf-s4); align-items: start; }
+.nf-form-grid__full { grid-column: 1 / -1; }
+@media (max-width: 40em) { .nf-form-grid { grid-template-columns: 1fr; } }

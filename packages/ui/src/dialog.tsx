@@ -15,6 +15,8 @@ export interface DialogProps {
   footer?: ReactNode
   /** Largura: sm 400, md 560 (padrão) ou lg 720. */
   size?: 'sm' | 'md' | 'lg'
+  /** `form`: cabeçalho em faixa azul-marinho chapada com título branco — o padrão dos CRUDs. */
+  variant?: 'default' | 'form'
   closeLabel?: string
   /** Elemento que abre o diálogo (opcional; também dá para controlar por `open`). */
   trigger?: ReactNode
@@ -30,6 +32,7 @@ export function Dialog({
   children,
   footer,
   size = 'md',
+  variant = 'default',
   closeLabel = 'Fechar',
   trigger,
   ...root
@@ -39,7 +42,7 @@ export function Dialog({
       {trigger ? <BaseDialog.Trigger render={trigger as React.ReactElement} /> : null}
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className="nf-dialog__backdrop" />
-        <BaseDialog.Popup className="nf-dialog" data-size={size}>
+        <BaseDialog.Popup className="nf-dialog" data-size={size} data-variant={variant}>
           <div className="nf-dialog__head">
             <BaseDialog.Title className="nf-dialog__title">{title}</BaseDialog.Title>
             <BaseDialog.Close className="nf-dialog__close" aria-label={closeLabel}>

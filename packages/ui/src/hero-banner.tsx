@@ -22,14 +22,13 @@ export interface HeroBannerProps {
 }
 
 /**
- * Faixa de destaque da página inicial: gradiente escuro de marca com brilho verde-água,
+ * Faixa de destaque da página inicial: azul-marinho chapado,
  * saudação em display, busca grande e pílulas de filtro. Sempre escura (nos dois temas) —
  * é o momento de marca da página; o conteúdo claro vem depois dela.
  */
 export function HeroBanner({ title, sub, action, search, pills, children }: HeroBannerProps) {
   return (
     <section className="nf-hero-banner">
-      <i className="nf-hero-banner__glow" aria-hidden="true" />
       <div className="nf-hero-banner__top">
         <div className="nf-hero-banner__text">
           <h2 className="nf-hero-banner__title">{title}</h2>

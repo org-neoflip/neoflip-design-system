@@ -1,0 +1,36 @@
+/* HelpCenter do design system NeoFlip — "Ajuda e tour" no rodapé da barra lateral. */
+.nf-help__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--nf-s3);
+  width: 100%;
+  min-height: var(--nf-size-control-md);
+  padding: var(--nf-s2) var(--nf-s3);
+  border: 0;
+  border-radius: var(--nf-r-md);
+  background: transparent;
+  color: var(--nf-sidebar-text);
+  font: 500 var(--nf-fs-14) / 1.25 var(--nf-font);
+  cursor: pointer;
+  text-align: left;
+}
+.nf-help__trigger:hover { background: var(--nf-sidebar-hover); color: var(--nf-sidebar-active-text); }
+.nf-help__trigger:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+.nf-help__trigger svg { flex: none; }
+.nf-help__topics { display: grid; gap: var(--nf-s2); }
+.nf-help__topic { border: 1px solid var(--nf-border-subtle); border-radius: var(--nf-r-md); background: var(--nf-surface); }
+.nf-help__topic[open] { border-color: var(--nf-border); }
+.nf-help__topic-title {
+  padding: var(--nf-s3) var(--nf-s4);
+  font: 600 var(--nf-fs-14) / 1.3 var(--nf-font);
+  color: var(--nf-text);
+  cursor: pointer;
+  border-radius: var(--nf-r-md);
+  list-style: none;
+}
+.nf-help__topic-title::-webkit-details-marker { display: none; }
+.nf-help__topic-title::after { content: '+'; float: right; color: var(--nf-text2); font-weight: 400; }
+.nf-help__topic[open] .nf-help__topic-title::after { content: '−'; }
+.nf-help__topic-title:hover { background: var(--nf-surface2); }
+.nf-help__topic-title:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: -2px; }
+.nf-help__topic-body { padding: 0 var(--nf-s4) var(--nf-s4); color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.6 var(--nf-font); white-space: pre-line; }

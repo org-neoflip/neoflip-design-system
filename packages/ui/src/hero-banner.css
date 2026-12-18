@@ -1,23 +1,12 @@
-/* Faixa de destaque da página inicial — gradiente escuro de marca nos dois temas. */
+/* Faixa de destaque da página inicial — azul-marinho chapado nos dois temas (regra 8: hero sem degrade). */
 .nf-hero-banner {
   position: relative;
   overflow: hidden;
   padding: var(--nf-s6);
   border-radius: var(--nf-r-xl);
-  background: var(--nf-gradient-hero-dark);
+  background: var(--nf-hero-bg);
   color: var(--nf-on-dark);
   box-shadow: var(--nf-shadow-md);
-}
-.nf-hero-banner__glow {
-  position: absolute;
-  right: -60px;
-  top: -80px;
-  width: calc(var(--nf-s5) * 15);
-  height: calc(var(--nf-s5) * 15);
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--nf-accent), transparent 70%);
-  opacity: 0.33;
-  pointer-events: none;
 }
 .nf-hero-banner__top { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--nf-s4); }
 .nf-hero-banner__title { margin: 0; font: 800 var(--nf-fs-28) / 1.2 var(--nf-font-display); letter-spacing: -0.02em; }
