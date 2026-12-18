@@ -24,8 +24,8 @@ export const KpiComTendencia: S = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--nf-s4)' }}>
       <Kpi label="Custo do mês" value="R$ 412 mil" hero size="lg" sub={<StatDelta value={-8.2} goodWhen="down" period="vs. mês anterior" />} />
-      <Kpi label="Economia capturada" value="R$ 96 mil" tone="ok" sub={<span style={{ display: 'inline-flex', gap: 'var(--nf-s2)', alignItems: 'center' }}><Sparkline data={serie} label="Tendência de economia" /> últimos 8 meses</span>} />
-      <Kpi label="Recursos ociosos" value="134" tone="warn" sub="12% do inventário" />
+      <Kpi label="Economia capturada" value="R$ 96 mil" sub={<span style={{ display: 'inline-flex', gap: 'var(--nf-s2)', alignItems: 'center' }}><Sparkline data={serie} label="Tendência de economia" /> últimos 8 meses</span>} />
+      <Kpi label="Recursos ociosos" value="134" sub="12% do inventário" />
     </div>
   ),
 }

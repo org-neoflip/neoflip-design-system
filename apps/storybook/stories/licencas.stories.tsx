@@ -58,10 +58,10 @@ export const LicencasEConsumo: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 20, padding: 24, maxWidth: 1180, background: 'var(--nf-bg)' }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
-        <Kpi tone="accent" label="Custo mensal estimado" value="R$ 8.100,00" sub="2 produto(s) licenciado(s)" />
-        <Kpi tone="ok" label="Produtos ativos" value="2 de 3" sub="da família NeoFlip" />
-        <Kpi tone="warn" label="Alertas de cota" value="1" sub="FlipOps: Contas Cloud Monitoradas" />
-        <Kpi tone="info" label="Ciclo contratual" value="Anual" sub="renovação em Dez/2026" />
+        <Kpi label="Custo mensal estimado" value="R$ 8.100,00" sub="2 produto(s) licenciado(s)" />
+        <Kpi label="Produtos ativos" value="2 de 3" sub="da família NeoFlip" />
+        <Kpi label="Alertas de cota" value="1" sub="FlipOps: Contas Cloud Monitoradas" />
+        <Kpi label="Ciclo contratual" value="Anual" sub="renovação em Dez/2026" />
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>

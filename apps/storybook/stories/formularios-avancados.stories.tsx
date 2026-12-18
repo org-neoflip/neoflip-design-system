@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Combobox, DateRangePicker, TagInput, type DateRange } from '@org-neoflip/ui'
+import { Button, Combobox, DateRangePicker, Dialog, FormField, Input, Select, TagInput, type DateRange } from '@org-neoflip/ui'
 
 const meta = {
   tags: ['autodocs'],
@@ -30,6 +30,39 @@ export const Avancados: S = {
         <TagInput label="Etiquetas" tags={tags} onChange={setTags} placeholder="Digite e pressione Enter" hint="Enter ou vírgula adiciona; Backspace remove a última." />
         <Combobox label="Projeto" options={PROJETOS} value={proj} onChange={setProj} />
         <DateRangePicker label="Período" value={range} onChange={setRange} />
+      </div>
+    )
+  },
+}
+
+export const DialogoDeFormulario: S = {
+  name: 'Cadastro em diálogo com grade (regra 44)',
+  render: function Demo() {
+    const [open, setOpen] = useState(false)
+    return (
+      <div>
+        <Button variant="primary" onClick={() => setOpen(true)}>Nova empresa</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          title="Cadastrar empresa"
+          variant="form"
+          size="lg"
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setOpen(false)}>Cancelar</Button>
+              <Button variant="primary" onClick={() => setOpen(false)}>Salvar</Button>
+            </>
+          }
+        >
+          <div className="nf-form-grid">
+            <FormField label="Nome" required><Input placeholder="Ex.: Unidade Sul" /></FormField>
+            <FormField label="Código" required hint="Usado em relatórios e rateio"><Input placeholder="ex.: sul" /></FormField>
+            <FormField label="Responsável"><Input placeholder="Nome do gestor" /></FormField>
+            <FormField label="Centro de custo"><Select options={[{ value: 'cc1', label: 'CC-100 · Operações' }, { value: 'cc2', label: 'CC-200 · TI' }]} /></FormField>
+            <FormField label="Observações" className="nf-form-grid__full"><Input placeholder="Contexto da empresa para o rateio" /></FormField>
+          </div>
+        </Dialog>
       </div>
     )
   },

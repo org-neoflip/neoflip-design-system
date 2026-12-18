@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Blocks, Bot, Home, Palette, Users, Wallet } from 'lucide-react'
 import { useState } from 'react'
-import { ProfileMenu, Sidebar, type SidebarGroup, type ThemePreference } from '@org-neoflip/ui'
+import { HelpCenter, ProfileMenu, Sidebar, type SidebarGroup, type ThemePreference } from '@org-neoflip/ui'
 
 const meta = {
   tags: ['autodocs'],
@@ -46,6 +46,41 @@ export const Padrao: S = {
           brand={<span>{collapsed ? 'NF' : 'NeoFlip Hub'}</span>}
           footer={<ProfileMenu name="Adriano Dias" subtitle="Administrador · NeoFlip" collapsed={collapsed} theme={{ value: theme, onValueChange: setTheme }} onSignOut={() => {}} />}
         />
+      </div>
+    )
+  },
+}
+
+export const ComAjudaETour: S = {
+  name: 'Rodapé com "Ajuda e tour" (regra 43)',
+  render: () => {
+    const [collapsed, setCollapsed] = useState(false)
+    const [tours, setTours] = useState(0)
+    const groups: SidebarGroup[] = [{ key: 'v', label: 'Visão', items: [{ key: 'inicio', label: 'Início', icon: ic(Home), href: '#inicio' }] }]
+    return (
+      <div style={{ height: '100vh' }}>
+        <Sidebar
+          groups={groups}
+          collapsed={collapsed}
+          onCollapsedChange={setCollapsed}
+          brand={<span>{collapsed ? 'NF' : 'NeoFlip Hub'}</span>}
+          footer={
+            <>
+              <HelpCenter
+                collapsed={collapsed}
+                onRestartTour={() => setTours((t) => t + 1)}
+                topics={[
+                  { title: 'Como ler esta tela', body: 'Os cartões no topo resumem os números do período; a tabela abaixo traz o detalhe linha a linha.' },
+                  { title: 'Onde ficam as ações', body: 'Ações de linha ficam no menu ⋮ à direita; ações da página ficam no cabeçalho, à direita do título.' },
+                ]}
+              />
+              <ProfileMenu name="Adriano Dias" subtitle="Administrador · NeoFlip" collapsed={collapsed} theme={{ value: 'auto', onValueChange: () => {} }} onSignOut={() => {}} />
+            </>
+          }
+        />
+        <p style={{ position: 'fixed', bottom: 12, right: 12, margin: 0, fontSize: 'var(--nf-fs-12)', color: 'var(--nf-text2)' }}>
+          Passeios reiniciados: {tours} — o produto decide o conteúdo dos tópicos e do tour; o componente garante posição e comportamento.
+        </p>
       </div>
     )
   },

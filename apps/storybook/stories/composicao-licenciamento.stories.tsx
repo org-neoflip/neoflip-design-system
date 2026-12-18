@@ -16,10 +16,10 @@ function Licenciamento() {
       <PageHeader eyebrow="NeoFlip ONE › Licenciamento, Custos e Volumes" title="Licenciamento, Custos e Volumes" subtitle="Consumo de cotas, alertas e histórico financeiro"
         help={[{ label: 'O que é', text: 'Cotas, custos e volumes dos produtos licenciados.' }]} />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--nf-s4)' }}>
-        <Kpi tone="brand" label="Custo mensal estimado" value="R$ 8.100,00" sub="2 produto(s) licenciado(s)" />
-        <Kpi tone="ok" label="Produtos ativos" value="2 de 3" sub="da família NeoFlip" />
-        <Kpi tone="warn" label="Alertas de cota" value="1" sub="FlipOps: Contas Cloud Monitoradas" />
-        <Kpi tone="brand" label="Ciclo contratual" value="Anual" sub="renovação em Dez/2026" />
+        <Kpi label="Custo mensal estimado" value="R$ 8.100,00" sub="2 produto(s) licenciado(s)" />
+        <Kpi label="Produtos ativos" value="2 de 3" sub="da família NeoFlip" />
+        <Kpi label="Alertas de cota" value="1" sub="FlipOps: Contas Cloud Monitoradas" />
+        <Kpi label="Ciclo contratual" value="Anual" sub="renovação em Dez/2026" />
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--nf-s4)' }}>
         {PRODUCTS.map((p) => (

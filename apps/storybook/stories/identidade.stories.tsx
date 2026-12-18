@@ -27,8 +27,8 @@ function KpiHeroDemo() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 16 }}>
       <Kpi hero size="lg" label="Economia capturada no ano" value={n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })} sub={<StatDelta value={12.4} goodWhen="up" period="vs. ano anterior" />} />
-      <Kpi label="Recursos ociosos" value="134" tone="warn" sub="12% do inventário" />
-      <Kpi label="Conformidade" value="94%" tone="ok" sub="políticas atendidas" />
+      <Kpi label="Recursos ociosos" value="134" sub="12% do inventário" />
+      <Kpi label="Conformidade" value="94%" sub="políticas atendidas" />
     </div>
   )
 }

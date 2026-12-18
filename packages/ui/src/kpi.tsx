@@ -10,6 +10,9 @@ export interface KpiProps {
   /** Linha de apoio abaixo do valor (variação, período). O significado vai no texto, nunca só na cor da barra. */
   sub?: ReactNode
   /** Cor da barra lateral: decorativa; o estado deve estar também em `sub`. */
+  /** @deprecated Sem efeito visual desde a regra 41: a faixa do KPI é sempre `--nf-primary`.
+   *  O significado do indicador vai em `Badge`, texto ou ícone — nunca na cor da moldura.
+   *  Mantido por compatibilidade; será removido na próxima major. */
   tone?: KpiTone
   /** Explicação do indicador, aberta por um botão "i". */
   /** Ajuda do indicador: texto livre ou seções estruturadas (padrão NeoFlip). */

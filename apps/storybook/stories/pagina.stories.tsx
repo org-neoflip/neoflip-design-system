@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FolderOpen } from 'lucide-react'
-import { Button, Card, EmptyState, Kpi, PageHeader, Skeleton, Spinner } from '@org-neoflip/ui'
+import { ActionLink, Button, Card, EmptyState, Kpi, PageHeader, Skeleton, Spinner } from '@org-neoflip/ui'
 
 const meta = {
   tags: ['autodocs'],
@@ -36,10 +36,10 @@ export const Cabecalho: S = {
 export const Indicadores: S = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(calc(var(--nf-s12) * 4), 1fr))', gap: 16 }}>
-      <Kpi label="Receita do mês" value="R$ 1,2 mi" sub="+8% sobre o mês anterior" tone="ok" hint="Soma das notas emitidas no mês corrente." />
-      <Kpi label="Projetos ativos" value="18" sub="3 precisam de atenção" tone="warn" />
-      <Kpi label="Margem" value="31%" sub="Meta: 35%" tone="err" />
-      <Kpi label="Clientes" value="42" tone="accent" />
+      <Kpi label="Receita do mês" value="R$ 1,2 mi" sub="+8% sobre o mês anterior" hint="Soma das notas emitidas no mês corrente." />
+      <Kpi label="Projetos ativos" value="18" sub="3 precisam de atenção" />
+      <Kpi label="Margem" value="31%" sub="Meta: 35%" />
+      <Kpi label="Clientes" value="42" />
     </div>
   ),
 }
@@ -90,20 +90,33 @@ export const AjudaEstruturada: S = {
           label="Score de Cyber"
           value="87"
           sub="4 pontos acima do mês anterior"
-          tone="ok"
           hint={[
             { label: 'O que é', text: 'Média ponderada das verificações: ok vale 1, alerta vale 0,5 e falha vale 0. N/A não entra na conta.' },
             { label: 'O que protege', text: 'Score alto indica que os controles essenciais (senhas, sessões, permissões, criptografia) estão presentes e configurados.' },
             { label: 'Se faltar', text: 'Controles ausentes abrem caminho para roubo de sessão, vazamento entre clientes e escalada de privilégio.' },
           ]}
         />
-        <Kpi label="Verificações ok" value="31 de 38" tone="accent" hint="Controles que passaram na última auditoria automática." />
+        <Kpi label="Verificações ok" value="31 de 38" hint="Controles que passaram na última auditoria automática." />
       </div>
       <p style={{ color: 'var(--nf-text2)', fontSize: 'var(--nf-fs-13)', margin: 0 }}>
         Padrão NeoFlip: toda página se explica pelo botão “i” no título, e todo indicador não trivial pelo “i” ao lado do rótulo.
         Use seções com rótulos curtos — O que é / Por que importa / Como usar, ou O que protege / Se faltar em segurança —
         em linguagem de usuário final, sem jargão. Texto livre ainda é aceito para explicações simples de uma linha.
       </p>
+    </div>
+  ),
+}
+
+export const LinkDeAcaoNoPainel: S = {
+  name: 'Painel com "Ver detalhes" (regra 42)',
+  render: () => (
+    <div style={{ maxWidth: 560 }}>
+      <Card title="Gasto por provedor" action={<ActionLink href="#detalhes">Ver detalhes</ActionLink>}>
+        <p style={{ color: 'var(--nf-text2)', fontSize: 'var(--nf-fs-14)', margin: 0 }}>
+          Painel resume o essencial; o detalhe completo fica na tela de Custos. O link azul com seta fica no canto
+          superior direito do cabeçalho — nunca botão primário, porque é navegação e não ação.
+        </p>
+      </Card>
     </div>
   ),
 }
