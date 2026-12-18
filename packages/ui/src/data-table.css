@@ -2,7 +2,7 @@
 .nf-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .nf-table__scroll { overflow-x: auto; }
 .nf-table__scroll:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: -3px; }
-.nf-table { width: 100%; border-collapse: collapse; color: var(--nf-text); font: 400 var(--nf-fs-13) / 1.4 var(--nf-font); }
+.nf-table { width: 100%; border-collapse: collapse; color: var(--nf-text); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }
 .nf-table th {
   padding: var(--nf-s2) var(--nf-s4);
   border-bottom: 1px solid var(--nf-border);
@@ -83,7 +83,7 @@
 .nf-table__sub { display: block; margin-top: var(--nf-s1); color: var(--nf-text2); font: 400 var(--nf-fs-11) / 1.4 var(--nf-font); max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Coluna mono (regra 40): identificador e data/hora em fonte mono miúda. */
-.nf-table td[data-mono] { font-family: var(--nf-mono); font-size: var(--nf-fs-12); white-space: nowrap; }
+.nf-table td[data-mono] { font-family: var(--nf-mono); font-size: var(--nf-fs-11); white-space: nowrap; }
 
 /* Toolbar: chips à esquerda; busca, dropdowns e ações à direita (regra 40). */
 .nf-table__toolbar-end { margin-inline-start: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--nf-s2); }
