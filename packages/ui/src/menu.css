@@ -1,0 +1,26 @@
+/* Menu suspenso de ações do design system NeoFlip. */
+.nf-menu__positioner { z-index: 60; }
+.nf-menu {
+  min-width: calc(var(--nf-s12) * 3);
+  padding: var(--nf-s1);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-r-md);
+  background: var(--nf-surface);
+  color: var(--nf-text);
+  box-shadow: var(--nf-shadow-lg);
+  font: 400 var(--nf-fs-14) / 1.4 var(--nf-font);
+}
+.nf-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--nf-s2);
+  padding: var(--nf-s2) var(--nf-s3);
+  border-radius: var(--nf-r-sm);
+  cursor: pointer;
+  color: var(--nf-text);
+  user-select: none;
+}
+.nf-menu__item[data-highlighted] { background: var(--nf-sidebar-hover); }
+.nf-menu__item[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+.nf-menu__item[data-danger] { color: var(--nf-err); }
+.nf-menu__icon { display: grid; place-items: center; width: var(--nf-s5); flex: none; }

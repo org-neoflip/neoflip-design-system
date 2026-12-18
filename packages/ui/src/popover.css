@@ -1,0 +1,34 @@
+/* Painel flutuante ancorado a um gatilho, do design system NeoFlip. */
+.nf-popover__positioner { z-index: 60; }
+.nf-popover {
+  position: relative;
+  min-width: calc(var(--nf-s12) * 3);
+  max-width: calc(var(--nf-s12) * 6);
+  padding: var(--nf-s3) var(--nf-s4);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-r-md);
+  background: var(--nf-surface);
+  color: var(--nf-text);
+  box-shadow: var(--nf-shadow-lg);
+  font: 400 var(--nf-fs-14) / 1.5 var(--nf-font);
+}
+.nf-popover__title { margin: 0 0 var(--nf-s1); font: 600 var(--nf-fs-14) / 1.4 var(--nf-font); }
+.nf-popover__body { color: var(--nf-text); }
+.nf-popover__close {
+  position: absolute;
+  top: var(--nf-s1);
+  right: var(--nf-s1);
+  display: grid;
+  place-items: center;
+  width: var(--nf-s6);
+  height: var(--nf-s6);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nf-r-sm);
+  background: transparent;
+  color: var(--nf-text2);
+  font-size: var(--nf-fs-16);
+  cursor: pointer;
+}
+.nf-popover__close:hover { background: var(--nf-surface2); color: var(--nf-text); }
+.nf-popover__close:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
