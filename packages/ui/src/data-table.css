@@ -29,6 +29,8 @@
   background: transparent;
   color: inherit;
   font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
   cursor: pointer;
 }
 .nf-table__sort:hover { color: var(--nf-text); }
