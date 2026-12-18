@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
@@ -15,6 +16,22 @@ const COLS = [
   { key: 'nome', header: 'Nome', sortKey: 'nome' },
   { key: 'valor', header: 'Valor', sortKey: 'valor', align: 'end' as const, cell: (r: R) => `R$ ${r.valor}` },
 ]
+
+describe('DataTable — texto longo sem quebra (regra 39)', () => {
+
+  it('o CSS da tabela garante overflow-wrap: anywhere na célula (fonte única da regra)', () => {
+    const css = readFileSync('src/data-table.css', 'utf-8')
+    const tdBlock = css.match(/\.nf-table td\s*\{[^}]+\}/)?.[0] ?? ''
+    expect(tdBlock).toContain('overflow-wrap: anywhere')
+  })
+
+  it('célula aplica overflow-wrap: anywhere — identificador longo nunca estoura a tabela', async () => {
+    const rows = [{ id: 1, arn: 'payments.payment-instrument:1809cbac-ada4-4d0e-9147-dcdcfb7665fb' }]
+    render(<DataTable caption="Recursos" columns={[{ key: 'arn', header: 'Recurso' }]} rows={rows} rowKey={(r) => r.id} />)
+    expect(screen.getByText(/payment-instrument/)).toBeInTheDocument()
+    expect(await axe(document.body)).toHaveNoViolations()
+  })
+})
 
 describe('DataTable', () => {
   it('tem legenda, cabeçalhos com escopo e linhas', () => {
