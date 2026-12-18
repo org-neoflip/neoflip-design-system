@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 2.1.1
+
+### Patch Changes
+
+- Sidebar agora nasce `position: sticky; top: 0; height: 100vh` (regra 47 — shell de rolagem): a janela rola e o menu acompanha, em vez de rolar junto com a página em telas longas. Sem overflow no elemento sticky (a rolagem interna continua na `__nav`, como manda a regra). No mobile a gaveta `fixed` continua sobrepondo.
+
 ## 2.1.0
 
 ### Minor Changes

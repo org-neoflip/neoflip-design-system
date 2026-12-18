@@ -88,3 +88,18 @@ describe('formularios CRUD (ajuste 6)', () => {
     expect(document.querySelector(".nf-dialog[data-variant='form']")).toBeInTheDocument()
   })
 })
+
+describe('shell de rolagem (regra 47)', () => {
+  it('sidebar e sticky no topo com altura de viewport', () => {
+    const b = bloco(css('sidebar.css'), '.nf-sidebar')
+    expect(b).toContain('position: sticky')
+    expect(b).toContain('top: 0')
+    expect(b).toContain('100vh')
+  })
+
+  it('o proprio elemento sticky nunca tem overflow — a rolagem interna fica na nav', () => {
+    const b = bloco(css('sidebar.css'), '.nf-sidebar')
+    expect(b).not.toContain('overflow')
+    expect(css('sidebar.css')).toMatch(/\.nf-sidebar__nav\s*\{[^}]*overflow-y: auto/)
+  })
+})
