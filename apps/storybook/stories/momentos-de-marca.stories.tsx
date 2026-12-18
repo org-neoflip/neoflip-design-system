@@ -63,6 +63,15 @@ export const Login: Story = {
 
 export const LoginComRodape: Story = {
   name: 'Tela de login com rodapé (LoginFooter)',
+  parameters: {
+    docs: {
+      description: {
+        story: `Rodapé padrão do cartão: prop \`footer\` do \`LoginScreen\` recebe \`<LoginFooter mark={…}>texto legal</LoginFooter>\` — o produto não escreve CSS de rodapé.
+
+**Logo do produto:** a altura é fixa pelo DS (\`calc(--nf-s12 * 4)\`) aplicada a \`img\`/\`svg\` dentro de \`logo\` — envie o arquivo **sem declarar altura/largura**. Se o logo não funcionar como lockup horizontal nessa altura, entregue um SVG com \`viewBox\` correto em vez de forçar tamanho.`,
+      },
+    },
+  },
   render: () => (
     <LoginScreen
       logo={<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%231D4ED8'/%3E%3Ctext x='48' y='62' font-size='44' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3ENF%3C/text%3E%3C/svg%3E" alt="Produto Demo" />}
