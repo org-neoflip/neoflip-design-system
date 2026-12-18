@@ -103,3 +103,15 @@ describe('QuotaMeter com ajuste', () => {
     expect(document.querySelector('.nf-quota__stepper')).toBeNull()
   })
 })
+
+describe('item ativo do menu (regra 6 revisada)', () => {
+  it('chapado em sidebar-active, sem degrade nem brilho, com barra de destaque', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/sidebar.css', 'utf-8')
+    const bloco = css.match(/\.nf-sidebar__link\[aria-current='page'\]\s*\{[^}]*\}/)?.[0] ?? ''
+    expect(bloco).toContain('var(--nf-sidebar-active)')
+    expect(bloco).not.toContain('gradient')
+    expect(bloco).not.toContain('box-shadow')
+    expect(css).toContain("aria-current='page']::before") // barra de destaque continua
+  })
+})

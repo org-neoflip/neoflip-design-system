@@ -73,10 +73,9 @@
 .nf-sidebar[data-collapsed] .nf-sidebar__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .nf-sidebar__link[aria-current='page'] {
-  background: var(--nf-gradient-sidebar-active);
+  background: var(--nf-sidebar-active);
   color: var(--nf-sidebar-active-text);
   font-weight: 600;
-  box-shadow: inset 0 0 0 1px var(--nf-on-dark-border), var(--nf-glow-primary);
 }
 .nf-sidebar__link[aria-current='page'] svg { color: var(--nf-accent); }
 .nf-sidebar__link[aria-current='page']::before {
