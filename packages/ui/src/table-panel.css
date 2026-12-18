@@ -1,0 +1,7 @@
+/* TablePanel — composição canônica do painel de tabela (regra 48). Sem anatomia própria:
+   o desenho é todo do Card, da DataTable e da Pagination; aqui só o subtítulo opcional. */
+.nf-table-panel__subtitle {
+  margin: 0 0 var(--nf-s3);
+  font: 400 var(--nf-fs-12) / 1.5 var(--nf-font);
+  color: var(--nf-muted);
+}
