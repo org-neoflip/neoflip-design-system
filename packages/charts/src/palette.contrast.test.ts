@@ -47,3 +47,19 @@ describe.each(['light', 'dark'] as const)('tinta do heatmap sobre os degraus seq
     })
   }
 })
+
+/** Pares texto × fundo das famílias estendidas (cores categoriais de provedores e tipos de ativo).
+ *  Entraram na fonte única na migração D-01 do hub; o teste trava a promessa de AA medida na inclusão. */
+const FAMILIAS = ['sky', 'cyan', 'orange', 'violet'] as const
+
+describe.each(['light', 'dark'] as const)('famílias estendidas fg × bg, tema %s', (mode) => {
+  const c = (tokens.color as Record<string, Tok>)[mode]
+  for (const fam of FAMILIAS) {
+    it(`${fam} sobre ${fam}-bg: >= 4.5:1 (WCAG AA)`, () => {
+      expect(ratio(c[fam].$value, c[`${fam}-bg`].$value)).toBeGreaterThanOrEqual(4.5)
+    })
+  }
+  it('teal como texto sobre surface: >= 4.5:1 (uso legado do hub como tealFg)', () => {
+    expect(ratio(c.teal.$value, c.surface.$value)).toBeGreaterThanOrEqual(4.5)
+  })
+})
