@@ -1,5 +1,12 @@
 # Changelog — @org-neoflip/ui
 
+## 3.1.1
+
+### Patch Changes
+
+- 4a41456: PageHeader alinhado à anatomia do wireframe NeoFlip ONE: eyebrow/breadcrumb em 10px, título em `--nf-fs-20` peso 700 com cor sólida `--nf-text` (sem gradiente), subtítulo em `--nf-fs-13` e margem inferior `--nf-s5`. Produtos que usam PageHeader herdam a tipografia correta sem override local.
+- 4a41456: TablePanel ganha `title`/`subtitle` opcionais (páginas multipainel, onde o nome não é redundante) e `onPageSizeChange` opcional na paginação; page-header usa `--nf-fs-10` e `--nf-s1` no lugar de px soltos (drift pré-existente que a guarda apontou).
+
 ## 3.1.0
 
 ### Minor Changes
