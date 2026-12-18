@@ -66,7 +66,7 @@ describe('InfoHint', () => {
 
 describe('Kpi', () => {
   it('mostra rótulo, valor e apoio', () => {
-    render(<Kpi label="Receita" value="R$ 1,2 mi" sub="+8% no mês" tone="ok" />)
+    render(<Kpi label="Receita" value="R$ 1,2 mi" sub="+8% no mês" />)
     expect(screen.getByText('Receita')).toBeInTheDocument()
     expect(screen.getByText('R$ 1,2 mi')).toBeInTheDocument()
     expect(screen.getByText('+8% no mês')).toBeInTheDocument()

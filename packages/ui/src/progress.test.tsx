@@ -5,7 +5,7 @@ import { Progress } from './progress'
 
 describe('Progress', () => {
   it('é uma progressbar com nome, valor e texto', () => {
-    render(<Progress label="Aderência ISO 27001" value={75} tone="ok" />)
+    render(<Progress label="Aderência ISO 27001" value={75} />)
     const bar = screen.getByRole('progressbar', { name: 'Aderência ISO 27001' })
     expect(bar).toHaveAttribute('aria-valuenow', '75')
     expect(bar).toHaveAttribute('aria-valuetext', '75%')
@@ -29,7 +29,7 @@ describe('Progress', () => {
     expect(screen.getByText('40%')).toBeVisible()
   })
   it('sem violações de acessibilidade (axe)', async () => {
-    const { container } = render(<div><Progress label="A" value={10} /><Progress label="B" value={null} tone="warn" /></div>)
+    const { container } = render(<div><Progress label="A" value={10} /><Progress label="B" value={null} /></div>)
     expect(await axe(container)).toHaveNoViolations()
   })
 })

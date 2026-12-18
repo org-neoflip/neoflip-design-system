@@ -84,7 +84,6 @@ function Atendimento() {
           identifier="atendimento 248"
           preview="Achei: o reajuste anual entrou antes da data…"
           time="09:31"
-          tone="warn"
           unread={2}
           badges={<SlaBadge state="risk">40 min</SlaBadge>}
           onOpen={() => undefined}

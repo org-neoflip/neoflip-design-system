@@ -26,7 +26,7 @@ function KpiHeroDemo() {
   const n = useCountUp(482500)
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 16 }}>
-      <Kpi hero size="lg" label="Economia capturada no ano" value={n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })} sub={<StatDelta value={12.4} goodWhen="up" period="vs. ano anterior" />} />
+      <Kpi size="lg" label="Economia capturada no ano" value={n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })} sub={<StatDelta value={12.4} goodWhen="up" period="vs. ano anterior" />} />
       <Kpi label="Recursos ociosos" value="134" sub="12% do inventário" />
       <Kpi label="Conformidade" value="94%" sub="políticas atendidas" />
     </div>
@@ -50,7 +50,7 @@ export const VisaoGeral: Story = {
       </section>
 
       <section className="nf-hero" style={{ padding: 24 }}>
-        <div style={{ font: '600 var(--nf-fs-11) var(--nf-font)', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--nf-text-muted)' }}>nf-hero + KPI hero com count-up e número tabular</div>
+        <div style={{ font: '600 var(--nf-fs-11) var(--nf-font)', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--nf-text-muted)' }}>nf-hero + KPI com count-up e número tabular</div>
         <div style={{ marginTop: 12 }}><KpiHeroDemo /></div>
       </section>
 

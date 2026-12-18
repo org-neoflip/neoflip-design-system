@@ -24,9 +24,9 @@ describe('composição do wireframe', () => {
     expect(container.querySelector('section')).toHaveAttribute('data-band', 'action')
     expect(container.querySelector('.nf-card__band')).toHaveAttribute('aria-hidden', 'true')
   })
-  it('Kpi aceita o tom brand', () => {
-    const { container } = render(<Kpi label="Ciclo" value="Anual" tone="brand" />)
-    expect(container.querySelector('.nf-kpi')).toHaveAttribute('data-tone', 'brand')
+  it('Kpi e neutro: superficie unica, sem tons (regra 41)', () => {
+    const { container } = render(<Kpi label="Ciclo" value="Anual" />)
+    expect(container.querySelector('.nf-kpi')).not.toHaveAttribute('data-tone')
   })
   it('PageHeader mostra o eyebrow acima do título', () => {
     render(<PageHeader title="Licenciamento" eyebrow="NeoFlip ONE › Licenciamento" />)
