@@ -1,5 +1,16 @@
 # Changelog — @org-neoflip/ui
 
+## 3.0.0
+
+### Minor Changes
+
+- 9276f87: DataTable e Pagination na anatomia canônica do wireframe (regra 40 revisada): busca à esquerda com ícone de lupa (altura 34), chips de filtro pill em seguida, cabeçalho versalhete 700 11/1, corpo 400 13/1.5 com célula 12/14, ordenação com glifos de texto ↑/↓/↕, paginação 32×32 com «‹›» e faixa "primeiro–último de N registros". Tokens ganham o degrau fs-10.
+
+### Patch Changes
+
+- Updated dependencies [9276f87]
+  - @org-neoflip/tokens@0.7.0
+
 ## 2.1.1
 
 ### Patch Changes

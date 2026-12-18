@@ -1,5 +1,12 @@
 # Changelog — @org-neoflip/charts
 
+## 2.0.0
+
+### Patch Changes
+
+- Updated dependencies [9276f87]
+  - @org-neoflip/tokens@0.7.0
+
 ## 1.1.0
 
 ### Minor Changes
