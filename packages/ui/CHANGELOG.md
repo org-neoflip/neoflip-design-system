@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 3.0.1
+
+### Patch Changes
+
+- 8be7f1e: DataTable: título de coluna ordenável volta ao versalhete da anatomia canônica — navegadores não herdam `text-transform` para dentro de `<button>`, e o cabeçalho ordenável é um botão; o reset saía em title case.
+
 ## 3.0.0
 
 ### Minor Changes
