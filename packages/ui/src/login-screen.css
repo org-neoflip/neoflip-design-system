@@ -27,6 +27,9 @@
 .nf-login__blob--teal { width: calc(var(--nf-s10) * 8); height: calc(var(--nf-s10) * 8); left: -100px; bottom: -80px; background: radial-gradient(circle, var(--nf-accent), transparent 70%); opacity: 0.35; }
 
 .nf-login__logo { position: relative; margin-bottom: var(--nf-s5); }
+/* Tamanho padrão do logo do produto no painel de marca — o produto não declara altura. */
+.nf-login__logo img,
+.nf-login__logo svg { display: block; height: calc(var(--nf-s12) * 4); width: auto; max-width: 100%; }
 .nf-login__headline {
   position: relative;
   margin: 0 0 var(--nf-s3);
