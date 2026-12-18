@@ -8,7 +8,7 @@ export interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
   action?: ReactNode
   /** Rodapé opcional. */
   footer?: ReactNode
-  /** Sem padding interno no corpo: use para tabelas que vão de ponta a ponta. */
+  /** Sem padding interno no corpo. **Não usar em tabelas** — a anatomia canônica (regra 40) mantém a tabela dentro do padding normal do cartão, com as linhas recuadas; flush fica só para mídia e conteúdo genuinamente ponta a ponta. */
   flush?: boolean
   /** Faixa de cor no topo — azul único do sistema em todos os cartões (regra de identidade). Decorativa — o nome vai no título. */
   band?: 'brand' | 'action' | 'primary' | 'accent'

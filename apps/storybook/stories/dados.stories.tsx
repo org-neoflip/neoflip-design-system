@@ -43,7 +43,7 @@ function Tabela({ vazio = false }: { vazio?: boolean }) {
   })
   const rows = vazio ? [] : ordenado.slice((page - 1) * size, page * size)
   return (
-    <Card title="Projetos" action={<Button size="sm" variant="secondary">Exportar CSV</Button>} flush>
+    <Card title="Projetos" action={<Button size="sm" variant="secondary">Exportar CSV</Button>}>
       <DataTable
         caption="Projetos"
         rows={rows}
@@ -86,7 +86,7 @@ export const TabelaOperacional: S = {
       return sort?.direction === 'desc' ? -r : r
     })
     return (
-      <Card title={`Projetos (${sel.size} selecionados)`} flush>
+      <Card title={`Projetos (${sel.size} selecionados)`}>
         <DataTable
           caption="Projetos"
           rows={ordenado.slice(0, 12)}
@@ -119,7 +119,7 @@ export const IdentificadoresLongos: StoryObj = {
       { id: 3, nome: 'instancia-web-prod-01', custo: 'R$ 320' },
     ]
     return (
-      <Card title="Achados do Discovery" flush>
+      <Card title="Achados do Discovery">
         <DataTable
           caption="Recursos encontrados"
           rows={recursos}
@@ -153,7 +153,7 @@ export const TabelaOperacionalDensa: StoryObj = {
     const rows = T.filter((r) => chip === 'todos' || r.status === chip).filter((r) => topico === 'todos' || r.topico === topico)
       .filter((r) => !q || String(r.id).includes(q) || r.assunto.toLowerCase().includes(q.toLowerCase()))
     return (
-      <Card title="Suporte — tickets" flush>
+      <Card title="Suporte — tickets">
         <DataTable
           caption="Tickets de suporte"
           rows={rows}
