@@ -467,7 +467,7 @@ export function DonutChart(p: DonutChartProps) {
           ))}
         </defs>
         <Tooltip content={<DonutTip fv={fv} total={total} />} />
-        <Pie data={rows} dataKey={valueKey} nameKey={nameKey} innerRadius="62%" outerRadius="92%" paddingAngle={rows.length > 1 ? 2 : 0} stroke="var(--nf-surface)" strokeWidth={2} isAnimationActive={false}>
+        <Pie data={rows} dataKey={valueKey} nameKey={nameKey} innerRadius="62%" outerRadius="92%" paddingAngle={rows.length > 1 ? 2 : 0} stroke="var(--nf-surface)" strokeWidth={2} isAnimationActive={false} rootTabIndex={-1}>
           {rows.map((r, i) => <Cell key={String(r[nameKey])} fill={donutFill(fill(r, i), r, i)} />)}
         </Pie>
       </RPieChart>

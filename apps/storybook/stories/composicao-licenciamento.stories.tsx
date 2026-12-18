@@ -55,8 +55,6 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
-    // a11y-todo: mesma pendência dos gráficos (contraste seq-*/aria-hidden-focus) nesta composição.
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component: `Composição de licenciamento, custos e volumes: tabelas densas com ordenação, filtros e paginação obrigatória (regra 20: 50/página, seletor 50/100/150).

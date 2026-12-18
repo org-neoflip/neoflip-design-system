@@ -15,12 +15,18 @@ export interface CardProps extends Omit<ComponentProps<'section'>, 'title'> {
   children?: ReactNode
 }
 
-/** Superfície com título, ação e rodapé opcionais. Com `title`, vira região nomeada para leitores de tela. */
+/**
+ * Superfície com título, ação e rodapé opcionais. O título já estrutura a página como cabeçalho;
+ * o cartão NÃO vira marco (landmark) por padrão — uma página com muitos cartões nomeados fica mais
+ * ruidosa para leitor de tela, não mais navegável. Para promover um cartão a região nomeada
+ * (área importante da página), passe `aria-label` ou `aria-labelledby` explicitamente — e garanta
+ * que o nome seja único na página (axe landmark-unique).
+ */
 export function Card({ title, headingLevel = 2, action, footer, flush, band, className, children, ...rest }: CardProps) {
   const H = `h${headingLevel}` as 'h2'
   const hasHead = title || action
   return (
-    <section {...rest} data-band={band} className={['nf-card', className].filter(Boolean).join(' ')} aria-label={rest['aria-label'] ?? (typeof title === 'string' ? title : undefined)}>
+    <section {...rest} data-band={band} className={['nf-card', className].filter(Boolean).join(' ')}>
       {band ? <span className="nf-card__band" aria-hidden="true" /> : null}
       {hasHead ? (
         <header className="nf-card__head">

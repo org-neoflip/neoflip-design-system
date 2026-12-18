@@ -74,7 +74,7 @@ export function ProfileMenu({
       <Popover.Root open={open} onOpenChange={setOpen}>
         <Popover.Trigger
           className="nf-profile__trigger"
-          aria-label={collapsed ? name : undefined}
+          aria-label={collapsed ? `${initialsOf(name)} ${name}` : undefined}
           title={collapsed ? name : undefined}
         >
           {avatar}

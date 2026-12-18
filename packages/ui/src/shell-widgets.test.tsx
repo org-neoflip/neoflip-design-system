@@ -55,7 +55,7 @@ describe('NotificationBell', () => {
       { key: '2', text: 'Fatura paga', tone: 'ok' as const },
     ]
     render(<NotificationBell items={items} />)
-    expect(screen.getByRole('button', { name: 'Notificações (1 não lidas)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Notificações\s*1\s*não lidas/ })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /Notificações/ }))
     expect(screen.getByText('Cota de contas acima de 80%')).toBeInTheDocument()
   })

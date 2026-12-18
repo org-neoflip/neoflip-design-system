@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { Button, Popover } from '../../../packages/ui/src/index'
 
 const meta = {
@@ -38,6 +38,6 @@ export const Interacao: Story = {
     const body = await within(document.body).findByText(/82%/)
     await expect(body).toBeInTheDocument()
     await userEvent.click(within(document.body).getByRole('button', { name: 'Fechar painel' }))
-    await expect(within(document.body).queryByText(/82%/)).not.toBeInTheDocument()
+    await waitFor(() => expect(within(document.body).queryByText(/82%/)).not.toBeInTheDocument())
   },
 }

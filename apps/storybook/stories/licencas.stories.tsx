@@ -5,8 +5,6 @@ import { BarChart, DonutChart } from '@org-neoflip/charts'
 const meta: Meta = {
   tags: ['autodocs'],
   parameters: {
-    // a11y-todo: mesma pendência dos gráficos nesta composição.
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component: `Composição de licenças e consumo do wireframe: medidores de quota, uso por estação e alertas de limite.
