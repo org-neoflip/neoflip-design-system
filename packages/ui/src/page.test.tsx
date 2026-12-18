@@ -119,3 +119,13 @@ describe('Skeleton e Spinner', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('fundo de página (regra 8 revisada)', () => {
+  it('nf-page-bg é chapado: sem degradê, só --nf-bg', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/utilities.css', 'utf-8')
+    const bloco = css.match(/\.nf-page-bg\s*\{[^}]*\}/)?.[0] ?? ''
+    expect(bloco).toContain('var(--nf-bg)')
+    expect(bloco).not.toContain('gradient')
+  })
+})

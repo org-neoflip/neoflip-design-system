@@ -30,5 +30,5 @@
   .nf-rise { animation: none; }
 }
 
-/* Fundo de página (norma, regra 8): lavagem de marca no canto superior sobre o bg; só atrás da página, nunca de cartão ou texto. */
-.nf-page-bg { background: var(--nf-gradient-hero), var(--nf-bg); background-repeat: no-repeat; }
+/* Fundo de página (norma, regra 8): chapado, sem degrade — a lavagem de marca fica so em herois e momentos de marca. */
+.nf-page-bg { background: var(--nf-bg); }
