@@ -7,7 +7,7 @@
   padding: 0 var(--nf-s2);
   border: 1px solid currentColor;
   border-radius: var(--nf-r-full);
-  font: 600 var(--nf-fs-12) / 1 var(--nf-font);
+  font: 600 var(--nf-fs-11) / 1 var(--nf-font);
   white-space: nowrap;
 }
 .nf-badge svg { flex: none; }

@@ -40,14 +40,14 @@
   box-shadow: var(--nf-shadow-lg);
 }
 .nf-bell__heading { padding: var(--nf-s1) var(--nf-s3) var(--nf-s2); font: 700 var(--nf-fs-11) / 1 var(--nf-font); color: var(--nf-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
-.nf-bell__empty { margin: 0; padding: var(--nf-s3); color: var(--nf-text-muted); font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); }
+.nf-bell__empty { margin: 0; padding: var(--nf-s3); color: var(--nf-text-muted); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }
 .nf-bell__item {
   display: flex;
   gap: var(--nf-s3);
   align-items: center;
   padding: var(--nf-s2) var(--nf-s3);
   border-radius: var(--nf-r-md);
-  font: 500 var(--nf-fs-13) / 1.35 var(--nf-font);
+  font: 500 var(--nf-fs-12) / 1.35 var(--nf-font);
 }
 .nf-bell__item[data-unread] { font-weight: 700; }
 .nf-bell__item[role='button'] { cursor: pointer; }

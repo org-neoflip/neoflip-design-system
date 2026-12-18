@@ -10,13 +10,13 @@
   display: grid; place-items: center; flex: none; z-index: 1;
   width: var(--nf-s8); height: var(--nf-s8); border-radius: var(--nf-r-full);
   background: var(--nf-surface2); color: var(--nf-text2);
-  font: 700 var(--nf-fs-13) / 1 var(--nf-font);
+  font: 700 var(--nf-fs-12) / 1 var(--nf-font);
 }
 .nf-stepper__step[data-state='current'] .nf-stepper__dot { background: var(--nf-primary); color: var(--nf-on-primary); box-shadow: var(--nf-glow-primary); }
 .nf-stepper__step[data-state='done'] .nf-stepper__dot { background: var(--nf-ok-bg); color: var(--nf-ok); }
 .nf-stepper__text { display: grid; gap: var(--nf-s1); min-width: 0; padding-top: var(--nf-s1); }
-.nf-stepper__label { font: 600 var(--nf-fs-13) / 1.3 var(--nf-font); color: var(--nf-text2); }
+.nf-stepper__label { font: 600 var(--nf-fs-12) / 1.3 var(--nf-font); color: var(--nf-text2); }
 .nf-stepper__step[data-state='current'] .nf-stepper__label { color: var(--nf-text); }
-.nf-stepper__desc { color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
+.nf-stepper__desc { color: var(--nf-text2); font: 400 var(--nf-fs-11) / 1.4 var(--nf-font); }
 @media (max-width: 768px) { /* nf-lint-ignore: breakpoint tablet — var() nao vale em media query */ .nf-stepper { flex-direction: column; } .nf-stepper__step:not(:last-child)::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .nf-stepper__dot { box-shadow: none; } }

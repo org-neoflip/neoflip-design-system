@@ -1,5 +1,5 @@
 /* Pagination do design system NeoFlip. */
-.nf-pagination { display: flex; align-items: center; justify-content: flex-end; gap: var(--nf-s4); flex-wrap: wrap; padding: var(--nf-s2) var(--nf-s4); color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.4 var(--nf-font); }
+.nf-pagination { display: flex; align-items: center; justify-content: flex-end; gap: var(--nf-s4); flex-wrap: wrap; padding: var(--nf-s2) var(--nf-s4); color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
 .nf-pagination__size { display: flex; align-items: center; gap: var(--nf-s2); }
 .nf-pagination__size .nf-select { width: auto; min-width: calc(var(--nf-s12) * 1.5); }
 .nf-pagination__nav { display: flex; gap: var(--nf-s1); }
@@ -18,4 +18,4 @@
 .nf-pagination__btn:hover:not(:disabled) { background: var(--nf-surface2); }
 .nf-pagination__btn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-pagination__btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.nf-pagination__page { font: 600 var(--nf-fs-13) / 1.4 var(--nf-font); color: var(--nf-text); white-space: nowrap; }
+.nf-pagination__page { font: 600 var(--nf-fs-12) / 1.4 var(--nf-font); color: var(--nf-text); white-space: nowrap; }

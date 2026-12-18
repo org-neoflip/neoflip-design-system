@@ -33,8 +33,8 @@
   box-shadow: var(--nf-glow-primary);
 }
 .nf-welcome__badge svg { width: calc(var(--nf-s1) * 7); height: calc(var(--nf-s1) * 7); }
-.nf-welcome__title { margin: 0; font: 800 var(--nf-fs-20) / 1.2 var(--nf-font-display); letter-spacing: -0.01em; }
-.nf-welcome__body { margin: var(--nf-s2) 0 var(--nf-s5); color: var(--nf-text2); font: 400 var(--nf-fs-14) / 1.6 var(--nf-font); }
+.nf-welcome__title { margin: 0; font: 800 var(--nf-fs-16) / 1.2 var(--nf-font-display); letter-spacing: -0.01em; }
+.nf-welcome__body { margin: var(--nf-s2) 0 var(--nf-s5); color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.6 var(--nf-font); }
 .nf-welcome__dots { display: flex; justify-content: center; gap: var(--nf-s2); margin-bottom: var(--nf-s5); }
 .nf-welcome__dot {
   width: var(--nf-s2);
@@ -51,7 +51,7 @@
   cursor: pointer;
   padding: var(--nf-s2);
   color: var(--nf-text-muted);
-  font: 600 var(--nf-fs-13) / 1 var(--nf-font);
+  font: 600 var(--nf-fs-12) / 1 var(--nf-font);
 }
 .nf-welcome__skip:hover { color: var(--nf-text); }
 .nf-welcome__next {
@@ -61,7 +61,7 @@
   cursor: pointer;
   background: var(--nf-gradient-action);
   color: var(--nf-on-dark);
-  font: 700 var(--nf-fs-13) / 1 var(--nf-font);
+  font: 700 var(--nf-fs-12) / 1 var(--nf-font);
   box-shadow: var(--nf-glow-primary);
   transition: filter var(--nf-t-fast) var(--nf-ease);
 }

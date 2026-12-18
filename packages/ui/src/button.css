@@ -9,14 +9,14 @@
   padding: 0 var(--nf-s4);
   border: 1px solid transparent;
   border-radius: var(--nf-r-md);
-  font: 600 var(--nf-fs-14) / 1 var(--nf-font);
+  font: 600 var(--nf-fs-13) / 1 var(--nf-font);
   white-space: nowrap;
   cursor: pointer;
   transition: background var(--nf-t-fast) var(--nf-ease), border-color var(--nf-t-fast) var(--nf-ease),
     filter var(--nf-t-fast) var(--nf-ease);
 }
-.nf-btn[data-size='sm'] { height: var(--nf-size-control-sm); padding: 0 var(--nf-s3); font-size: var(--nf-fs-13); }
-.nf-btn[data-size='lg'] { height: var(--nf-size-control-lg); padding: 0 var(--nf-s6); font-size: var(--nf-fs-16); }
+.nf-btn[data-size='sm'] { height: var(--nf-size-control-sm); padding: 0 var(--nf-s3); font-size: var(--nf-fs-12); }
+.nf-btn[data-size='lg'] { height: var(--nf-size-control-lg); padding: 0 var(--nf-s6); font-size: var(--nf-fs-14); }
 
 .nf-btn:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-btn svg { flex: none; }

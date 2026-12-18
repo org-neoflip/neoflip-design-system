@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 2.1.0
+
+### Minor Changes
+
+- Densidade tipográfica um degrau abaixo em toda a escala (corpo 14→13, tabelas 13/cabeçalho 11, micro-rótulos no piso de 11) e Sidebar com submenus colapsáveis em dois alvos: o rótulo navega ao primeiro filho e a seta (26×26, ghost, chevD/chevU, aria-expanded) expande/recolhe; grupos fechados por padrão exceto o da rota ativa; a busca abre todos os grupos durante o filtro. Decisões validadas no wireframe-neoflip-platform (João Paulo).
+
 ## 1.2.1
 
 ### Patch Changes

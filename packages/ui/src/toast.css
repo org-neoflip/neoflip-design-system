@@ -28,8 +28,8 @@
 .nf-toast__content { display: flex; align-items: flex-start; gap: var(--nf-s3); padding: var(--nf-s3) var(--nf-s4); }
 .nf-toast__icon { flex: none; margin-top: 2px; }
 .nf-toast__body { flex: 1; min-width: 0; color: var(--nf-on-dark); }
-.nf-toast__title { margin: 0; font: 600 var(--nf-fs-14) / 1.4 var(--nf-font); }
-.nf-toast__desc { margin: var(--nf-s1) 0 0; font: 400 var(--nf-fs-13) / 1.45 var(--nf-font); color: var(--nf-sidebar-text); overflow-wrap: anywhere; }
+.nf-toast__title { margin: 0; font: 600 var(--nf-fs-13) / 1.4 var(--nf-font); }
+.nf-toast__desc { margin: var(--nf-s1) 0 0; font: 400 var(--nf-fs-12) / 1.45 var(--nf-font); color: var(--nf-sidebar-text); overflow-wrap: anywhere; }
 .nf-toast__close {
   flex: none;
   display: grid;
@@ -54,7 +54,7 @@
   flex-shrink: 0; align-self: center;
   padding: var(--nf-s1) var(--nf-s3); border-radius: var(--nf-r-full);
   border: 1px solid var(--nf-accent); background: transparent;
-  color: var(--nf-accent); font: 700 var(--nf-fs-12) / 1 var(--nf-font); cursor: pointer;
+  color: var(--nf-accent); font: 700 var(--nf-fs-11) / 1 var(--nf-font); cursor: pointer;
 }
 .nf-toast__action:hover { background: color-mix(in srgb, var(--nf-accent) 14%, transparent); }
 .nf-toast__action:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }

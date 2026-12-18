@@ -4,7 +4,7 @@
   min-height: calc(var(--nf-size-control-sm) - 2px); padding: 0 var(--nf-s4);
   border: 1px solid var(--nf-border-subtle); border-radius: var(--nf-r-full);
   background: var(--nf-surface); color: var(--nf-text);
-  font: 600 var(--nf-fs-12) / 1 var(--nf-font); cursor: pointer;
+  font: 600 var(--nf-fs-11) / 1 var(--nf-font); cursor: pointer;
   transition: background var(--nf-t-fast) var(--nf-ease);
 }
 .nf-chip:hover:not(:disabled) { background: var(--nf-surface2); }

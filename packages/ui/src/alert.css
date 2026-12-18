@@ -6,7 +6,7 @@
   padding: var(--nf-s3) var(--nf-s4);
   border: 1px solid currentColor;
   border-radius: var(--nf-r-md);
-  font: 400 var(--nf-fs-14) / 1.45 var(--nf-font);
+  font: 400 var(--nf-fs-13) / 1.45 var(--nf-font);
 }
 .nf-alert[data-status='ok'] { background: var(--nf-ok-bg); color: var(--nf-ok); }
 .nf-alert[data-status='warn'] { background: var(--nf-warn-bg); color: var(--nf-warn); }

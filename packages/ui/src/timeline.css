@@ -18,6 +18,6 @@
 }
 .nf-timeline__at { margin-left: auto; color: var(--nf-muted); font: 400 var(--nf-fs-11) / 1.2 var(--nf-mono); white-space: nowrap; }
 .nf-timeline__main { display: flex; align-items: center; gap: var(--nf-s2); flex-wrap: wrap; }
-.nf-timeline__title { flex: 1; min-width: 0; color: var(--nf-text); font: 600 var(--nf-fs-13) / 1.4 var(--nf-font); overflow-wrap: anywhere; }
-.nf-timeline__detail { color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }
-.nf-timeline__empty { margin: 0; color: var(--nf-muted); font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); }
+.nf-timeline__title { flex: 1; min-width: 0; color: var(--nf-text); font: 600 var(--nf-fs-12) / 1.4 var(--nf-font); overflow-wrap: anywhere; }
+.nf-timeline__detail { color: var(--nf-text2); font: 400 var(--nf-fs-11) / 1.5 var(--nf-font); }
+.nf-timeline__empty { margin: 0; color: var(--nf-muted); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }

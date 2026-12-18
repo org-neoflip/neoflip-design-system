@@ -1,7 +1,7 @@
 /* SlaBadge do design system NeoFlip. */
 .nf-sla {
   display: inline-flex; align-items: center; gap: var(--nf-s1);
-  font: 700 var(--nf-fs-12) / 1 var(--nf-font); white-space: nowrap;
+  font: 700 var(--nf-fs-11) / 1 var(--nf-font); white-space: nowrap;
 }
 .nf-sla[data-state='ok'], .nf-sla[data-state='met'] { color: var(--nf-ok); }
 .nf-sla[data-state='risk'] { color: var(--nf-warn); }

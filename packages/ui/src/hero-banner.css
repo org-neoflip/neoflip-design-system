@@ -9,8 +9,8 @@
   box-shadow: var(--nf-shadow-md);
 }
 .nf-hero-banner__top { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--nf-s4); }
-.nf-hero-banner__title { margin: 0; font: 800 var(--nf-fs-28) / 1.2 var(--nf-font-display); letter-spacing: -0.02em; }
-.nf-hero-banner__sub { margin: var(--nf-s2) 0 0; color: var(--nf-on-dark-muted); font: 400 var(--nf-fs-14) / 1.5 var(--nf-font); }
+.nf-hero-banner__title { margin: 0; font: 800 var(--nf-fs-24) / 1.2 var(--nf-font-display); letter-spacing: -0.02em; }
+.nf-hero-banner__sub { margin: var(--nf-s2) 0 0; color: var(--nf-on-dark-muted); font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); }
 .nf-hero-banner__sub b, .nf-hero-banner__sub strong { color: var(--nf-on-dark); }
 .nf-hero-banner__controls { position: relative; margin-top: var(--nf-s5); display: flex; gap: var(--nf-s3); flex-wrap: wrap; align-items: center; }
 .nf-hero-banner__search {
@@ -23,7 +23,7 @@
   border-radius: var(--nf-r-full);
   background: var(--nf-on-dark-surface);
   color: var(--nf-on-dark);
-  font: 400 var(--nf-fs-14) / 1 var(--nf-font);
+  font: 400 var(--nf-fs-13) / 1 var(--nf-font);
   outline: none;
 }
 .nf-hero-banner__search::placeholder { color: var(--nf-on-dark-muted); }
@@ -35,7 +35,7 @@
   cursor: pointer;
   background: var(--nf-on-dark-surface);
   color: var(--nf-on-dark);
-  font: 700 var(--nf-fs-13) / 1.4 var(--nf-font);
+  font: 700 var(--nf-fs-12) / 1.4 var(--nf-font);
   transition: background var(--nf-t-fast) var(--nf-ease), color var(--nf-t-fast) var(--nf-ease);
 }
 .nf-hero-banner__pill:hover { background: var(--nf-on-dark-border); }

@@ -13,7 +13,7 @@
   border: 0;
   border-bottom: 3px solid transparent;
   color: var(--nf-text2);
-  font: 500 var(--nf-fs-14) / 1 var(--nf-font);
+  font: 500 var(--nf-fs-13) / 1 var(--nf-font);
   cursor: pointer;
   transition: color var(--nf-t-fast) var(--nf-ease), background var(--nf-t-fast) var(--nf-ease);
 }

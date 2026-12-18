@@ -51,6 +51,11 @@ export const Padrao: S = {
   },
 }
 
+export const SubmenuColapsavel: S = {
+  args: { searchable: true },
+  render: Padrao.render,
+}
+
 export const ComAjudaETour: S = {
   name: 'Rodapé com "Ajuda e tour" (regra 43)',
   render: () => {

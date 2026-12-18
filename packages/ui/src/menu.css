@@ -8,7 +8,7 @@
   background: var(--nf-surface);
   color: var(--nf-text);
   box-shadow: var(--nf-shadow-lg);
-  font: 400 var(--nf-fs-14) / 1.4 var(--nf-font);
+  font: 400 var(--nf-fs-13) / 1.4 var(--nf-font);
 }
 .nf-menu__item {
   display: flex;

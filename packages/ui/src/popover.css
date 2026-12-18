@@ -10,9 +10,9 @@
   background: var(--nf-surface);
   color: var(--nf-text);
   box-shadow: var(--nf-shadow-lg);
-  font: 400 var(--nf-fs-14) / 1.5 var(--nf-font);
+  font: 400 var(--nf-fs-13) / 1.5 var(--nf-font);
 }
-.nf-popover__title { margin: 0 0 var(--nf-s1); font: 600 var(--nf-fs-14) / 1.4 var(--nf-font); }
+.nf-popover__title { margin: 0 0 var(--nf-s1); font: 600 var(--nf-fs-13) / 1.4 var(--nf-font); }
 .nf-popover__body { color: var(--nf-text); }
 .nf-popover__close {
   position: absolute;
@@ -27,7 +27,7 @@
   border-radius: var(--nf-r-sm);
   background: transparent;
   color: var(--nf-text2);
-  font-size: var(--nf-fs-16);
+  font-size: var(--nf-fs-14);
   cursor: pointer;
 }
 .nf-popover__close:hover { background: var(--nf-surface2); color: var(--nf-text); }

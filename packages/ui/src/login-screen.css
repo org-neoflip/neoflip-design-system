@@ -34,7 +34,7 @@
   position: relative;
   margin: 0 0 var(--nf-s3);
   max-width: calc(var(--nf-s10) * 13);
-  font: 800 var(--nf-fs-40) / 1.12 var(--nf-font-display);
+  font: 800 var(--nf-fs-36) / 1.12 var(--nf-font-display);
   letter-spacing: -0.02em;
   color: var(--nf-on-dark);
 }
@@ -44,7 +44,7 @@
   background-clip: text;
   color: transparent;
 }
-.nf-login__sub { position: relative; margin: 0 0 var(--nf-s6); max-width: calc(var(--nf-s2) * 59); font: 400 var(--nf-fs-16) / 1.6 var(--nf-font); }
+.nf-login__sub { position: relative; margin: 0 0 var(--nf-s6); max-width: calc(var(--nf-s2) * 59); font: 400 var(--nf-fs-14) / 1.6 var(--nf-font); }
 .nf-login__showcase {
   position: relative;
   max-width: calc(var(--nf-s10) * 10);
@@ -64,7 +64,7 @@
   display: flex;
   gap: var(--nf-s5);
   flex-wrap: wrap;
-  font: 600 var(--nf-fs-13) / 1 var(--nf-font);
+  font: 600 var(--nf-fs-12) / 1 var(--nf-font);
   color: var(--nf-on-dark);
 }
 .nf-login__bullet-mark { color: var(--nf-accent); }
@@ -86,7 +86,7 @@
   .nf-login { grid-template-columns: 1fr; }
   .nf-login__brand { padding: var(--nf-s6); min-height: calc(var(--nf-s5) * 11); }
   .nf-login__showcase, .nf-login__bullets { display: none; }
-  .nf-login__headline { font-size: var(--nf-fs-28); }
+  .nf-login__headline { font-size: var(--nf-fs-24); }
 }
 @media (prefers-reduced-motion: reduce) {
   .nf-login__brand, .nf-login__showcase { animation: none; }

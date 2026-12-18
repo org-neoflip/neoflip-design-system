@@ -1,11 +1,11 @@
 /* Paleta categorica --nf-chart-1..10 e escalas sequencial e divergente: fonte unica em @org-neoflip/tokens/css (tokens.json do standards). */
 
-.nf-chart { box-sizing: border-box; width: 100%; margin: 0; display: grid; gap: var(--nf-s2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); color: var(--nf-text2); }
+.nf-chart { box-sizing: border-box; width: 100%; margin: 0; display: grid; gap: var(--nf-s2); font: 400 var(--nf-fs-11) / 1.4 var(--nf-font); color: var(--nf-text2); }
 .nf-chart__plot { width: 100%; }
-.nf-chart__plot .recharts-cartesian-axis-tick-value { fill: var(--nf-text2); font-size: var(--nf-fs-12); }
+.nf-chart__plot .recharts-cartesian-axis-tick-value { fill: var(--nf-text2); font-size: var(--nf-fs-11); }
 .nf-chart__plot .recharts-cartesian-grid line { stroke: var(--nf-border-subtle); }
 .nf-chart__plot .recharts-cartesian-axis-line, .nf-chart__plot .recharts-cartesian-axis-tick-line { stroke: var(--nf-border); }
-.nf-chart__plot .recharts-label-list text { fill: var(--nf-text); font-size: var(--nf-fs-12); }
+.nf-chart__plot .recharts-label-list text { fill: var(--nf-text); font-size: var(--nf-fs-11); }
 .nf-chart__plot .recharts-surface { overflow: visible; }
 .nf-chart__plot *:focus { outline: none; }
 .nf-chart__legend { display: flex; flex-wrap: wrap; gap: var(--nf-s2) var(--nf-s4); margin: 0; padding: 0; list-style: none; }
@@ -22,15 +22,15 @@
 /* Rosca: total no centro e legenda com rótulo direto (nome, valor e %). */
 .nf-chart__plot { position: relative; }
 .nf-chart__center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
-.nf-chart__center-val { font: 700 var(--nf-fs-24) / 1.1 var(--nf-font-display); color: var(--nf-text); font-variant-numeric: tabular-nums; }
-.nf-chart__center-label { font-size: var(--nf-fs-12); color: var(--nf-text2); }
+.nf-chart__center-val { font: 700 var(--nf-fs-20) / 1.1 var(--nf-font-display); color: var(--nf-text); font-variant-numeric: tabular-nums; }
+.nf-chart__center-label { font-size: var(--nf-fs-11); color: var(--nf-text2); }
 .nf-chart__legend--values { justify-content: center; }
 .nf-chart__legend-val { margin-left: var(--nf-s1); font-variant-numeric: tabular-nums; }
 
 /* Radar, treemap e matriz. */
-.nf-chart__plot .recharts-polar-angle-axis-tick-value { fill: var(--nf-text2); font-size: var(--nf-fs-12); }
-.nf-chart__block-name { fill: var(--nf-text); font-size: var(--nf-fs-12); font-weight: 700; }
-.nf-chart__block-val { fill: var(--nf-text); font-size: var(--nf-fs-12); }
+.nf-chart__plot .recharts-polar-angle-axis-tick-value { fill: var(--nf-text2); font-size: var(--nf-fs-11); }
+.nf-chart__block-name { fill: var(--nf-text); font-size: var(--nf-fs-11); font-weight: 700; }
+.nf-chart__block-val { fill: var(--nf-text); font-size: var(--nf-fs-11); }
 
 /* Legenda interativa: botao com estado apagado. */
 .nf-chart__legendbtn { display: inline-flex; align-items: center; gap: var(--nf-s2); border: 0; background: transparent; color: var(--nf-text); font: inherit; cursor: pointer; padding: var(--nf-s1) var(--nf-s2); border-radius: var(--nf-r-sm); min-height: var(--nf-size-target-min); }

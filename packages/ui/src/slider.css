@@ -7,8 +7,8 @@
 .nf-slider__thumb:focus-within { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-slider[data-disabled] .nf-slider__thumb { cursor: not-allowed; opacity: 0.55; }
 .nf-slider__foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--nf-s3); }
-.nf-slider__value { font: 700 var(--nf-fs-24) / 1.1 var(--nf-font-display); }
-.nf-slider__status { font: 700 var(--nf-fs-14) / 1.2 var(--nf-font); color: var(--nf-text2); }
+.nf-slider__value { font: 700 var(--nf-fs-20) / 1.1 var(--nf-font-display); }
+.nf-slider__status { font: 700 var(--nf-fs-13) / 1.2 var(--nf-font); color: var(--nf-text2); }
 .nf-slider__status[data-tone='ok'] { color: var(--nf-ok); }
 .nf-slider__status[data-tone='warn'] { color: var(--nf-warn); }
 .nf-slider__status[data-tone='err'] { color: var(--nf-err); }

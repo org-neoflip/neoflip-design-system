@@ -10,7 +10,7 @@
   border-radius: var(--nf-r-md);
   background: transparent;
   color: var(--nf-sidebar-text);
-  font: 500 var(--nf-fs-13) / 1.2 var(--nf-font);
+  font: 500 var(--nf-fs-12) / 1.2 var(--nf-font);
   text-align: left;
   cursor: pointer;
 }
@@ -29,11 +29,11 @@
   border-radius: var(--nf-r-full);
   background: var(--nf-primary);
   color: var(--nf-on-primary);
-  font: 700 var(--nf-fs-12) / 1 var(--nf-font);
+  font: 700 var(--nf-fs-11) / 1 var(--nf-font);
 }
 .nf-profile__who { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .nf-profile__name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nf-profile__sub { font-size: var(--nf-fs-12); opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-profile__sub { font-size: var(--nf-fs-11); opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .nf-profile__popup {
   min-width: calc(var(--nf-s12) * 5);
@@ -43,7 +43,7 @@
   background: var(--nf-surface);
   color: var(--nf-text);
   box-shadow: var(--nf-shadow-md);
-  font: 400 var(--nf-fs-14) / 1.3 var(--nf-font);
+  font: 400 var(--nf-fs-13) / 1.3 var(--nf-font);
 }
 .nf-profile__popup:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-profile__head { display: flex; align-items: center; gap: var(--nf-s3); padding: var(--nf-s2) var(--nf-s2) var(--nf-s3); }
@@ -56,7 +56,7 @@
   padding: var(--nf-s2);
   border-top: 1px solid var(--nf-border-subtle);
   color: var(--nf-text2);
-  font-size: var(--nf-fs-12);
+  font-size: var(--nf-fs-11);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -72,7 +72,7 @@
   border-radius: var(--nf-r-md);
   background: transparent;
   color: var(--nf-text);
-  font: 500 var(--nf-fs-14) / 1 var(--nf-font);
+  font: 500 var(--nf-fs-13) / 1 var(--nf-font);
   text-align: left;
   text-decoration: none;
   cursor: pointer;

@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, IndentDecrease, IndentIncrease, Menu } from 'lucide-react'
+import { ChevronDown, ChevronUp, IndentDecrease, IndentIncrease, Menu } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 export interface SidebarSubItem {
@@ -69,26 +69,37 @@ export interface SidebarProps {
   searchPlaceholder?: string
 }
 
-function SidebarBranch({ item }: { item: SidebarItem }) {
+function SidebarBranch({ item, forceOpen }: { item: SidebarItem; forceOpen?: boolean }) {
   const childActive = Boolean(item.children?.some((c) => c.active))
   const [manual, setManual] = useState<boolean | undefined>(undefined)
-  const open = manual ?? (childActive || Boolean(item.active))
+  const open = forceOpen || (manual ?? (childActive || Boolean(item.active)))
   const id = useId()
-  const Chevron = open ? ChevronDown : ChevronRight
+  const Chevron = open ? ChevronUp : ChevronDown
+  const first = item.children?.[0]
   return (
     <>
-      <button
-        type="button"
-        className="nf-sidebar__link nf-sidebar__branch"
-        aria-expanded={open}
-        aria-controls={id}
-        data-has-active={childActive || undefined}
-        onClick={() => setManual(!open)}
-      >
-        {item.icon}
-        <span className="nf-sidebar__text">{item.label}</span>
-        <Chevron size={16} aria-hidden="true" className="nf-sidebar__chevron" />
-      </button>
+      <div className="nf-sidebar__row">
+        <a
+          className="nf-sidebar__link nf-sidebar__branch"
+          href={first?.href ?? item.href}
+          aria-current={item.active && !childActive ? 'page' : undefined}
+          data-has-active={childActive || undefined}
+          onClick={first?.onSelect ?? item.onSelect}
+        >
+          {item.icon}
+          <span className="nf-sidebar__text">{item.label}</span>
+        </a>
+        <button
+          type="button"
+          className="nf-sidebar__arrow"
+          aria-expanded={open}
+          aria-controls={id}
+          aria-label={`${open ? 'Recolher' : 'Expandir'} ${item.label}`}
+          onClick={() => setManual(!open)}
+        >
+          <Chevron size={14} aria-hidden="true" />
+        </button>
+      </div>
       <ul id={id} className="nf-sidebar__sub" hidden={!open} aria-label={item.label}>
         {item.children?.map((c) => (
           <li key={c.key}>
@@ -205,7 +216,7 @@ export function Sidebar({
             {g.items.map((it) => (
               <li key={it.key}>
                 {it.children && it.children.length > 0 && !collapsed ? (
-                  <SidebarBranch item={it} />
+                  <SidebarBranch item={it} forceOpen={query.trim() !== ''} />
                 ) : (
                   <a
                     className="nf-sidebar__link"

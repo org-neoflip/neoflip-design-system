@@ -10,7 +10,7 @@
   border-radius: var(--nf-r-md);
   background: transparent;
   color: var(--nf-sidebar-text);
-  font: 500 var(--nf-fs-14) / 1.25 var(--nf-font);
+  font: 500 var(--nf-fs-13) / 1.25 var(--nf-font);
   cursor: pointer;
   text-align: left;
 }
@@ -22,7 +22,7 @@
 .nf-help__topic[open] { border-color: var(--nf-border); }
 .nf-help__topic-title {
   padding: var(--nf-s3) var(--nf-s4);
-  font: 600 var(--nf-fs-14) / 1.3 var(--nf-font);
+  font: 600 var(--nf-fs-13) / 1.3 var(--nf-font);
   color: var(--nf-text);
   cursor: pointer;
   border-radius: var(--nf-r-md);
@@ -33,4 +33,4 @@
 .nf-help__topic[open] .nf-help__topic-title::after { content: '−'; }
 .nf-help__topic-title:hover { background: var(--nf-surface2); }
 .nf-help__topic-title:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: -2px; }
-.nf-help__topic-body { padding: 0 var(--nf-s4) var(--nf-s4); color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.6 var(--nf-font); white-space: pre-line; }
+.nf-help__topic-body { padding: 0 var(--nf-s4) var(--nf-s4); color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.6 var(--nf-font); white-space: pre-line; }

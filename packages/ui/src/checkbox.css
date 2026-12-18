@@ -1,5 +1,5 @@
 /* Checkbox do design system NeoFlip. */
-.nf-check { display: inline-flex; align-items: center; gap: var(--nf-s2); cursor: pointer; color: var(--nf-text); font: 400 var(--nf-fs-14) / 1.4 var(--nf-font); }
+.nf-check { display: inline-flex; align-items: center; gap: var(--nf-s2); cursor: pointer; color: var(--nf-text); font: 400 var(--nf-fs-13) / 1.4 var(--nf-font); }
 .nf-check__box {
   flex: none;
   display: grid;

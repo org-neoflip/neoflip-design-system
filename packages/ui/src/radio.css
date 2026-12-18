@@ -1,7 +1,7 @@
 /* Grupo de opções exclusivas (bolinha) do design system NeoFlip. */
 .nf-radio-group { display: flex; flex-wrap: wrap; gap: var(--nf-s3) var(--nf-s5); }
 .nf-radio-group--vertical { flex-direction: column; gap: var(--nf-s3); }
-.nf-radio { display: inline-flex; align-items: flex-start; gap: var(--nf-s2); cursor: pointer; color: var(--nf-text); font: 400 var(--nf-fs-14) / 1.4 var(--nf-font); }
+.nf-radio { display: inline-flex; align-items: flex-start; gap: var(--nf-s2); cursor: pointer; color: var(--nf-text); font: 400 var(--nf-fs-13) / 1.4 var(--nf-font); }
 .nf-radio[data-disabled] { opacity: 0.5; cursor: not-allowed; }
 .nf-radio__circle {
   flex: none;
@@ -21,4 +21,4 @@
 .nf-radio__dot { width: var(--nf-s2); height: var(--nf-s2); border-radius: 50%; background: transparent; }
 .nf-radio__dot[data-checked] { background: var(--nf-primary); }
 .nf-radio__texts { display: flex; flex-direction: column; gap: 1px; }
-.nf-radio__description { color: var(--nf-text2); font-size: var(--nf-fs-12); }
+.nf-radio__description { color: var(--nf-text2); font-size: var(--nf-fs-11); }

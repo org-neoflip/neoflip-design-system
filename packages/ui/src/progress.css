@@ -1,5 +1,5 @@
 /* Progress do design system NeoFlip. */
-.nf-progress { --nf-progress-fill: var(--nf-primary); display: grid; gap: var(--nf-s1); min-width: calc(var(--nf-s12) * 2); font: 400 var(--nf-fs-13) / 1.4 var(--nf-font); color: var(--nf-text); }
+.nf-progress { --nf-progress-fill: var(--nf-primary); display: grid; gap: var(--nf-s1); min-width: calc(var(--nf-s12) * 2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); color: var(--nf-text); }
 .nf-progress[data-tone='ok'] { --nf-progress-fill: var(--nf-ok); }
 .nf-progress[data-tone='warn'] { --nf-progress-fill: var(--nf-warn); }
 .nf-progress[data-tone='err'] { --nf-progress-fill: var(--nf-err); }

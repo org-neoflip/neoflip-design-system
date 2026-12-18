@@ -14,7 +14,7 @@
   justify-content: space-between;
   gap: var(--nf-s3);
   padding: var(--nf-s1) 0;
-  font: 400 var(--nf-fs-14) / 1.4 var(--nf-font);
+  font: 400 var(--nf-fs-13) / 1.4 var(--nf-font);
   color: var(--nf-text);
 }
 .nf-shortcuts__keys {
@@ -24,8 +24,8 @@
   border-bottom-width: 2px;
   border-radius: var(--nf-r-md);
   background: var(--nf-surface-2, var(--nf-surface));
-  font: 500 var(--nf-fs-12) / 1.5 var(--nf-font);
+  font: 500 var(--nf-fs-11) / 1.5 var(--nf-font);
   color: var(--nf-text-muted);
   white-space: nowrap;
 }
-.nf-shortcuts__empty { margin: 0; font: 400 var(--nf-fs-14) / 1.5 var(--nf-font); color: var(--nf-text-muted); }
+.nf-shortcuts__empty { margin: 0; font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); color: var(--nf-text-muted); }

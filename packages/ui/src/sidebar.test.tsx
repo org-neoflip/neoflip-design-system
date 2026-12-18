@@ -53,21 +53,37 @@ describe('Sidebar com submenus', () => {
     />
   )
 
-  it('fechado por padrão; botão com aria-expanded abre e fecha a lista', async () => {
+  it('fechado por padrão; a seta com aria-expanded abre e fecha a lista', async () => {
     render(mk(false))
-    const b = screen.getByRole('button', { name: /Clientes/ })
+    const b = screen.getByRole('button', { name: 'Expandir Clientes' })
     expect(b).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('link', { name: 'Projetos' })).toBeNull()
     await userEvent.click(b)
     expect(b).toHaveAttribute('aria-expanded', 'true')
     expect(screen.getByRole('link', { name: 'Projetos' })).toBeInTheDocument()
-    await userEvent.click(b)
+    await userEvent.click(screen.getByRole('button', { name: 'Recolher Clientes' }))
     expect(screen.queryByRole('link', { name: 'Projetos' })).toBeNull()
+  })
+
+  it('o rótulo do pai é link que navega ao primeiro filho (dois alvos independentes)', () => {
+    render(mk(false))
+    const link = screen.getByRole('link', { name: /Clientes/ })
+    expect(link).toHaveAttribute('href', '/clientes/projetos')
+    expect(link).not.toHaveAttribute('aria-expanded')
+  })
+
+  it('a busca abre todos os grupos durante o filtro', async () => {
+    render(
+      <Sidebar groups={withKids} collapsed={false} onCollapsedChange={() => {}} searchable />,
+    )
+    expect(screen.queryByRole('link', { name: 'Projetos' })).toBeNull()
+    await userEvent.type(screen.getByRole('searchbox'), 'proj')
+    expect(screen.getByRole('link', { name: 'Projetos' })).toBeInTheDocument()
   })
 
   it('abre sozinho quando um filho está ativo e marca aria-current no filho', () => {
     render(mk(false, true))
-    expect(screen.getByRole('button', { name: /Clientes/ })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: 'Recolher Clientes' })).toHaveAttribute('aria-expanded', 'true')
     expect(screen.getByRole('link', { name: 'Projetos' })).toHaveAttribute('aria-current', 'page')
   })
 

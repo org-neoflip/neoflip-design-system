@@ -19,8 +19,8 @@
 .nf-authstate__icon[data-tone='ok'] { background: var(--nf-ok-bg); color: var(--nf-ok); }
 .nf-authstate__icon[data-tone='primary'] { background: var(--nf-info-bg); color: var(--nf-primary-text); }
 .nf-authstate__icon--inline { margin: 0 auto var(--nf-s2); }
-.nf-authstate__title { margin: 0; color: var(--nf-text); font: 800 var(--nf-fs-24) / 1.2 var(--nf-font-display); }
-.nf-authstate__text { margin: 0 0 var(--nf-s4); color: var(--nf-text2); font: 400 var(--nf-fs-14) / 1.6 var(--nf-font); }
+.nf-authstate__title { margin: 0; color: var(--nf-text); font: 800 var(--nf-fs-20) / 1.2 var(--nf-font-display); }
+.nf-authstate__text { margin: 0 0 var(--nf-s4); color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.6 var(--nf-font); }
 .nf-forbidden {
   display: grid; place-items: center; justify-items: center; gap: var(--nf-s2);
   padding: var(--nf-s8) var(--nf-s4); text-align: center; max-width: calc(var(--nf-s12) * 9); margin: 0 auto;

@@ -2,13 +2,13 @@
 .nf-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .nf-table__scroll { overflow-x: auto; }
 .nf-table__scroll:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: -3px; }
-.nf-table { width: 100%; border-collapse: collapse; color: var(--nf-text); font: 400 var(--nf-fs-14) / 1.4 var(--nf-font); }
+.nf-table { width: 100%; border-collapse: collapse; color: var(--nf-text); font: 400 var(--nf-fs-13) / 1.4 var(--nf-font); }
 .nf-table th {
   padding: var(--nf-s2) var(--nf-s4);
   border-bottom: 1px solid var(--nf-border);
   background: var(--nf-surface2);
   color: var(--nf-text2);
-  font: 600 var(--nf-fs-12) / 1.3 var(--nf-font);
+  font: 600 var(--nf-fs-11) / 1.3 var(--nf-font);
   text-align: start;
   white-space: nowrap;
 }
@@ -42,13 +42,13 @@
   height: var(--nf-size-control-sm); min-width: var(--nf-s12); padding: 0 var(--nf-s3);
   border: 1px solid var(--nf-border); border-radius: var(--nf-r-md);
   background: var(--nf-surface); color: var(--nf-text);
-  font: 400 var(--nf-fs-13) / 1 var(--nf-font);
+  font: 400 var(--nf-fs-12) / 1 var(--nf-font);
 }
 .nf-table__search:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
 .nf-table__chip {
   padding: var(--nf-s1) var(--nf-s3); border: 1px solid var(--nf-border); border-radius: var(--nf-r-full);
   background: var(--nf-surface); color: var(--nf-text2); cursor: pointer;
-  font: 600 var(--nf-fs-12) / 1.4 var(--nf-font);
+  font: 600 var(--nf-fs-11) / 1.4 var(--nf-font);
   min-height: var(--nf-size-target-min);
   transition: background var(--nf-t-fast) var(--nf-ease);
 }
@@ -80,25 +80,25 @@
 
 /* Célula de duas linhas (regra 40): principal trunca, complemento miúdo e apagado. */
 .nf-table__twoline { display: block; }
-.nf-table__sub { display: block; margin-top: var(--nf-s1); color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-table__sub { display: block; margin-top: var(--nf-s1); color: var(--nf-text2); font: 400 var(--nf-fs-11) / 1.4 var(--nf-font); max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Coluna mono (regra 40): identificador e data/hora em fonte mono miúda. */
-.nf-table td[data-mono] { font-family: var(--nf-mono); font-size: var(--nf-fs-13); white-space: nowrap; }
+.nf-table td[data-mono] { font-family: var(--nf-mono); font-size: var(--nf-fs-12); white-space: nowrap; }
 
 /* Toolbar: chips à esquerda; busca, dropdowns e ações à direita (regra 40). */
 .nf-table__toolbar-end { margin-inline-start: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--nf-s2); }
 .nf-table__selectwrap { display: inline-flex; align-items: center; gap: var(--nf-s2); }
-.nf-table__selectlabel { color: var(--nf-text2); font: 600 var(--nf-fs-12) / 1 var(--nf-font); text-transform: uppercase; }
+.nf-table__selectlabel { color: var(--nf-text2); font: 600 var(--nf-fs-11) / 1 var(--nf-font); text-transform: uppercase; }
 .nf-table__select {
   height: var(--nf-size-control-sm); padding: 0 var(--nf-s3);
   border: 1px solid var(--nf-border); border-radius: var(--nf-r-md);
   background: var(--nf-surface); color: var(--nf-text);
-  font: 600 var(--nf-fs-13) / 1 var(--nf-font);
+  font: 600 var(--nf-fs-12) / 1 var(--nf-font);
 }
 .nf-table__select:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
 
 /* Estado vazio rico (regra 40). */
 .nf-table__emptybox { display: inline-grid; justify-items: center; gap: var(--nf-s2); padding: var(--nf-s4) 0; }
 .nf-table__emptyicon { color: var(--nf-text2); opacity: 0.7; }
-.nf-table__emptytitle { color: var(--nf-text); font: 700 var(--nf-fs-14) / 1.3 var(--nf-font); }
-.nf-table__emptytext { color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); }
+.nf-table__emptytitle { color: var(--nf-text); font: 700 var(--nf-fs-13) / 1.3 var(--nf-font); }
+.nf-table__emptytext { color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); }

@@ -9,7 +9,7 @@
   min-height: calc(var(--nf-size-control-sm) - 2px); padding: 0 var(--nf-s4);
   border: 0; border-radius: var(--nf-r-full); cursor: pointer;
   background: transparent; color: var(--nf-text2);
-  font: 600 var(--nf-fs-12) / 1 var(--nf-font);
+  font: 600 var(--nf-fs-11) / 1 var(--nf-font);
   transition: background var(--nf-t-fast) var(--nf-ease), color var(--nf-t-fast) var(--nf-ease);
 }
 .nf-segmented[data-size='sm'] .nf-segmented__btn { min-height: var(--nf-s6); padding: 0 var(--nf-s3); }
