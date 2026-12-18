@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 3.1.2
+
+### Patch Changes
+
+- PageHeader: título recupera o gradiente de marca (`--nf-gradient-title` com `background-clip: text`) e o `letter-spacing: -.02em` do wireframe — a correção de tamanho da 3.1.1 não devia ter removido a cor. Fundo de página segue a norma regra 8 (chapado).
+
 ## 3.1.1
 
 ### Patch Changes
