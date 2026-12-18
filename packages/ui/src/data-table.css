@@ -12,7 +12,7 @@
   text-align: start;
   white-space: nowrap;
 }
-.nf-table td { padding: var(--nf-s3) var(--nf-s4); border-bottom: 1px solid var(--nf-border-subtle); vertical-align: middle; }
+.nf-table td { padding: var(--nf-s3) var(--nf-s4); border-bottom: 1px solid var(--nf-border-subtle); vertical-align: middle; overflow-wrap: anywhere; }
 .nf-table th[data-align='end'],
 .nf-table td[data-align='end'] { text-align: end; }
 .nf-table tbody tr:last-child td { border-bottom: 0; }

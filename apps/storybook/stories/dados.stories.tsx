@@ -104,3 +104,27 @@ export const TabelaOperacional: S = {
     )
   },
 }
+
+export const IdentificadoresLongos: StoryObj = {
+  name: 'Identificadores longos sem quebra (regra 39)',
+  render: () => {
+    const recursos = [
+      { id: 1, nome: 'payments.payment-instrument:1809cbac-ada4-4d0e-9147-dcdcfb7665fb', custo: 'R$ 1.240' },
+      { id: 2, nome: 'arn:aws:ec2:us-east-1:123456789012:instance/i-0abcd1234efgh5678', custo: 'R$ 890' },
+      { id: 3, nome: 'instancia-web-prod-01', custo: 'R$ 320' },
+    ]
+    return (
+      <Card title="Achados do Discovery" flush>
+        <DataTable
+          caption="Recursos encontrados"
+          rows={recursos}
+          rowKey={(r) => r.id}
+          columns={[
+            { key: 'nome', header: 'Nome / Recurso' },
+            { key: 'custo', header: 'Custo', align: 'end' },
+          ]}
+        />
+      </Card>
+    )
+  },
+}

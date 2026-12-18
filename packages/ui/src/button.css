@@ -44,13 +44,9 @@
 }
 
 /* Botão só de ícone (editar, excluir, fechar): compacto, ícone de 16 px com traço fino, discreto até o hover. */
-.nf-btn[data-icon-only],
-.nf-btn[data-variant='ghost']:has(> svg:only-child) { width: var(--nf-size-control-sm); min-width: var(--nf-size-control-sm); height: var(--nf-size-control-sm); padding: 0; border-radius: var(--nf-r-md); }
+.nf-btn[data-icon-only] { width: var(--nf-size-control-sm); min-width: var(--nf-size-control-sm); height: var(--nf-size-control-sm); padding: 0; border-radius: var(--nf-r-md); }
 .nf-btn[data-icon-only][data-size='md'] { width: var(--nf-size-control-md); min-width: var(--nf-size-control-md); height: var(--nf-size-control-md); }
-.nf-btn[data-icon-only] svg,
-.nf-btn[data-variant='ghost']:has(> svg:only-child) svg { width: var(--nf-s4); height: var(--nf-s4); stroke-width: 1.75; }
-.nf-btn[data-variant='ghost'][data-icon-only],
-.nf-btn[data-variant='ghost']:has(> svg:only-child) { color: var(--nf-text2); }
-.nf-btn[data-variant='ghost'][data-icon-only]:hover,
-.nf-btn[data-variant='ghost']:has(> svg:only-child):hover { color: var(--nf-primary-text); background: var(--nf-surface2); }
+.nf-btn[data-icon-only] svg { width: var(--nf-s4); height: var(--nf-s4); stroke-width: 1.75; }
+.nf-btn[data-variant='ghost'][data-icon-only] { color: var(--nf-text2); }
+.nf-btn[data-variant='ghost'][data-icon-only]:hover { color: var(--nf-primary-text); background: var(--nf-surface2); }
 .nf-btn[data-variant='ghost'][data-tone='danger']:hover { color: var(--nf-err); background: var(--nf-err-bg); }
