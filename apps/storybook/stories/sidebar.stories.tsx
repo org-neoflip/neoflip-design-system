@@ -3,7 +3,20 @@ import { Blocks, Bot, Home, Palette, Users, Wallet } from 'lucide-react'
 import { useState } from 'react'
 import { ProfileMenu, Sidebar, type SidebarGroup, type ThemePreference } from '@org-neoflip/ui'
 
-const meta = { title: 'Sidebar', component: Sidebar, parameters: { layout: 'fullscreen' }, args: { groups: [], collapsed: false, onCollapsedChange: () => {} } } satisfies Meta<typeof Sidebar>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'fullscreen',
+    docs: {
+      description: {
+        component: `Sidebar: navegação principal recolhível, hover em marinho suave (\`sidebar-hover\`, nunca violeta — regra 6), perfil sempre no rodapé.
+
+**Use:** item ativo com indicação clara além da cor.
+
+**Não use:** mais de dois níveis de hierarquia; hover genérico de botão nos itens.`,
+      },
+    },
+  }, title: 'Sidebar', component: Sidebar, args: { groups: [], collapsed: false, onCollapsedChange: () => {} } } satisfies Meta<typeof Sidebar>
 export default meta
 type S = StoryObj<typeof meta>
 

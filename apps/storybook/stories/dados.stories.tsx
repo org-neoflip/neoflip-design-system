@@ -11,7 +11,21 @@ const TODOS: Row[] = Array.from({ length: 237 }, (_, i) => ({
 }))
 const ROTULO = { ok: 'No prazo', warn: 'Atenção', err: 'Atrasado' } as const
 
-const meta = { title: 'Dados', component: DataTable } satisfies Meta<typeof DataTable>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    // a11y-todo: mesma pendência dos gráficos nesta composição.
+    a11y: { test: 'todo' },
+    docs: {
+      description: {
+        component: `DataTable — a tabela corporativa: ordenação, filtros, paginação, seleção em lote e densidade \`compact\`/\`standard\`/\`comfortable\`.
+
+**Use:** densidade compacta em telas operacionais de volume; paginação server-side acima de ~mil linhas.
+
+**Não use:** tabela HTML crua fora dela; coluna de ações não pode ser cortada nem forçar rolagem (use ações fixas).`,
+      },
+    },
+  }, title: 'Dados', component: DataTable } satisfies Meta<typeof DataTable>
 export default meta
 type S = StoryObj
 

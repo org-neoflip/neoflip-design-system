@@ -4,7 +4,21 @@ import { AlertTriangle, CheckCircle2, Rocket, Shield, ScanSearch } from 'lucide-
 import { NotificationBell, OrgSwitcher, ProductCard } from '@org-neoflip/ui'
 import { productGradients } from '@org-neoflip/brands'
 
-const meta: Meta = { title: 'Casca do produto (wireframe)' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    // a11y-todo: landmark-unique — cartões com mesmo título viram landmarks duplicados nesta composição; exige decisão: Card como landmark (section+aria-label) ou não.
+    a11y: { test: 'todo' },
+    docs: {
+      description: {
+        component: `A casca do produto: sidebar, header e área de conteúdo compostos como no wireframe NeoFlip ONE.
+
+**Use como:** referência de montagem de página inteira e ponto de partida de novos produtos.
+
+**Não use:** como componente copiável — é composição de exemplo; as peças individuais (Sidebar, PageHeader) têm stories próprias.`,
+      },
+    },
+  }, title: 'Casca do produto (wireframe)' }
 export default meta
 type Story = StoryObj
 

@@ -2,7 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar, Breadcrumb, Kpi, QuotaMeter, Ring, StatDelta, Stepper } from '@org-neoflip/ui'
 import { Sparkline } from '@org-neoflip/charts'
 
-const meta = { title: 'Dados/Indicadores' } satisfies Meta
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `KPIs e indicadores numéricos: valor grande, comparação com período, delta com texto (nunca só cor/seta).
+
+**Use:** KPI no topo da página, no máximo 4-5 por linha.
+
+**Não use:** KPI sem contexto de período; verde/vermelho como única informação de direção.`,
+      },
+    },
+  }, title: 'Dados/Indicadores' } satisfies Meta
 export default meta
 type S = StoryObj
 

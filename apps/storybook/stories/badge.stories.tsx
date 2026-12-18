@@ -1,7 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from '@org-neoflip/ui'
 
-const meta = { title: 'Badge', component: Badge, args: { children: 'Aprovado' } } satisfies Meta<typeof Badge>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Selo de status em texto curto com fundo tingido.
+
+**Use para:** status de registro (Aprovado, Em análise), contagens pequenas e categorias fixas.
+
+**Não use:** como botão ou link — Badge não é interativo; para ação, use Button ghost pequeno. Nunca transmita status só por cor: o texto é obrigatório (WCAG 1.4.1).`,
+      },
+    },
+  }, title: 'Badge', component: Badge, args: { children: 'Aprovado' } } satisfies Meta<typeof Badge>
 export default meta
 type S = StoryObj<typeof meta>
 

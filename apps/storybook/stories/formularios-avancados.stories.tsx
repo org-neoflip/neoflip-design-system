@@ -2,7 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Combobox, DateRangePicker, TagInput, type DateRange } from '@org-neoflip/ui'
 
-const meta = { title: 'Formulários/Avançados' } satisfies Meta
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Combobox, slider, OTP, força de senha e campos avançados de formulário.
+
+**Use:** Combobox quando a lista passa de ~7 opções ou precisa de busca.
+
+**Não use:** Select nativo para lista longa; campo de senha sem medidor de força em cadastro.`,
+      },
+    },
+  }, title: 'Formulários/Avançados' } satisfies Meta
 export default meta
 type S = StoryObj
 

@@ -1,7 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tab, TabPanel, Tabs, TabsList } from '@org-neoflip/ui'
 
-const meta = { title: 'Tabs', component: Tabs } satisfies Meta<typeof Tabs>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Tabs: navegação entre seções da mesma página, com teclado (setas) e estado ativo inequívoco.
+
+**Não use:** tabs para passos sequenciais — isso é Stepper; nem como filtro de tabela — isso é FilterChip.`,
+      },
+    },
+  }, title: 'Tabs', component: Tabs } satisfies Meta<typeof Tabs>
 export default meta
 type S = StoryObj<typeof meta>
 

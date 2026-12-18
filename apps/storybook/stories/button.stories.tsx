@@ -2,7 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Download, Printer } from 'lucide-react'
 import { Button } from '@org-neoflip/ui'
 
-const meta = { title: 'Button', component: Button, args: { children: 'Extrair arquivos e tokens' } } satisfies Meta<typeof Button>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Ação principal da interface. Variantes: \`primary\` (uma por tela), \`secondary\`, \`ghost\`, \`danger\` (ação destrutiva — com \`ConfirmDialog\`), \`success\`.
+
+**Use:** \`loading\` durante ação assíncrona (trava o clique duplo); ícone à esquerda com \`aria-hidden\`.
+
+**Não use:** mais de um primário por tela; \`danger\` sem confirmação (regra 22); link disfarçado de botão — para navegação use link.`,
+      },
+    },
+  }, title: 'Button', component: Button, args: { children: 'Extrair arquivos e tokens' } } satisfies Meta<typeof Button>
 export default meta
 type S = StoryObj<typeof meta>
 

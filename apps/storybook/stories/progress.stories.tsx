@@ -1,7 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Progress } from '@org-neoflip/ui'
 
-const meta = { title: 'Progress', component: Progress, args: { label: 'Aderência à ISO 27001', value: 75 }, decorators: [(S) => <div style={{ maxWidth: 360 }}><S /></div>] } satisfies Meta<typeof Progress>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Progress: barra de progresso com rótulo e valor visíveis.
+
+**Use:** para metas e aderência com denominador conhecido.
+
+**Não use:** sem rótulo do que está sendo medido.`,
+      },
+    },
+  }, title: 'Progress', component: Progress, args: { label: 'Aderência à ISO 27001', value: 75 }, decorators: [(S) => <div style={{ maxWidth: 360 }}><S /></div>] } satisfies Meta<typeof Progress>
 export default meta
 type S = StoryObj<typeof meta>
 

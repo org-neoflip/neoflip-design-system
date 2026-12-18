@@ -18,7 +18,22 @@ const RISCO = [
 ]
 const COR_RISCO: Record<string, string> = { Alto: 'var(--nf-err)', Médio: 'var(--nf-warn)', Baixo: 'var(--nf-ok)' }
 
-const meta = { title: 'Gráficos', component: BarChart, parameters: { layout: 'padded' } } satisfies Meta<typeof BarChart>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'padded',
+    // a11y-todo: contraste da paleta categórica seq-* com texto escuro mede 4,38:1 (abaixo de 4,5 para 11px) — decisão de design pendente (par de texto das cores de série); aria-hidden-focus no plot recharts sob investigação. Não mascarar outras violações: qualquer uma nova deve ser tratada como erro.
+    a11y: { test: 'todo' },
+    docs: {
+      description: {
+        component: `BarChart, AreaChart, LineChart, DonutChart — paleta com contraste ≥ 3:1 verificado em teste.
+
+**Use:** barras para comparação, linha/área para tendência, rosca só para composição simples (até ~5 fatias).
+
+**Não use:** cor como único codificador — rótulos e padrões acompanham.`,
+      },
+    },
+  }, title: 'Gráficos', component: BarChart, } satisfies Meta<typeof BarChart>
 export default meta
 type S = StoryObj
 

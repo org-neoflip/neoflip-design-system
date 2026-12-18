@@ -76,12 +76,25 @@ function RegrasConversas() {
   )
 }
 
-const meta = { title: 'Padrões/Matriz de permissões' } satisfies Meta
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component: `MatrixEditor: permissão em relação N×N editada em matriz de interruptores (regra 21) — tabela semântica com \`th\`/\`scope\`, edição em lote.
+
+**Use:** somente leitura mostra a matriz sem esconder.
+
+**Não use:** listas de checkboxes soltas para N×N grande.`,
+      },
+    },
+  }, title: 'Padrões/Matriz de permissões' } satisfies Meta
 export default meta
 type S = StoryObj
 
 /** Cadastro/edição de permissões N×N com edição em lote: reproduz a tela de referência (chat por perfil). */
-export const EdicaoEmLote: S = { render: () => <RegrasConversas />, parameters: { layout: 'padded' } }
+export const EdicaoEmLote: S = { render: () => <RegrasConversas />, }
 
 /** Matriz pequena só de leitura: papel × recurso, usuário sem permissão de edição vê a regra, sem poder mudar. */
 export const SomenteLeitura: S = {
@@ -110,5 +123,4 @@ export const SomenteLeitura: S = {
       />
     </div>
   ),
-  parameters: { layout: 'padded' },
 }

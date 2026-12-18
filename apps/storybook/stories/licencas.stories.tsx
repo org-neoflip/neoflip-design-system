@@ -2,7 +2,21 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge, Card, Kpi, QuotaMeter } from '@org-neoflip/ui'
 import { BarChart, DonutChart } from '@org-neoflip/charts'
 
-const meta: Meta = { title: 'Composições/Licenças e consumo (wireframe)' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    // a11y-todo: mesma pendência dos gráficos nesta composição.
+    a11y: { test: 'todo' },
+    docs: {
+      description: {
+        component: `Composição de licenças e consumo do wireframe: medidores de quota, uso por estação e alertas de limite.
+
+**Use:** QuotaMeter para consumo contra limite contratado.
+
+**Não use:** percentual sem os números absolutos ao lado.`,
+      },
+    },
+  }, title: 'Composições/Licenças e consumo (wireframe)' }
 export default meta
 type Story = StoryObj
 

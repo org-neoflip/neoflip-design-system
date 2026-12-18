@@ -24,7 +24,7 @@ export interface SlaBadgeProps {
  */
 export function SlaBadge({ state, children, className }: SlaBadgeProps) {
   return (
-    <span className={['nf-sla', className].filter(Boolean).join(' ')} data-state={state} aria-label={`SLA: ${TEXT[state]}`}>
+    <span className={['nf-sla', className].filter(Boolean).join(' ')} data-state={state} role="img" aria-label={`SLA: ${TEXT[state]}`}>
       <Clock size={12} aria-hidden="true" />
       <span aria-hidden="true">{children}</span>
     </span>

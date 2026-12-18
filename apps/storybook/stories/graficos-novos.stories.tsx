@@ -1,7 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Heatmap, LineChart, AreaChart, Sparkline, type HeatmapCell } from '@org-neoflip/charts'
 
-const meta = { title: 'Gráficos/Novos' } satisfies Meta
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    // a11y-todo: idem graficos.stories — contraste seq-* e aria-hidden-focus no plot. Pendência de decisão, listada no PR.
+    a11y: { test: 'todo' },
+    docs: {
+      description: {
+        component: `RadarChart, Treemap, MatrixChart e ComboChart.
+
+**Use:** um insight por gráfico — o título diz o que os dados mostram.
+
+**Não use:** gráfico decorativo sem leitura; projeção com preenchimento sólido — projeção é contorno tracejado (\`projected\`, regra 36).`,
+      },
+    },
+  }, title: 'Gráficos/Novos' } satisfies Meta
 export default meta
 type S = StoryObj
 

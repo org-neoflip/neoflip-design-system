@@ -13,7 +13,17 @@ import { Button, Card, FormField, ForbiddenState, ImpersonationBanner, Input, In
  * - Regra 34: representar outro usuário é faixa persistente no topo com saída sempre à mão.
  */
 
-const meta: Meta = { title: 'Padrões/Identidade e autenticação' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Telas de estado de autenticação (regra 33): 403, sessão expirada, convite, esqueci a senha — cada uma com próximo passo claro.
+
+**Não use:** erro cru do backend nessas telas.`,
+      },
+    },
+  }, title: 'Padrões/Identidade e autenticação' }
 export default meta
 
 type Story = StoryObj

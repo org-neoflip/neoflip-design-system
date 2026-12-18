@@ -33,7 +33,7 @@ const preview: Preview = {
     layout: 'centered',
     backgrounds: { disabled: true },
     // O fundo vem dos tokens; as histórias herdam bg e texto do tema.
-    a11y: { test: "todo" },
+    a11y: { test: "error" }, // violação de acessibilidade falha o teste de story no CI
   },
 }
 export default preview
