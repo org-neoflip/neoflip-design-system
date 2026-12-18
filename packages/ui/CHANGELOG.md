@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 3.1.3
+
+### Patch Changes
+
+- Card sem divisor horizontal entre cabeçalho e conteúdo, alinhado ao Panel do wireframe — a separação passa a ser só por espaço em branco, ganhando área útil no painel.
+
 ## 3.1.2
 
 ### Patch Changes

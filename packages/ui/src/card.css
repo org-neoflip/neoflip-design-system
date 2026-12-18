@@ -12,7 +12,7 @@
 .nf-card { transition: box-shadow var(--nf-t-fast) var(--nf-ease), border-color var(--nf-t-fast) var(--nf-ease); }
 .nf-card:hover { box-shadow: var(--nf-shadow-md); border-color: color-mix(in srgb, var(--nf-primary) 32%, var(--nf-border-subtle)); }
 .nf-card__band { display: block; height: calc(var(--nf-s1) + 1px); background: var(--nf-primary); }
-.nf-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--nf-s3); padding: var(--nf-s4) var(--nf-s5); border-bottom: 1px solid var(--nf-border-subtle); }
+.nf-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--nf-s3); padding: var(--nf-s4) var(--nf-s5) 0; }
 .nf-card__title { margin: 0; font: 700 var(--nf-fs-14) / 1.3 var(--nf-font-display); }
 .nf-card__action { display: flex; align-items: center; gap: var(--nf-s2); min-width: 0; }
 .nf-card__body { padding: var(--nf-s5); }
