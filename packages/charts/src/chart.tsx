@@ -100,7 +100,7 @@ export function Frame(props: ChartBaseProps & { children: ReactNode; showLegend:
         {overlay}
       </div>
       {legendNode ?? (showLegend ? (
-        <ul className="nf-chart__legend" aria-hidden="true">
+        <ul className="nf-chart__legend" aria-hidden={onToggleSeries ? undefined : true}>
           {series.map((s, i) => (
             <li key={s.key}>
               {onToggleSeries ? (

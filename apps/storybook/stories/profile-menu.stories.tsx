@@ -3,7 +3,21 @@ import { Shield } from 'lucide-react'
 import { useState } from 'react'
 import { ProfileMenu, type ThemePreference } from '@org-neoflip/ui'
 
-const meta = { title: 'ProfileMenu', component: ProfileMenu, args: { name: 'Adriano Dias', onSignOut: () => {} } } satisfies Meta<typeof ProfileMenu>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    // a11y-todo: label-content-name-mismatch no NotificationBell — tensão real entre contador visual (aria-hidden) e nome acessível; exige decisão de padrão acessível para badges de contagem em botões de ícone.
+    a11y: { test: 'todo' },
+    docs: {
+      description: {
+        component: `ProfileMenu: janela de conta ancorada no rodapé da sidebar — conta, tema e sair.
+
+**Use:** novas ações de conta entram aqui, não em barra superior.
+
+**Não use:** menu de contexto de registro aqui — este menu é só da conta.`,
+      },
+    },
+  }, title: 'ProfileMenu', component: ProfileMenu, args: { name: 'Adriano Dias', onSignOut: () => {} } } satisfies Meta<typeof ProfileMenu>
 export default meta
 type S = StoryObj<typeof meta>
 

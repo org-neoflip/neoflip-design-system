@@ -14,7 +14,17 @@ import type { KanbanItem } from '@org-neoflip/ui'
  *   vem com a ação e o usuário decide — a IA nunca executa sozinha.
  */
 
-const meta: Meta = { title: 'Padrões/Kanban, chat e IA' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Kanban (arrastar + alternativa completa por teclado/menu, regra 29), família Chat e AiPanel — toda superfície de IA identificada, com o usuário sempre decidindo (regra 31).
+
+**Não use:** drag-and-drop sem alternativa; IA agindo sem confirmação do usuário em ação de escrita.`,
+      },
+    },
+  }, title: 'Padrões/Kanban, chat e IA' }
 export default meta
 
 type Story = StoryObj

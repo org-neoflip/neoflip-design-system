@@ -13,7 +13,17 @@ import { MessageSquare, Pencil, TriangleAlert, UserPlus } from 'lucide-react'
  * - `Avatar` com presença: bolinha online/ausente/offline sempre com texto acessível.
  */
 
-const meta: Meta = { title: 'Padrões/Operacional' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Padrões operacionais: atendimentos, SLA em risco, cadastros concluídos — feedback de rotina com severidade correta.
+
+**Não use:** severidade alta para rotina — banaliza o alerta real.`,
+      },
+    },
+  }, title: 'Padrões/Operacional' }
 export default meta
 
 type Story = StoryObj

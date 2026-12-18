@@ -13,7 +13,19 @@ import { Card, FilterChip, Segmented } from '@org-neoflip/ui'
  *   Zero resultado explica qual filtro limpar — nunca tabela vazia muda.
  */
 
-const meta: Meta = { title: 'Padrões/Seleção e filtros' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Seleção e filtros: FilterChip com contagem (regra 25), controle segmentado (24) e filtros de tabela.
+
+**Use:** chip de filtro em formato pílula — é o lugar certo do raio full.
+
+**Não use:** pílula em botões e inputs (controles são r-md, regra 7).`,
+      },
+    },
+  }, title: 'Padrões/Seleção e filtros' }
 export default meta
 
 type Story = StoryObj

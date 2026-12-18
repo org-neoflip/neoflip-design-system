@@ -51,8 +51,23 @@ function Licenciamento() {
   )
 }
 
-const meta = { title: 'Composição/Licenciamento, custos e volumes' } satisfies Meta
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'fullscreen',
+    // a11y-todo: mesma pendência dos gráficos (contraste seq-*/aria-hidden-focus) nesta composição.
+    a11y: { test: 'todo' },
+    docs: {
+      description: {
+        component: `Composição de licenciamento, custos e volumes: tabelas densas com ordenação, filtros e paginação obrigatória (regra 20: 50/página, seletor 50/100/150).
+
+**Use como:** referência de tela de dados completa.
+
+**Não use:** tabela sem paginação ou sem ordenação — ambas são obrigatórias em toda listagem (regra 19).`,
+      },
+    },
+  }, title: 'Composição/Licenciamento, custos e volumes' } satisfies Meta
 export default meta
 
 /** Página de referência (wireframe NeoFlip ONE): eyebrow, KPIs com tom e lavagem, cartões de produto com faixa, cotas em painel, gráficos e simulador. */
-export const PaginaCompleta: StoryObj = { render: () => <Licenciamento />, parameters: { layout: 'fullscreen' } }
+export const PaginaCompleta: StoryObj = { render: () => <Licenciamento />, }

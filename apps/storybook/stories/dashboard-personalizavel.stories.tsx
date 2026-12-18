@@ -14,7 +14,17 @@ import type { DashboardWidget } from '@org-neoflip/ui'
  * sempre acessíveis por teclado (focus-within).
  */
 
-const meta: Meta = { title: 'Padrões/Dashboard personalizável' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `DashboardGrid: painel moldável pelo usuário (regra 38) — reordenação por arrastar **e por botões** (alternativa obrigatória a arrastar, WCAG 2.1.1), larguras discretas, ocultar/exibir.
+
+**Não use:** arrastar como única forma de reordenar; persistência fica a cargo do produto.`,
+      },
+    },
+  }, title: 'Padrões/Dashboard personalizável' }
 export default meta
 
 type Story = StoryObj

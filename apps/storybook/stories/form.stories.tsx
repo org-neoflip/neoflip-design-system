@@ -1,7 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Checkbox, FormField, Input, Select, Switch, Textarea } from '@org-neoflip/ui'
 
-const meta = { title: 'Formulário', component: FormField, args: { label: 'Nome', children: <Input /> } } satisfies Meta<typeof FormField>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `FormField + Input/Textarea/Select/Checkbox/Switch: rótulo sempre visível, obrigatório com asterisco, erro em texto com ícone (regra 23).
+
+**Use:** validação no blur e no submit; mensagens específicas.
+
+**Não use:** placeholder como rótulo; erro só em vermelho sem texto.`,
+      },
+    },
+  }, title: 'Formulário', component: FormField, args: { label: 'Nome', children: <Input /> } } satisfies Meta<typeof FormField>
 export default meta
 type S = StoryObj<typeof meta>
 

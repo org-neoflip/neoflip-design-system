@@ -4,7 +4,19 @@ import {
   Button, Card, Kpi, StatDelta, useCountUp,
 } from '@org-neoflip/ui'
 
-const meta: Meta = { title: 'Identidade/Evolução visual (0.8.0)' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Evolução visual da identidade: superfícies, raios, sombras, vidro e gradientes de marca.
+
+**Use como:** referência de linguagem visual.
+
+**Não use:** vidro (backdrop-filter) em tabela, formulário, KPI ou gráfico — vidro é só para navegação e camadas flutuantes (regra 5).`,
+      },
+    },
+  }, title: 'Identidade/Evolução visual (0.8.0)' }
 export default meta
 type Story = StoryObj
 

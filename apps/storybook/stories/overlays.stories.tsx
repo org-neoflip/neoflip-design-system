@@ -2,7 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Button, CommandPalette, ConfirmDialog, Drawer, type CommandItem } from '@org-neoflip/ui'
 
-const meta = { title: 'Camadas/Drawer e paleta' } satisfies Meta
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Drawer e CommandPalette: camadas flutuantes sobre a página — é aqui que o vidro é permitido (regra 5).
+
+**Use:** Drawer para detalhe/edição sem sair da listagem; paleta para ações globais.
+
+**Não use:** modal dentro de modal; drawer para confirmação destrutiva (isso é ConfirmDialog).`,
+      },
+    },
+  }, title: 'Camadas/Drawer e paleta' } satisfies Meta
 export default meta
 type S = StoryObj
 

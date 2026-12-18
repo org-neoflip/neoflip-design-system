@@ -4,13 +4,25 @@ import { Rocket, Search, SlidersHorizontal, LayoutGrid } from 'lucide-react'
 import { Button, FormField, HeroBanner, Input, LoginScreen, WelcomeDialog } from '@org-neoflip/ui'
 import { Sparkline } from '@org-neoflip/charts'
 
-const meta: Meta = { title: 'Momentos de marca (wireframe)' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'fullscreen',
+    docs: {
+      description: {
+        component: `Momentos de marca do wireframe: boas-vindas, hub de workspaces e busca global (Ctrl K).
+
+**Use como:** referência de momentos de alto polimento.
+
+**Não use:** gradiente de marca em texto corrido ou tabela — gradiente azul é para título de página (regra 8).`,
+      },
+    },
+  }, title: 'Momentos de marca (wireframe)' }
 export default meta
 type Story = StoryObj
 
 export const Login: Story = {
   name: 'Tela de login (LoginScreen)',
-  parameters: { layout: 'fullscreen' },
   render: () => (
     <LoginScreen
       logo={<span style={{ font: '800 var(--nf-fs-20) var(--nf-font-display)', color: 'var(--nf-on-dark)' }}>NeoFlip◆</span>}

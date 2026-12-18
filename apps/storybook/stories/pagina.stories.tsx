@@ -2,7 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FolderOpen } from 'lucide-react'
 import { Button, Card, EmptyState, Kpi, PageHeader, Skeleton, Spinner } from '@org-neoflip/ui'
 
-const meta = { title: 'Página', component: PageHeader, args: { title: 'Clientes' } } satisfies Meta<typeof PageHeader>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `PageHeader: título de página em gradiente azul (regra 8, decisão do João Paulo), eyebrow, ações da página.
+
+**Use:** um \`h1\` por página, sempre no PageHeader.
+
+**Não use:** gradiente em qualquer outro texto; mais de uma ação primária no header.`,
+      },
+    },
+  }, title: 'Página', component: PageHeader, args: { title: 'Clientes' } } satisfies Meta<typeof PageHeader>
 export default meta
 type S = StoryObj<typeof meta>
 

@@ -2,7 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Alert, Button, Dialog, FormField, Input, ToastProvider, Tooltip, useToast } from '@org-neoflip/ui'
 
-const meta = { title: 'Feedback', component: Alert, args: { children: 'Mensagem' } } satisfies Meta<typeof Alert>
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Alert e Toast: feedback inline persistente (Alert) e notificação transitória (Toast, com ação e desfazer).
+
+**Use:** Alert para contexto que não some; Toast para confirmação de ação concluída.
+
+**Não use:** Toast para erro importante — some rápido demais; empilhar mais de um alerta por bloco.`,
+      },
+    },
+  }, title: 'Feedback', component: Alert, args: { children: 'Mensagem' } } satisfies Meta<typeof Alert>
 export default meta
 type S = StoryObj<typeof meta>
 

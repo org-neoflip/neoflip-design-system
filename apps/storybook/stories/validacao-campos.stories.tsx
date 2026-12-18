@@ -85,9 +85,21 @@ function CadastroCliente() {
 }
 
 const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component: `Validação em formulário real (CadastroCliente): validadores e máscaras BR — CEP, CNPJ com dígito, e-mail, celular (regra 23).
+
+**Use:** máscara progressiva durante a digitação; validar no blur e no submit.
+
+**Não use:** validação só no submit — o erro tardio frustra; backend sempre revalida.`,
+      },
+    },
+  },
   title: 'Padrões/Validação de campos',
   component: CadastroCliente,
-  parameters: { layout: 'padded' },
 } satisfies Meta<typeof CadastroCliente>
 export default meta
 

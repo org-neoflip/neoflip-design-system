@@ -12,7 +12,19 @@ import type { UploadedFile } from '@org-neoflip/ui'
  *   nome, tamanho e remover ANTES de enviar; erro de validação aparece no arquivo.
  */
 
-const meta: Meta = { title: 'Padrões/Desfazer e anexos' }
+const meta: Meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Desfazer no próprio aviso e lixeira restaurável (regra 32) + anexos \`FileUpload\`/\`AttachmentChips\` (regra 37).
+
+**Use:** toast com ação Desfazer em vez de confirmação para ações reversíveis.
+
+**Não use:** modal de confirmação para ação reversível — confirmação é só para destrutiva irreversível.`,
+      },
+    },
+  }, title: 'Padrões/Desfazer e anexos' }
 export default meta
 
 type Story = StoryObj

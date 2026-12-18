@@ -28,3 +28,7 @@ jobs:
       - run: npm -w @org-neoflip/brands test
       - run: npm -w @org-neoflip/storybook run typecheck
       - run: npm -w @org-neoflip/storybook run build
+      - name: Chromium para testes de story
+        run: npx playwright install chromium --with-deps
+      - name: Testes de story (play functions + a11y)
+        run: npm -w @org-neoflip/storybook test

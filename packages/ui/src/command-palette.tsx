@@ -87,12 +87,12 @@ export function CommandPalette({ items, open, onOpenChange, placeholder = 'Busca
           <kbd className="nf-palette__kbd">esc</kbd>
         </div>
         <ul className="nf-palette__list" role="listbox" aria-label={label}>
-          {filtered.length === 0 ? <li className="nf-palette__empty">{emptyMessage}</li> : null}
+          {filtered.length === 0 ? <li className="nf-palette__empty" role="presentation">{emptyMessage}</li> : null}
           {filtered.slice(0, 50).map((item, i) => {
             const header = item.group !== lastGroup ? item.group : undefined
             lastGroup = item.group
             return (
-              <li key={item.id}>
+              <li key={item.id} role="presentation">
                 {header ? <div className="nf-palette__group" aria-hidden="true">{header}</div> : null}
                 <button
                   type="button"

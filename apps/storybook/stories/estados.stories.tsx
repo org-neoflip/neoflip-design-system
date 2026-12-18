@@ -1,7 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button, CardSkeleton, ChartSkeleton, EmptyState, ErrorState, KpiSkeleton, TableSkeleton } from '@org-neoflip/ui'
 
-const meta = { title: 'Dados/Estados' } satisfies Meta
+const meta = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `Estados de dados: \`EmptyState\` (vazio explica o que falta e como começar), \`ErrorState\` (erro com ação de recuperação), skeletons de carregamento por tipo de conteúdo.
+
+**Use:** skeleton com a forma do conteúdo, nunca spinner isolado em tabela/cartão.
+
+**Não use:** tela em branco no vazio; mensagem de erro genérica sem próximo passo.`,
+      },
+    },
+  }, title: 'Dados/Estados' } satisfies Meta
 export default meta
 type S = StoryObj
 
