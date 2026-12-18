@@ -1,6 +1,6 @@
 {
   "name": "@org-neoflip/tokens",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Tokens do design system NeoFlip (--nf-*), gerados de tokens.json do repositório de standards. Não editar à mão.",
   "type": "module",
   "files": [
