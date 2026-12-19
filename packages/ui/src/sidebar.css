@@ -110,8 +110,18 @@
 .nf-sidebar__arrow:hover { background: var(--nf-sidebar-hover); color: var(--nf-sidebar-active-text); opacity: 1; }
 .nf-sidebar__arrow:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-sidebar__branch[data-has-active] { color: var(--nf-sidebar-active-text); font-weight: 600; }
-.nf-sidebar__sub { margin: var(--nf-s1) 0 0; padding: 0 0 0 var(--nf-s6); list-style: none; }
-.nf-sidebar__sublink { padding: var(--nf-s1) var(--nf-s3); font-size: var(--nf-fs-11); }
+.nf-sidebar__sub { margin: var(--nf-s1) 0 0; padding: 0; list-style: none; display: grid; gap: 2px; /* nf-lint-ignore: respiro de 2 px do wireframe entre subitens na mesma trilha */ }
+.nf-sidebar__sublink {
+  margin-left: var(--nf-s3);
+  padding: var(--nf-s2) var(--nf-s2) var(--nf-s2) var(--nf-s6);
+  font-size: var(--nf-fs-11);
+  /* trilho vertical continuo do grupo: cada subitem carrega um segmento da linha;
+     no item ativo, o segmento pinta em accent — anatomia do wireframe ONE */
+  border-left: 2px solid color-mix(in srgb, var(--nf-sidebar-text) 15%, transparent); /* nf-lint-ignore: largura do trilho do wireframe */
+  border-radius: 0 var(--nf-r-md) var(--nf-r-md) 0;
+}
+.nf-sidebar__sublink[aria-current='page'] { border-left-color: var(--nf-accent); }
+.nf-sidebar__sublink[aria-current='page']::before { content: none; } /* o trilho accent ja marca o ativo — sem a barra de 3 px duplicada */
 .nf-sidebar[data-collapsed] .nf-sidebar__link[data-has-active] { background: var(--nf-sidebar-active); color: var(--nf-sidebar-active-text); }
 
 .nf-sidebar__footer { padding-top: var(--nf-s2); border-top: 1px solid var(--nf-sidebar-active); }
