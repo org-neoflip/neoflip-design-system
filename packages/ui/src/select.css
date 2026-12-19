@@ -5,7 +5,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--nf-s2);
-  width: 100%;
+  width: fit-content;
+  min-width: 140px; /* nf-lint-ignore: largura minima para valor+chevron nao colapsarem em toolbar */
   height: var(--nf-size-control-md);
   padding: 0 var(--nf-s3);
   border: 1px solid var(--nf-border);
@@ -53,3 +54,6 @@
 .nf-select__item[data-selected] { font-weight: 600; }
 .nf-select__item[data-disabled] { opacity: 0.5; cursor: not-allowed; }
 .nf-select__check { display: grid; color: var(--nf-primary-text); }
+
+/* Em formulário o select preenche o campo; em toolbar/filtro ele mede pelo conteúdo (wireframe ONE). */
+.nf-field .nf-select { width: 100%; }
