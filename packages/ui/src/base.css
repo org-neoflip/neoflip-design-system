@@ -1,12 +1,12 @@
 /* Base global aplicada a todo produto que consome o design system.
  *
  * Scrollbars finas e discretas: o trilho visual existe (o usuário vê onde
- * está na rolagem), mas em versao suave — 8px, polegar arredondado em tom
+ * está na rolagem), mas em versao suave — trilho fino, polegar arredondado em tom
  * muted translucido, trilho transparente, sem setas. Em hover o polegar
  * escurece. A rolagem funciona por rodinha, teclado, touchpad e arrasto.
  */
 * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--nf-muted) 60%, transparent) transparent; }
-*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar { width: var(--nf-s2); height: var(--nf-s2); }
 *::-webkit-scrollbar-track,
 *::-webkit-scrollbar-corner { background: transparent; }
 *::-webkit-scrollbar-thumb {

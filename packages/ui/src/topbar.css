@@ -10,7 +10,7 @@
   height: var(--nf-size-header);
   padding: 0 var(--nf-s6);
   background: color-mix(in srgb, var(--nf-surface) 85%, transparent);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(var(--nf-s2));
   border-bottom: 1px solid var(--nf-border);
 }
 .nf-topbar__spacer { flex: 1; }
@@ -18,8 +18,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--nf-s2);
-  min-width: 220px;
-  max-width: 380px;
+  min-width: calc(var(--nf-s8) * 7);
+  max-width: calc(var(--nf-s12) * 8);
   height: var(--nf-size-control-md);
   padding: 0 var(--nf-s3);
   border: 1px solid var(--nf-border);
