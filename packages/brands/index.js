@@ -2,7 +2,7 @@
 // (por exemplo, import do caminho `@org-neoflip/brands/assets/...` pelo bundler).
 const u = (p) => new URL(p, import.meta.url).href
 
-export const products = ['flipguard', 'flipmine', 'flipops', 'neoflip-framework', 'neoflip-hub']
+export const products = ['flipguard', 'flipmine', 'flipops', 'neoflip-framework', 'neoflip-hub', 'neoflip-one']
 
 /** Logo horizontal (lockup) e marca isolada (mark) de cada produto. */
 export const productAssets = Object.fromEntries(
@@ -25,6 +25,7 @@ export const productGradients = {
   flipmine: 'linear-gradient(135deg,#0891B2,#22D3EE)',
   'neoflip-hub': 'linear-gradient(135deg,#1E6BFF,#7C3AED)',
   'neoflip-framework': 'linear-gradient(135deg,#0B1230,#1E6BFF)',
+  'neoflip-one': 'linear-gradient(135deg,#F07818,#00C0F0)',
 }
 
 export const neoflip = {
