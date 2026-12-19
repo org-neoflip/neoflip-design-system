@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 export interface LoginScreenProps {
-  /** Logo/marca no topo do painel (imagem ou svg). */
+  /** Logo/marca no topo do painel (imagem ou svg). O tamanho é fixo pelo DS — não declare altura/largura; para logos fora de proporção use SVG com viewBox correto. */
   logo?: ReactNode
   /** Manchete do painel de marca (ex.: "Todo o ecossistema NeoFlip no NeoFlip ONE."). */
   headline: ReactNode
