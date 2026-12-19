@@ -9,14 +9,14 @@ const meta: Meta = {
   parameters: {
     docs: {
       description: {
-        component: `Evolução visual da identidade: superfícies, raios, sombras, vidro e gradientes de marca.
+        component: `Linguagem visual da identidade: superfícies, raios, sombras, vidro e gradientes de marca.
 
 **Use como:** referência de linguagem visual.
 
 **Não use:** vidro (backdrop-filter) em tabela, formulário, KPI ou gráfico — vidro é só para navegação e camadas flutuantes (regra 5).`,
       },
     },
-  }, title: 'Identidade/Evolução visual (0.8.0)' }
+  }, title: 'Identidade/Linguagem visual' }
 export default meta
 type Story = StoryObj
 
@@ -38,9 +38,9 @@ export const VisaoGeral: Story = {
   render: () => (
     <div style={box}>
       <section>
-        <h2 style={{ margin: '0 0 var(--nf-s1)', font: '600 var(--nf-fs-20) var(--nf-font-display)' }}>Evolução visual — itens 1 a 5 aplicados</h2>
+        <h2 style={{ margin: '0 0 var(--nf-s1)', font: '600 var(--nf-fs-20) var(--nf-font-display)' }}>Linguagem visual — valide aqui nos dois temas</h2>
         <p style={{ margin: 0, color: 'var(--nf-text-muted)', fontSize: 'var(--nf-fs-14)' }}>
-          Esta história reúne num só lugar tudo o que entrou na 0.7.0/0.8.0. Troque o tema no seletor acima para validar nos dois.
+          Esta história reúne num só lugar a identidade visual vigente. Troque o tema no seletor acima para validar nos dois.
         </p>
       </section>
 

@@ -5,22 +5,15 @@ import tokens from '../../tokens/tokens.json'
 import { Badge } from './badge'
 
 describe('Badge', () => {
-  it.each(['ok', 'warn', 'err', 'info'] as const)('status %s tem ícone e texto', (s) => {
+  it.each(['ok', 'warn', 'err', 'info', 'neutral'] as const)('status %s é texto puro por padrão', (s) => {
     render(<Badge status={s}>Texto</Badge>)
     const el = screen.getByText('Texto')
     expect(el).toHaveAttribute('data-status', s)
-    expect(el.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
-  })
-
-  it('neutral é o padrão e não tem ícone sozinho', () => {
-    render(<Badge>Rascunho</Badge>)
-    const el = screen.getByText('Rascunho')
-    expect(el).toHaveAttribute('data-status', 'neutral')
     expect(el.querySelector('svg')).toBeNull()
   })
 
-  it('neutral aceita ícone opcional', () => {
-    render(<Badge icon={<Star aria-hidden="true" />}>Favorito</Badge>)
+  it('ícone opcional em qualquer status', () => {
+    render(<Badge status="ok" icon={<Star aria-hidden="true" />}>Favorito</Badge>)
     expect(screen.getByText('Favorito').querySelector('svg')).not.toBeNull()
   })
 

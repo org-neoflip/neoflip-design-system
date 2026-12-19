@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Badge, Button, Card, TablePanel, type SortState } from '@org-neoflip/ui'
+import { Badge, Button, Card, FilterChip, TablePanel, type SortState } from '@org-neoflip/ui'
 import { Download, Plus, Upload } from 'lucide-react'
 
 type Row = { id: number; nome: string; status: 'ok' | 'warn' | 'err'; valor: number }
@@ -81,6 +81,30 @@ function Painel({ vazio = false }: { vazio?: boolean }) {
 
 export const PainelDeTabela: S = { name: 'Painel de tabela — a forma canônica', render: () => <Painel /> }
 export const TabelaVazia: S = { render: () => <Painel vazio /> }
+
+export const PainelComAcoesNoCabecalho: S = {
+  name: 'Ações no cabeçalho do painel (escopo e lote)',
+  render: () => {
+    const [soOciosos, setSoOciosos] = useState(false)
+    const rows = TODOS.slice(0, 8).filter((r) => !soOciosos || r.status !== 'ok')
+    return (
+      <TablePanel
+        caption="Usuários"
+        rows={rows}
+        rowKey={(r) => r.id}
+        actions={<>
+          <FilterChip active={soOciosos} onClick={() => setSoOciosos((v) => !v)}>Só ociosas</FilterChip>
+          <Button size="sm" variant="secondary">Recuperar 3 ociosas</Button>
+        </>}
+        pagination={{ page: 1, pageSize: 50, total: rows.length, onPageChange: () => {}, onPageSizeChange: () => {} }}
+        columns={[
+          { key: 'nome', header: 'Usuário' },
+          { key: 'status', header: 'Status', cell: (r: Row) => <Badge status={r.status}>{ROTULO[r.status]}</Badge> },
+        ]}
+      />
+    )
+  },
+}
 
 export const TabelaComSelecao: S = {
   name: 'Seleção de linhas',

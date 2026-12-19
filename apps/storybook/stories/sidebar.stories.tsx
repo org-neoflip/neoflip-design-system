@@ -13,7 +13,9 @@ const meta = {
 
 **Use:** item ativo com indicação clara além da cor.
 
-**Não use:** mais de dois níveis de hierarquia; hover genérico de botão nos itens.`,
+**Não use:** mais de dois níveis de hierarquia; hover genérico de botão nos itens.
+
+'Ajuda e tour' vai em \`navFooter\` — preso ao fim da navegação, ACIMA da linha divisória do rodapé; a conta (org + perfil) fica abaixo da linha.`,
       },
     },
   }, title: 'Sidebar', component: Sidebar, args: { groups: [], collapsed: false, onCollapsedChange: () => {} } } satisfies Meta<typeof Sidebar>
@@ -69,18 +71,18 @@ export const ComAjudaETour: S = {
           collapsed={collapsed}
           onCollapsedChange={setCollapsed}
           brand={<span>{collapsed ? 'NF' : 'NeoFlip Hub'}</span>}
+          navFooter={
+            <HelpCenter
+              collapsed={collapsed}
+              onRestartTour={() => setTours((t) => t + 1)}
+              topics={[
+                { title: 'Como ler esta tela', body: 'Os cartões no topo resumem os números do período; a tabela abaixo traz o detalhe linha a linha.' },
+                { title: 'Onde ficam as ações', body: 'Ações de linha ficam no menu ⋮ à direita; ações da página ficam no cabeçalho, à direita do título.' },
+              ]}
+            />
+          }
           footer={
-            <>
-              <HelpCenter
-                collapsed={collapsed}
-                onRestartTour={() => setTours((t) => t + 1)}
-                topics={[
-                  { title: 'Como ler esta tela', body: 'Os cartões no topo resumem os números do período; a tabela abaixo traz o detalhe linha a linha.' },
-                  { title: 'Onde ficam as ações', body: 'Ações de linha ficam no menu ⋮ à direita; ações da página ficam no cabeçalho, à direita do título.' },
-                ]}
-              />
-              <ProfileMenu name="Adriano Dias" subtitle="Administrador · NeoFlip" collapsed={collapsed} theme={{ value: 'auto', onValueChange: () => {} }} onSignOut={() => {}} />
-            </>
+            <ProfileMenu name="Adriano Dias" subtitle="Administrador · NeoFlip" collapsed={collapsed} theme={{ value: 'auto', onValueChange: () => {} }} onSignOut={() => {}} />
           }
         />
         <p style={{ position: 'fixed', bottom: 12, right: 12, margin: 0, fontSize: 'var(--nf-fs-12)', color: 'var(--nf-text2)' }}>

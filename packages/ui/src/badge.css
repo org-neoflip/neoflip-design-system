@@ -1,13 +1,12 @@
-/* Badge de status do design system NeoFlip: sempre ícone + texto + cor (nunca só cor). */
+/* Badge de status do design system NeoFlip: preenchimento suave sem borda, texto sempre presente (o status nunca depende só da cor). */
 .nf-badge {
   display: inline-flex;
   align-items: center;
   gap: var(--nf-s1);
-  height: var(--nf-size-target-min);
-  padding: 0 var(--nf-s2);
-  border: 1px solid currentColor;
+  padding: 3px var(--nf-s3);
+  border: 0;
   border-radius: var(--nf-r-full);
-  font: 600 var(--nf-fs-11) / 1 var(--nf-font);
+  font: 600 var(--nf-fs-11) / 1.4 var(--nf-font);
   white-space: nowrap;
 }
 .nf-badge svg { flex: none; }

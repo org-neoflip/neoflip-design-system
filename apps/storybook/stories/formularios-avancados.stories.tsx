@@ -67,3 +67,26 @@ export const DialogoDeFormulario: S = {
     )
   },
 }
+
+export const DialogoDeGestao: S = {
+  name: 'Diálogo xl de gestão (tabela + formulário)',
+  render: function Demo() {
+    const [open, setOpen] = useState(false)
+    return (
+      <div>
+        <Button variant="primary" onClick={() => setOpen(true)}>Gestão financeira…</Button>
+        <Dialog open={open} onOpenChange={setOpen} title="Gestão financeira — Empresa Alpha" size="xl">
+          <p style={{ margin: 0, color: 'var(--nf-text2)', fontSize: 'var(--nf-fs-13)' }}>
+            O tamanho <code>xl</code> (~960px) é o formato dos modais de gestão: tabela de linhas financeiras em cima,
+            formulário de nova linha em grade embaixo — tudo visível sem rolagem interna.
+          </p>
+          <div className="nf-form-grid" style={{ marginTop: 'var(--nf-s3)' }}>
+            <FormField label="Competência" required><Input placeholder="Jan/2027" /></FormField>
+            <FormField label="Valor (R$)" required><Input placeholder="1.234,56" /></FormField>
+            <FormField label="Vencimento"><Input type="date" /></FormField>
+          </div>
+        </Dialog>
+      </div>
+    )
+  },
+}

@@ -13,11 +13,11 @@
   border-radius: var(--nf-r-md);
   background: var(--nf-surface);
   color: var(--nf-text);
-  font: 400 var(--nf-fs-13) / 1.4 var(--nf-font);
+  font: 600 var(--nf-fs-12) / 1.4 var(--nf-font);
   text-align: left;
   cursor: pointer;
 }
-.nf-select[data-size='sm'] { height: var(--nf-size-control-sm); padding: 0 var(--nf-s2); font-size: var(--nf-fs-12); }
+.nf-select[data-size='sm'] { height: var(--nf-size-control-sm); padding: 0 var(--nf-s2); font-size: var(--nf-fs-11); }
 .nf-select:hover { border-color: var(--nf-text2); }
 .nf-select:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; border-color: var(--nf-primary); }
 .nf-select[data-invalid] { border-color: var(--nf-err); }
