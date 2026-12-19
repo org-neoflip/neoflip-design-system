@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 4.3.1
+
+### Patch Changes
+
+- `Topbar` ganha a prop `leading` para conteúdo à esquerda do campo de busca (botão de menu mobile, seletor de produto), usada pelos shells que já tinham esses elementos na barra superior.
+
 ## 4.3.0
 
 ### Minor Changes

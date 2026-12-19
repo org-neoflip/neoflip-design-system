@@ -8,6 +8,8 @@ export interface TopbarProps {
    */
   onSearch?: () => void
   searchPlaceholder?: string
+  /** Conteúdo à esquerda do campo de busca (ex.: botão de menu mobile, seletor de produto). */
+  leading?: ReactNode
   /** Ações à direita da barra (tema, notificações, perfil…). */
   children?: ReactNode
 }
@@ -17,9 +19,10 @@ export interface TopbarProps {
  * Não recebe título de página — o título mora no PageHeader do conteúdo (regra:
  * headline antes do detalhe; a topbar não repete o h1).
  */
-export function Topbar({ onSearch, searchPlaceholder = 'Buscar…', children }: TopbarProps) {
+export function Topbar({ onSearch, searchPlaceholder = 'Buscar…', leading, children }: TopbarProps) {
   return (
     <header className="nf-topbar">
+      {leading}
       {onSearch ? (
         <button type="button" className="nf-topbar__search" onClick={onSearch} aria-label={searchPlaceholder}>
           <Search size={15} aria-hidden="true" />
