@@ -1,0 +1,15 @@
+/* Base global aplicada a todo produto que consome o design system.
+ *
+ * Scrollbars invisiveis (decisao validada com o time em 12/2026, primeiro uso no
+ * NeoFlip Hub): o trilho visual da barra de rolagem nao aparece — nem na janela
+ * nem em containers internos (nav da sidebar, tabelas, logs, dialogs). A rolagem
+ * continua funcionando por rodinha do mouse, teclado, gesto de touchpad e arrasto.
+ *
+ * Beneficios: o conteudo usa a largura toda da tela (sem a faixa que o trilho
+ * nativo reservava) e acaba o "pulo" lateral quando uma tela passa a ter rolagem.
+ * O custo consciente: a posicao de rolagem nao tem afordancia visual permanente —
+ * o conteudo continua sinalizando a continuacao (tabelas com paginacao, paineis
+ * com sombra de corte).
+ */
+*, *::before, *::after { scrollbar-width: none; }
+*::-webkit-scrollbar { width: 0; height: 0; display: none; }

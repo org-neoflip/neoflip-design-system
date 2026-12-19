@@ -13,7 +13,7 @@ const meta: Meta = {
 
 **Use como:** referência de linguagem visual.
 
-**Não use:** vidro (backdrop-filter) em tabela, formulário, KPI ou gráfico — vidro é só para navegação e camadas flutuantes (regra 5).`,
+**Não use:** vidro (backdrop-filter) em tabela, formulário, KPI ou gráfico — vidro é só para navegação e camadas flutuantes (regra 5).\n\n**Scrollbars:** o trilho visual da barra de rolagem é invisível em toda a plataforma (janela e containers internos) — a rolagem continua por rodinha, teclado, gesto e arrasto. O conteúdo usa a largura toda e não há pulo lateral quando uma tela passa a ter rolagem. Decisão validada em produto (12/2026).`,
       },
     },
   }, title: 'Identidade/Linguagem visual' }
@@ -75,6 +75,15 @@ export const VisaoGeral: Story = {
           <span className="nf-glow-accent" style={{ display: 'inline-block', width: 40, height: 40, borderRadius: 'var(--nf-r-full)', background: 'var(--nf-accent)' }} />
           <span style={{ color: 'var(--nf-text-muted)', fontSize: 'var(--nf-fs-13)' }}>← glow-accent (assinatura em momentos-chave)</span>
         </div>
+      </section>
+
+      <section>
+        <div style={{ font: '600 var(--nf-fs-11) var(--nf-font)', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--nf-text-muted)', marginBottom: 8 }}>Scrollbars invisíveis</div>
+        <p style={{ margin: 0, color: 'var(--nf-text-muted)', fontSize: 'var(--nf-fs-14)', maxWidth: 640 }}>
+          O trilho visual da barra de rolagem não aparece em nenhuma superfície da plataforma — nem nesta documentação.
+          A rolagem continua por rodinha, teclado, gesto e arrasto. Sem o trilho, o conteúdo usa a largura toda e
+          não há pulo lateral quando uma tela passa a ter rolagem.
+        </p>
       </section>
 
       <section className="nf-glass" style={{ borderRadius: 'var(--nf-r-lg)', padding: 16 }}>
