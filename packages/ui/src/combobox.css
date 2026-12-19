@@ -7,7 +7,7 @@
   border: 1px solid var(--nf-border); border-radius: var(--nf-r-md);
   background: var(--nf-surface);
 }
-.nf-combo__control:focus-within { outline: none; border-color: var(--nf-text); }
+.nf-combo__control:focus-within { outline: none; border-color: var(--nf-primary); }
 .nf-combo__icon, .nf-combo__chev { flex: none; color: var(--nf-text2); }
 .nf-combo__input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--nf-text); font: 400 var(--nf-fs-13) / 1.4 var(--nf-font); }
 .nf-combo__list {

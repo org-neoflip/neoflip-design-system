@@ -1,5 +1,14 @@
 # Changelog — @org-neoflip/ui
 
+## 4.3.0
+
+### Minor Changes
+
+- - Novo componente `Topbar`: barra superior do shell com busca universal à esquerda (botão que abre a paleta Ctrl+K) e ações à direita. Substitui o título de página que os shells repetiam no topo — o h1 mora só no PageHeader.
+  - Foco de campos de texto volta a ter borda azul (`--nf-primary`), em linha fina de 1px, sem o anel de 3px. Vale para Input, Textarea, busca do DataTable, input de chat, TagInput, OtpInput e Combobox.
+  - Scrollbars voltam a ser visíveis em versão suave: trilho de 8px, polegar arredondado translúcido em tom muted, trilho transparente, escurece no hover.
+  - `PageHeader` não aninha mais `InfoHint` dentro de `InfoHint`: um `help` que já é um elemento `InfoHint` é renderizado como está (corrige o "i dentro de i" ao clicar).
+
 ## 4.2.0
 
 ### Minor Changes

@@ -27,7 +27,7 @@
   background: var(--nf-surface); color: var(--nf-text);
   font: 400 var(--nf-fs-13) / 1.5 var(--nf-font);
 }
-.nf-chat__input:focus-visible { outline: none; border-color: var(--nf-text); }
+.nf-chat__input:focus-visible { outline: none; border-color: var(--nf-primary); }
 .nf-chat__send {
   width: var(--nf-size-control-md); height: var(--nf-size-control-md); flex-shrink: 0;
   display: grid; place-items: center; border: 0; border-radius: var(--nf-r-md);

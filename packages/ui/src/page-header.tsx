@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { isValidElement, type ReactNode } from 'react'
 import { InfoHint, type InfoHintSection } from './info-hint.js'
 
 export interface PageHeaderProps {
@@ -27,7 +27,14 @@ export function PageHeader({ title, eyebrow, subtitle, help, actions, related }:
         {eyebrow ? <div className="nf-page-header__eyebrow">{eyebrow}</div> : null}
         <div className="nf-page-header__row">
           <h1 className="nf-page-header__title">{title}</h1>
-          {help ? (Array.isArray(help) ? <InfoHint title={title} sections={help} /> : <InfoHint>{help}</InfoHint>) : null}
+          {/* Um InfoHint pronto é renderizado como está — nunca aninhar "i" dentro de "i". */}
+          {help
+            ? Array.isArray(help)
+              ? <InfoHint title={title} sections={help} />
+              : isValidElement(help) && help.type === InfoHint
+                ? help
+                : <InfoHint title={title}>{help}</InfoHint>
+            : null}
         </div>
         {subtitle ? <p className="nf-page-header__subtitle">{subtitle}</p> : null}
         {related ? <div className="nf-page-header__related">{related}</div> : null}

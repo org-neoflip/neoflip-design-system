@@ -6,5 +6,5 @@
   background: var(--nf-surface); color: var(--nf-text);
   font: 700 var(--nf-fs-16) / 1 var(--nf-mono); text-align: center;
 }
-.nf-otp__box:focus-visible { outline: none; border-color: var(--nf-text); }
+.nf-otp__box:focus-visible { outline: none; border-color: var(--nf-primary); }
 .nf-otp__box:disabled { opacity: 0.5; }

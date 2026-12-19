@@ -15,7 +15,7 @@
 .nf-input--area { height: auto; min-height: var(--nf-size-control-md); padding: var(--nf-s2) var(--nf-s3); resize: vertical; }
 .nf-input::placeholder { color: var(--nf-muted); }
 .nf-input:hover { border-color: var(--nf-text2); }
-.nf-input:focus-visible { outline: none; border-color: var(--nf-text); }
+.nf-input:focus-visible { outline: none; border-color: var(--nf-primary); }
 .nf-input[data-invalid] { border-color: var(--nf-err); }
 .nf-input[data-disabled],
 .nf-input:disabled { opacity: 0.5; cursor: not-allowed; background: var(--nf-surface2); }

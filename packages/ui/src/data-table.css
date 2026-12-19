@@ -48,7 +48,7 @@
 }
 .nf-table__searchwrap { position: relative; display: inline-flex; align-items: center; }
 .nf-table__searchicon { position: absolute; left: calc(var(--nf-s3) - 2px); color: var(--nf-muted); pointer-events: none; display: inline-flex; }
-.nf-table__search:focus-visible { outline: none; border-color: var(--nf-text); }
+.nf-table__search:focus-visible { outline: none; border-color: var(--nf-primary); }
 .nf-table__chip {
   padding: var(--nf-s2) var(--nf-s4); border: 1px solid var(--nf-border-subtle); border-radius: var(--nf-r-full);
   background: var(--nf-surface); color: var(--nf-text); cursor: pointer;

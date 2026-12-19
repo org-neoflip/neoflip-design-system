@@ -1,0 +1,44 @@
+/* Topbar do design system NeoFlip: busca universal à esquerda, ações à direita. */
+.nf-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nf-s3);
+  height: var(--nf-size-header);
+  padding: 0 var(--nf-s6);
+  background: color-mix(in srgb, var(--nf-surface) 85%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--nf-border);
+}
+.nf-topbar__spacer { flex: 1; }
+.nf-topbar__search {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nf-s2);
+  min-width: 220px;
+  max-width: 380px;
+  height: var(--nf-size-control-md);
+  padding: 0 var(--nf-s3);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-r-md);
+  background: var(--nf-surface2);
+  color: var(--nf-muted);
+  font: 400 var(--nf-fs-12) / 1 var(--nf-font);
+  cursor: pointer;
+  transition: border-color var(--nf-t-fast) var(--nf-ease), color var(--nf-t-fast) var(--nf-ease);
+}
+.nf-topbar__search:hover { border-color: var(--nf-text2); color: var(--nf-text2); }
+.nf-topbar__search:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
+.nf-topbar__search-label { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nf-topbar__kbd {
+  padding: 1px var(--nf-s2);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-r-sm);
+  background: var(--nf-surface);
+  color: var(--nf-muted);
+  font: 600 var(--nf-fs-10) / 1.4 var(--nf-font);
+}
+.nf-topbar__actions { display: flex; align-items: center; gap: var(--nf-s2); margin-left: auto; }

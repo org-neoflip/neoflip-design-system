@@ -1,15 +1,21 @@
 /* Base global aplicada a todo produto que consome o design system.
  *
- * Scrollbars invisiveis (decisao validada com o time em 12/2026, primeiro uso no
- * NeoFlip Hub): o trilho visual da barra de rolagem nao aparece — nem na janela
- * nem em containers internos (nav da sidebar, tabelas, logs, dialogs). A rolagem
- * continua funcionando por rodinha do mouse, teclado, gesto de touchpad e arrasto.
- *
- * Beneficios: o conteudo usa a largura toda da tela (sem a faixa que o trilho
- * nativo reservava) e acaba o "pulo" lateral quando uma tela passa a ter rolagem.
- * O custo consciente: a posicao de rolagem nao tem afordancia visual permanente —
- * o conteudo continua sinalizando a continuacao (tabelas com paginacao, paineis
- * com sombra de corte).
+ * Scrollbars finas e discretas: o trilho visual existe (o usuário vê onde
+ * está na rolagem), mas em versao suave — 8px, polegar arredondado em tom
+ * muted translucido, trilho transparente, sem setas. Em hover o polegar
+ * escurece. A rolagem funciona por rodinha, teclado, touchpad e arrasto.
  */
-*, *::before, *::after { scrollbar-width: none; }
-*::-webkit-scrollbar { width: 0; height: 0; display: none; }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--nf-muted) 60%, transparent) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--nf-muted) 60%, transparent);
+  border-radius: var(--nf-r-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--nf-text2) 55%, transparent);
+  background-clip: padding-box;
+}

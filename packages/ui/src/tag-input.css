@@ -7,7 +7,7 @@
   border: 1px solid var(--nf-border); border-radius: var(--nf-r-md);
   background: var(--nf-surface); cursor: text;
 }
-.nf-taginput__box:focus-within { outline: none; border-color: var(--nf-text); }
+.nf-taginput__box:focus-within { outline: none; border-color: var(--nf-primary); }
 .nf-taginput__tag {
   display: inline-flex; align-items: center; gap: var(--nf-s1);
   padding: var(--nf-s1) var(--nf-s2); border-radius: var(--nf-r-full);
