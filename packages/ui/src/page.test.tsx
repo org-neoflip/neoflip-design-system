@@ -20,7 +20,7 @@ describe('PageHeader', () => {
 
   it('ajuda abre a explicação ao clicar', async () => {
     render(<PageHeader title="Clientes" help="Lista os clientes ativos." />)
-    await userEvent.click(screen.getByRole('button', { name: 'Ajuda' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Ajuda: Clientes' }))
     expect(await screen.findByText('Lista os clientes ativos.')).toBeInTheDocument()
   })
 
