@@ -22,6 +22,7 @@
 }
 .nf-dialog[data-size='sm'] { width: min(calc(var(--nf-s12) * 7), calc(100vw - var(--nf-s8))); }
 .nf-dialog[data-size='lg'] { width: min(calc(var(--nf-s12) * 12), calc(100vw - var(--nf-s8))); }
+.nf-dialog[data-size='xl'] { width: min(calc(var(--nf-s12) * 20), calc(100vw - var(--nf-s8))); }
 .nf-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--nf-s3); }
 .nf-dialog__title { margin: 0; font: 700 var(--nf-fs-16) / 1.3 var(--nf-font-display); }
 .nf-dialog__desc { margin: 0; font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); color: var(--nf-text2); }

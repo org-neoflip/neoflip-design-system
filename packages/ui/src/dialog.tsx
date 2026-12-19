@@ -14,7 +14,7 @@ export interface DialogProps {
   /** Rodapé com as ações; a primária fica por último. */
   footer?: ReactNode
   /** Largura: sm 400, md 560 (padrão) ou lg 720. */
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'xl'
   /** `form`: cabeçalho em faixa azul-marinho chapada com título branco — o padrão dos CRUDs. */
   variant?: 'default' | 'form'
   closeLabel?: string
