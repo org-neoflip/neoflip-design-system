@@ -77,7 +77,7 @@ export const DialogoDeGestao: S = {
         <Button variant="primary" onClick={() => setOpen(true)}>Gestão financeira…</Button>
         <Dialog open={open} onOpenChange={setOpen} title="Gestão financeira — Empresa Alpha" size="xl">
           <p style={{ margin: 0, color: 'var(--nf-text2)', fontSize: 'var(--nf-fs-13)' }}>
-            O tamanho <code>xl</code> (~960px) é o formato dos modais de gestão: tabela de linhas financeiras em cima,
+            O tamanho <code>xl</code> (largura ampliada, vinte passos de <code>--nf-s12</code>) é o formato dos modais de gestão: tabela de linhas financeiras em cima,
             formulário de nova linha em grade embaixo — tudo visível sem rolagem interna.
           </p>
           <div className="nf-form-grid" style={{ marginTop: 'var(--nf-s3)' }}>
