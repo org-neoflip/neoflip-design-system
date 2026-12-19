@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 4.3.2
+
+### Patch Changes
+
+- Topbar e scrollbar suave adequados ao lint de tokens (sem px soltos): medidas derivadas de tokens --nf-\*.
+
 ## 4.3.1
 
 ### Patch Changes
