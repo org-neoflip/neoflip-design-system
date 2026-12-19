@@ -31,7 +31,7 @@
   border-radius: var(--nf-r-lg);
   box-shadow: var(--nf-shadow-lg);
 }
-.nf-org__heading { padding: var(--nf-s1) var(--nf-s3) var(--nf-s2); font: 700 var(--nf-fs-11) / 1 var(--nf-font); color: var(--nf-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.nf-org__heading { padding: var(--nf-s1) var(--nf-s3) var(--nf-s2); font: 700 var(--nf-fs-11) / 1 var(--nf-font); color: var(--nf-muted); text-transform: uppercase; letter-spacing: 0.08em; }
 .nf-org__row {
   display: flex;
   align-items: center;
@@ -44,7 +44,7 @@
 .nf-org__row:hover, .nf-org__row:focus-visible { background: var(--nf-surface2); outline: none; }
 .nf-org__row:focus-visible { box-shadow: inset 0 0 0 2px var(--nf-focus); }
 .nf-org__row-name { flex: 1; min-width: 0; }
-.nf-org__env { color: var(--nf-text-muted); font-size: var(--nf-fs-11); }
+.nf-org__env { color: var(--nf-muted); font-size: var(--nf-fs-11); }
 .nf-org__check { color: var(--nf-primary-text); flex: none; }
 .nf-org__make-default {
   display: grid;
@@ -54,7 +54,7 @@
   border: 0;
   border-radius: var(--nf-r-md);
   background: transparent;
-  color: var(--nf-text-muted);
+  color: var(--nf-muted);
   cursor: pointer;
 }
 .nf-org__make-default:hover { color: var(--nf-warn); }

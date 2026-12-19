@@ -5,7 +5,7 @@
   font: 600 var(--nf-fs-11) / 1 var(--nf-font);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--nf-text-muted);
+  color: var(--nf-muted);
 }
 .nf-shortcuts__list { display: flex; flex-direction: column; gap: var(--nf-s1); margin: 0; padding: 0; list-style: none; }
 .nf-shortcuts__item {
@@ -25,7 +25,7 @@
   border-radius: var(--nf-r-md);
   background: var(--nf-surface-2, var(--nf-surface));
   font: 500 var(--nf-fs-11) / 1.5 var(--nf-font);
-  color: var(--nf-text-muted);
+  color: var(--nf-muted);
   white-space: nowrap;
 }
-.nf-shortcuts__empty { margin: 0; font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); color: var(--nf-text-muted); }
+.nf-shortcuts__empty { margin: 0; font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); color: var(--nf-muted); }

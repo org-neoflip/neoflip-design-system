@@ -50,7 +50,7 @@
   background: none;
   cursor: pointer;
   padding: var(--nf-s2);
-  color: var(--nf-text-muted);
+  color: var(--nf-muted);
   font: 600 var(--nf-fs-12) / 1 var(--nf-font);
 }
 .nf-welcome__skip:hover { color: var(--nf-text); }
