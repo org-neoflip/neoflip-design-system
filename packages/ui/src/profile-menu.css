@@ -32,8 +32,8 @@
   font: 700 var(--nf-fs-11) / 1 var(--nf-font);
 }
 .nf-profile__who { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.nf-profile__name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nf-profile__sub { font-size: var(--nf-fs-11); opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-profile__name { font-size: var(--nf-fs-11); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-profile__sub { font-size: var(--nf-fs-10); opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .nf-profile__popup {
   min-width: calc(var(--nf-s12) * 5);
@@ -47,7 +47,7 @@
 }
 .nf-profile__popup:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-profile__head { display: flex; align-items: center; gap: var(--nf-s3); padding: var(--nf-s2) var(--nf-s2) var(--nf-s3); }
-.nf-profile__head .nf-profile__name { font-size: var(--nf-fs-12); font-weight: 700; }
+.nf-profile__head .nf-profile__name { font-size: var(--nf-fs-11); font-weight: 700; }
 .nf-profile__head .nf-profile__sub { font-size: var(--nf-fs-10); }
 .nf-profile__head .nf-profile__sub { color: var(--nf-text2); opacity: 1; }
 .nf-profile__row {
