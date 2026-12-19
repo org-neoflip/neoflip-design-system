@@ -47,6 +47,8 @@
 }
 .nf-profile__popup:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-profile__head { display: flex; align-items: center; gap: var(--nf-s3); padding: var(--nf-s2) var(--nf-s2) var(--nf-s3); }
+.nf-profile__head .nf-profile__name { font-size: var(--nf-fs-12); font-weight: 700; }
+.nf-profile__head .nf-profile__sub { font-size: var(--nf-fs-10); }
 .nf-profile__head .nf-profile__sub { color: var(--nf-text2); opacity: 1; }
 .nf-profile__row {
   display: flex;

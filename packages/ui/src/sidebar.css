@@ -125,6 +125,7 @@
 .nf-sidebar__sublink[aria-current='page']::before { content: none; } /* o trilho accent ja marca o ativo — sem a barra de 3 px duplicada */
 .nf-sidebar[data-collapsed] .nf-sidebar__link[data-has-active] { background: var(--nf-sidebar-active); color: var(--nf-sidebar-active-text); }
 
+.nf-sidebar__navfooter { padding-bottom: var(--nf-s2); }
 .nf-sidebar__footer { padding-top: var(--nf-s2); border-top: 1px solid var(--nf-sidebar-active); }
 
 /* Gaveta no mobile (abaixo de 768 px, regra 10 da norma): fora do fluxo, entra da esquerda com véu. */

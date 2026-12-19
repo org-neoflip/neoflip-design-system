@@ -55,6 +55,8 @@ export interface SidebarProps {
   brand?: ReactNode
   /** Rodapé fixo, normalmente o ProfileMenu (passe `collapsed` a ele). */
   footer?: ReactNode
+  /** Conteúdo preso ao fim da área de navegação, ACIMA da linha divisória do rodapé (ex.: 'Ajuda e tour'). */
+  navFooter?: ReactNode
   labels?: SidebarLabels
   /**
    * Gaveta no mobile (abaixo de 768 px): controlada pelo produto, aberta pelo `SidebarMenuButton`.
@@ -128,6 +130,7 @@ export function Sidebar({
   onCollapsedChange,
   brand,
   footer,
+  navFooter,
   labels = DEFAULT_SIDEBAR_LABELS,
   mobileOpen = false,
   onMobileOpenChange,
@@ -236,6 +239,7 @@ export function Sidebar({
           </ul>
         ))}
       </nav>
+        {navFooter && <div className="nf-sidebar__navfooter">{navFooter}</div>}
         {footer && <div className="nf-sidebar__footer">{footer}</div>}
       </aside>
     </>
