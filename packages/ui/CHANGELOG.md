@@ -1,5 +1,24 @@
 # Changelog — @org-neoflip/ui
 
+## 4.0.0
+
+### Minor Changes
+
+- a4d683c: Badge no padrão do wireframe NeoFlip ONE: preenchimento suave sem borda (padding 3/10, altura pelo conteúdo — sem a altura mínima forçada de 24px) e texto puro por padrão. **Mudança de comportamento:** os status ok/warn/err/info não trazem mais ícone automático — o texto sempre presente já garante que o status não depende só da cor; ícone segue disponível pela prop `icon` em qualquer status.
+
+### Patch Changes
+
+- a64ce6a: Dialog ganha tamanho `xl` (~960px) para modais de gestão com tabela + formulário (ex.: gestão financeira do cliente no ONE) — o `lg` (576px) forçava rolagem interna nesse padrão.
+- 47135d7: Select mede pelo conteúdo por padrão (fit-content, min 140px) — em toolbars de filtro ele parava de estourar 100% e empilhar os controles. Dentro de `FormField` continua preenchendo o campo (regra de formulário).
+- a4d683c: Select com texto em semibold 12px (600/12, era 400/13) — anatomia dos filtros do wireframe NeoFlip ONE, onde o valor do controle tem o mesmo peso dos demais textos de toolbar. Tamanho `sm` acompanha em 11px.
+- 699fffe: Sidebar na escala tipográfica do wireframe ONE: item principal 12px (era 13), subitem 11px (era 12), busca do menu 11px (era 12); removido o min-height de 40px/32px que esticava os itens — densidade do menu agora é a do wireframe (~30px por item, padding 8/12). Submenu na anatomia do wireframe: trilho vertical contínuo (border-left em cada subitem, accent no ativo, substituindo a barra de 3px), mais respiro vertical (8px) e indentação de 12+24px.
+
+  Sidebar ganha a prop `navFooter` (conteúdo preso ao fim da navegação, acima da linha divisória do rodapé — casa o 'Ajuda e tour' com a anatomia de referência); fonte do HelpCenter acompanha a escala do menu (12px); tipografia do ProfileMenu na escala miúda do menu (nome 11px, subtítulo 10px) conforme referência.
+
+- 429f471: TablePanel ganha `actions` no cabeçalho (linha do título, à direita) para filtros de escopo e utilitários do painel — padrão visto no wireframe NeoFlip ONE (toggle + ação em lote). Ações de linha e exportação seguem na toolbar da tabela.
+- Updated dependencies [7ba8c6d]
+  - @org-neoflip/tokens@0.8.0
+
 ## 3.1.3
 
 ### Patch Changes
