@@ -44,16 +44,27 @@
 }
 .nf-dialog__close:hover { background: var(--nf-surface2); color: var(--nf-text); }
 .nf-dialog__close:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 1px; }
-/* Variante de formulário (CRUD): cabeçalho em faixa chapada azul-marinho de ponta a ponta,
-   título branco, corpo e rodapé com respiro próprio. */
-.nf-dialog[data-variant='form'] { padding: 0; gap: 0; overflow: hidden; }
-.nf-dialog[data-variant='form'] .nf-dialog__head {
-  padding: var(--nf-s4) var(--nf-s6);
-  background: var(--nf-hero-bg);
+/* Painel de formulário (CRUD) — variante `form`: cabeçalho claro com título e
+   descrição agrupados, filete de marca no topo, corpo com rolagem própria e rodapé tingido fixo. */
+.nf-dialog[data-variant='form']{ padding: 0; gap: 0; overflow: hidden; }
+.nf-dialog[data-variant='form']::before{ content: ''; flex: none; height: var(--nf-s1); background: var(--nf-gradient-action); }
+.nf-dialog[data-variant='form'] .nf-dialog__head{
+  flex: none;
+  padding: var(--nf-s5) var(--nf-s6) var(--nf-s4);
+  border-bottom: 1px solid var(--nf-border-subtle);
 }
-.nf-dialog[data-variant='form'] .nf-dialog__title { color: var(--nf-on-dark); font-size: var(--nf-fs-14); }
-.nf-dialog[data-variant='form'] .nf-dialog__close { color: var(--nf-on-dark-muted); margin-top: 0; }
-.nf-dialog[data-variant='form'] .nf-dialog__close:hover { color: var(--nf-on-dark); background: var(--nf-on-dark-surface); }
-.nf-dialog[data-variant='form'] .nf-dialog__desc { padding: var(--nf-s2) var(--nf-s6) 0; }
-.nf-dialog[data-variant='form'] .nf-dialog__body { padding: var(--nf-s5) var(--nf-s6); overflow-y: auto; }
-.nf-dialog[data-variant='form'] .nf-dialog__foot { padding: var(--nf-s3) var(--nf-s6) var(--nf-s4); border-top: 1px solid var(--nf-border-subtle); }
+.nf-dialog__titles { display: flex; flex-direction: column; gap: var(--nf-s1); min-width: 0; }
+.nf-dialog[data-variant='form'] .nf-dialog__title{ font-size: var(--nf-fs-16); font-weight: 600; }
+.nf-dialog[data-variant='form'] .nf-dialog__close{ margin: 0; }
+.nf-dialog[data-variant='form'] .nf-dialog__body{ flex: 1 1 auto; min-height: 0; padding: var(--nf-s5) var(--nf-s6); overflow-y: auto; }
+.nf-dialog[data-variant='form'] .nf-dialog__foot{
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--nf-s3) var(--nf-s6);
+  border-top: 1px solid var(--nf-border-subtle);
+  background: var(--nf-surface2);
+}
+.nf-dialog__foot-start { display: flex; align-items: center; gap: var(--nf-s3); min-width: 0; }
+.nf-dialog__foot-actions { display: flex; gap: var(--nf-s2); margin-left: auto; }
+.nf-dialog__required-note { font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); color: var(--nf-text2); }

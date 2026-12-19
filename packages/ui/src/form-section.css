@@ -1,0 +1,18 @@
+/* FormSection do design system NeoFlip. */
+.nf-formsection { display: flex; flex-direction: column; gap: var(--nf-s3); }
+.nf-formsection + .nf-formsection { margin-top: var(--nf-s6); }
+.nf-formsection__title {
+  display: flex;
+  align-items: center;
+  gap: var(--nf-s3);
+  margin: 0;
+  font: 700 var(--nf-fs-11) / 1.3 var(--nf-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nf-primary);
+}
+.nf-formsection__title::after { content: ''; flex: 1; border-top: 1px solid var(--nf-border-subtle); }
+.nf-formsection__desc { margin: calc(var(--nf-s1) * -1) 0 0; font: 400 var(--nf-fs-12) / 1.5 var(--nf-font); color: var(--nf-text2); }
+.nf-formsection__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--nf-s4); }
+.nf-formsection__grid[data-columns='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 35em) { .nf-formsection__grid[data-columns='2'] { grid-template-columns: minmax(0, 1fr); } }

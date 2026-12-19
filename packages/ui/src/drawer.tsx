@@ -11,18 +11,25 @@ export interface DrawerProps {
   description?: ReactNode
   children?: ReactNode
   footer?: ReactNode
-  /** Largura: md 440 (padrão) ou lg 620. */
-  size?: 'md' | 'lg'
+  /** Slot à esquerda do rodapé (ação destrutiva, texto auxiliar). */
+  footerStart?: ReactNode
+  /** Mostra a legenda "* campos obrigatórios" à esquerda do rodapé. */
+  requiredNote?: boolean
+  /** Largura: sm 400, md 480 (padrão) ou lg 720. */
+  size?: 'sm' | 'md' | 'lg'
   closeLabel?: string
   trigger?: ReactNode
 }
 
 /**
- * Folha lateral: detalhe de um item sem sair da lista (usuário, risco, ativo).
- * Mesma acessibilidade do Dialog (foco preso, Esc fecha). Use para leitura e ações rápidas;
- * formulários longos ou decisões destrutivas continuam no Dialog/página própria.
+ * Folha lateral: detalhe ou cadastro sem sair da lista (usuário, risco, ativo) — também o formulário
+ * longo de CRUD (3+ campos, agrupados em `FormSection`). Mesma acessibilidade do Dialog (foco preso, Esc fecha).
+ * Decisão destrutiva continua no ConfirmDialog.
  */
-export function Drawer({ title, description, children, footer, size = 'md', closeLabel = 'Fechar', trigger, ...root }: DrawerProps) {
+export function Drawer({
+  title, description, children, footer, footerStart, requiredNote, size = 'md', closeLabel = 'Fechar', trigger, ...root
+}: DrawerProps) {
+  const hasStart = Boolean(footerStart) || Boolean(requiredNote)
   return (
     <BaseDialog.Root {...root}>
       {trigger ? <BaseDialog.Trigger render={trigger as React.ReactElement} /> : null}
@@ -30,14 +37,26 @@ export function Drawer({ title, description, children, footer, size = 'md', clos
         <BaseDialog.Backdrop className="nf-drawer__backdrop" />
         <BaseDialog.Popup className="nf-drawer" data-size={size}>
           <div className="nf-drawer__head">
-            <BaseDialog.Title className="nf-drawer__title">{title}</BaseDialog.Title>
+            <div className="nf-drawer__titles">
+              <BaseDialog.Title className="nf-drawer__title">{title}</BaseDialog.Title>
+              {description ? <BaseDialog.Description className="nf-drawer__desc">{description}</BaseDialog.Description> : null}
+            </div>
             <BaseDialog.Close className="nf-drawer__close" aria-label={closeLabel}>
               <X size={18} aria-hidden="true" />
             </BaseDialog.Close>
           </div>
-          {description ? <BaseDialog.Description className="nf-drawer__desc">{description}</BaseDialog.Description> : null}
           {children ? <div className="nf-drawer__body">{children}</div> : null}
-          {footer ? <div className="nf-drawer__foot">{footer}</div> : null}
+          {footer || hasStart ? (
+            <div className="nf-drawer__foot">
+              {hasStart ? (
+                <div className="nf-drawer__foot-start">
+                  {footerStart}
+                  {requiredNote ? <span className="nf-drawer__required-note">* campos obrigatórios</span> : null}
+                </div>
+              ) : null}
+              {footer ? <div className="nf-drawer__foot-actions">{footer}</div> : null}
+            </div>
+          ) : null}
         </BaseDialog.Popup>
       </BaseDialog.Portal>
     </BaseDialog.Root>

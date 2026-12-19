@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Button, Combobox, DateRangePicker, Dialog, FormField, Input, Select, TagInput, type DateRange } from '@org-neoflip/ui'
+import { Button, Combobox, DateRangePicker, Dialog, FormField, FormSection, Input, Select, TagInput, type DateRange } from '@org-neoflip/ui'
 
 const meta = {
   tags: ['autodocs'],
@@ -48,6 +48,8 @@ export const DialogoDeFormulario: S = {
           title="Cadastrar empresa"
           variant="form"
           size="lg"
+          description="Preencha os dados da empresa."
+          requiredNote
           footer={
             <>
               <Button variant="ghost" onClick={() => setOpen(false)}>Cancelar</Button>
@@ -55,13 +57,17 @@ export const DialogoDeFormulario: S = {
             </>
           }
         >
-          <div className="nf-form-grid">
+          <FormSection title="Identificação" columns={2}>
             <FormField label="Nome" required><Input placeholder="Ex.: Unidade Sul" /></FormField>
             <FormField label="Código" required hint="Usado em relatórios e rateio"><Input placeholder="ex.: sul" /></FormField>
+          </FormSection>
+          <FormSection title="Responsabilidade" columns={2}>
             <FormField label="Responsável"><Input placeholder="Nome do gestor" /></FormField>
             <FormField label="Centro de custo"><Select options={[{ value: 'cc1', label: 'CC-100 · Operações' }, { value: 'cc2', label: 'CC-200 · TI' }]} /></FormField>
-            <FormField label="Observações" className="nf-form-grid__full"><Input placeholder="Contexto da empresa para o rateio" /></FormField>
-          </div>
+          </FormSection>
+          <FormSection title="Complemento">
+            <FormField label="Observações"><Input placeholder="Contexto da empresa para o rateio" /></FormField>
+          </FormSection>
         </Dialog>
       </div>
     )

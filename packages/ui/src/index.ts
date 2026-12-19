@@ -9,6 +9,8 @@ export { DEFAULT_PROFILE_LABELS, ProfileMenu, initialsOf } from './profile-menu.
 export type { ProfileMenuAction, ProfileMenuLabels, ProfileMenuProps } from './profile-menu.js'
 export { DEFAULT_SIDEBAR_LABELS, Sidebar, SidebarMenuButton } from './sidebar.js'
 export type { SidebarGroup, SidebarItem, SidebarLabels, SidebarProps, SidebarSubItem } from './sidebar.js'
+export { FormSection } from './form-section.js'
+export type { FormSectionProps } from './form-section.js'
 export { FormField } from './form-field.js'
 export type { FormFieldProps } from './form-field.js'
 export { Input, Textarea } from './input.js'

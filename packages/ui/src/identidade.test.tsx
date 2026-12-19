@@ -72,11 +72,13 @@ describe('InfoHint estruturado (ajuste 5)', () => {
 })
 
 describe('formularios CRUD (ajuste 6)', () => {
-  it('dialog variante form: faixa azul-marinho com titulo claro', () => {
+  it('dialog variante form: painel limpo com filete de marca, cabeçalho claro e rodapé tingido', () => {
     const c = css('dialog.css')
     expect(c).toContain("[data-variant='form']")
-    expect(bloco(c, ".nf-dialog[data-variant='form'] .nf-dialog__head")).toContain('var(--nf-hero-bg)')
-    expect(bloco(c, ".nf-dialog[data-variant='form'] .nf-dialog__title")).toContain('var(--nf-on-dark)')
+    expect(c).toContain('var(--nf-gradient-action)')
+    expect(bloco(c, ".nf-dialog[data-variant='form'] .nf-dialog__head")).toContain('border-bottom')
+    expect(bloco(c, ".nf-dialog[data-variant='form'] .nf-dialog__foot")).toContain('var(--nf-surface2)')
+    expect(c).not.toContain('var(--nf-hero-bg)')
   })
   it('grade de formulario em 2 colunas com variante full', () => {
     const c = bloco(css('utilities.css'), '.nf-form-grid')
