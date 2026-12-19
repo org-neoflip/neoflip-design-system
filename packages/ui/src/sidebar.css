@@ -110,6 +110,7 @@
 .nf-sidebar__arrow:hover { background: var(--nf-sidebar-hover); color: var(--nf-sidebar-active-text); opacity: 1; }
 .nf-sidebar__arrow:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-sidebar__branch[data-has-active] { color: var(--nf-sidebar-active-text); font-weight: 600; }
+.nf-sidebar__sub[hidden] { display: none; }
 .nf-sidebar__sub { margin: var(--nf-s1) 0 0; padding: 0; list-style: none; display: grid; gap: 2px; /* nf-lint-ignore: respiro de 2 px do wireframe entre subitens na mesma trilha */ }
 .nf-sidebar__sublink {
   margin-left: var(--nf-s3);
