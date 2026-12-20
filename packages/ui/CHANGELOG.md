@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 4.5.0
+
+### Minor Changes
+
+- 456ce1d: Adiciona `SsoLogin`: acesso via SSO corporativo por slug de organização nas telas de login — botão ghost com ícone de chave que expande o formulário de slug (padrão já usado em FlipMine, FlipOps e FlipGuard).
+
 ## 4.4.0
 
 ### Minor Changes
