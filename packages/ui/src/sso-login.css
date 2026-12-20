@@ -1,0 +1,5 @@
+/* SSO corporativo do login (SsoLogin) — botão ghost que expande o formulário de slug. */
+.nf-sso__toggle { width: 100%; }
+.nf-sso { display: flex; flex-direction: column; gap: var(--nf-s4); }
+.nf-sso__error { display: inline-flex; align-items: center; gap: var(--nf-s2); }
+.nf-sso__actions { display: flex; gap: var(--nf-s2); }

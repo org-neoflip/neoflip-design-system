@@ -32,6 +32,7 @@
 @import './shortcuts.css';
 @import './login-screen.css';
 @import './login-footer.css';
+@import './sso-login.css';
 @import './welcome-dialog.css';
 @import './hero-banner.css';
 @import './org-switcher.css';
