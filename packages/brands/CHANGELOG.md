@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/brands
 
+## 0.3.3
+
+### Patch Changes
+
+- Adiciona `neoflip-one-lockup-on-dark.svg` (lockup do kit oficial com texto claro para fundo escuro) e corrige o gradiente de assinatura do NeoFlip ONE para a paleta do kit oficial (`#0EA5E9 → #1D4ED8`).
+
 ## 0.3.2
 
 ### Patch Changes

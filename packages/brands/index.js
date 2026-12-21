@@ -25,7 +25,7 @@ export const productGradients = {
   flipmine: 'linear-gradient(135deg,#0891B2,#22D3EE)',
   'neoflip-hub': 'linear-gradient(135deg,#1E6BFF,#7C3AED)',
   'neoflip-framework': 'linear-gradient(135deg,#0B1230,#1E6BFF)',
-  'neoflip-one': 'linear-gradient(135deg,#FF5500,#01A0E7)',
+  'neoflip-one': 'linear-gradient(135deg,#0EA5E9,#1D4ED8)',
 }
 
 export const neoflip = {
