@@ -1,0 +1,24 @@
+/* ErrorMessage do design system NeoFlip (normas/api-erros.md, ER8). */
+.nf-error-message { display: flex; flex-direction: column; align-items: center; gap: var(--nf-s2); padding: var(--nf-s8) var(--nf-s6); text-align: center; border: 1px solid var(--nf-border-subtle); border-radius: var(--nf-r-lg); background: var(--nf-surface); }
+.nf-error-message:focus { outline: none; }
+.nf-error-message:focus-visible { outline: 2px solid var(--nf-focus); outline-offset: 2px; }
+.nf-error-message__icon { display: grid; place-items: center; width: var(--nf-s12); height: var(--nf-s12); border-radius: var(--nf-r-full); background: var(--nf-err-bg); color: var(--nf-err); }
+.nf-error-message[data-variante='rate_limited'] .nf-error-message__icon,
+.nf-error-message[data-variante='timeout'] .nf-error-message__icon,
+.nf-error-message[data-variante='offline'] .nf-error-message__icon { background: var(--nf-warn-bg); color: var(--nf-warn); }
+.nf-error-message__title { margin: 0; color: var(--nf-text); font: 700 var(--nf-fs-16) / 1.3 var(--nf-font-display); }
+.nf-error-message__desc { max-width: calc(var(--nf-s12) * 9); margin: 0; color: var(--nf-text2); font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); }
+.nf-error-message__action { margin: 0; color: var(--nf-text); font: 600 var(--nf-fs-13) / 1.5 var(--nf-font); }
+.nf-error-message__fields { display: flex; flex-wrap: wrap; gap: var(--nf-s1) var(--nf-s3); justify-content: center; margin: 0; padding: 0; list-style: none; color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
+.nf-error-message__fields code { color: var(--nf-text); font-family: var(--nf-font-mono); }
+.nf-error-message__footer { display: flex; flex-direction: column; align-items: center; gap: var(--nf-s3); margin-top: var(--nf-s2); }
+.nf-error-message__ref { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--nf-s1); margin: 0; color: var(--nf-muted); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
+.nf-error-message__ref-code { padding: 0 var(--nf-s1); border-radius: var(--nf-r-sm); background: var(--nf-surface2); color: var(--nf-text); font-family: var(--nf-font-mono); font-size: var(--nf-fs-12); user-select: all; }
+.nf-error-message__ref-copy { display: inline-flex; align-items: center; gap: var(--nf-s1); padding: var(--nf-s1) var(--nf-s2); border: 1px solid var(--nf-border-subtle); border-radius: var(--nf-r-sm); background: transparent; color: var(--nf-primary-text); font: 600 var(--nf-fs-12) / 1.2 var(--nf-font); cursor: pointer; }
+.nf-error-message__ref-copy:hover { background: var(--nf-surface2); }
+.nf-error-message__ref-copy:focus-visible { outline: 2px solid var(--nf-focus); outline-offset: 2px; }
+
+/* ErrorPage: erro em página inteira, centralizado na área de conteúdo. */
+.nf-error-page { display: grid; place-items: center; min-height: 100%; padding: var(--nf-s8) var(--nf-s4); }
+.nf-error-page__box { width: 100%; max-width: calc(var(--nf-s12) * 10); }
+.nf-error-page__extra { display: flex; justify-content: center; margin-top: var(--nf-s4); }
