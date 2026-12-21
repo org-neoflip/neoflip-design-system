@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Button, Card, FormField, ForbiddenState, ImpersonationBanner, Input, InviteDoneState, OtpInput, PasswordStrength, RecoverySentState, SessionExpiredScreen } from '@org-neoflip/ui'
+import { Button, Card, FormField, ForbiddenState, ImpersonationBanner, Input, InviteDoneState, OtpInput, PasswordStrength, RecoverySentState, SessionExpiredScreen, TextLink } from '@org-neoflip/ui'
 
 /**
  * Padrões do ciclo de identidade (regras 28, 33 e 34).
@@ -73,6 +73,33 @@ export const RecuperacaoEnviada: Story = {
 
 export const ConvitePronto: Story = {
   render: () => <InviteDoneState orgName="NeoFlip" onEnter={() => alert('entrar')} />,
+}
+
+function FormularioLogin() {
+  return (
+    <Card title="Acesse sua conta" style={{ maxWidth: 420 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--nf-s4)' }}>
+        <FormField label="E-mail" required>
+          <Input type="email" autoComplete="username" />
+        </FormField>
+        <FormField label="Senha" required>
+          <Input type="password" autoComplete="current-password" />
+        </FormField>
+        <TextLink href="/recuperar-senha" align="end">Esqueci minha senha</TextLink>
+        <Button variant="primary" size="lg">Entrar</Button>
+      </div>
+    </Card>
+  )
+}
+
+export const LinksDeAuth: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--nf-s6)', justifyItems: 'start' }}>
+      <FormularioLogin />
+      <TextLink href="/" align="center">Voltar ao login</TextLink>
+      <TextLink href="/cadastro">Não tem conta? Cadastre-se</TextLink>
+    </div>
+  ),
 }
 
 function Representacao() {

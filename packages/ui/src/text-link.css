@@ -1,0 +1,15 @@
+/* TextLink do design system NeoFlip — link de texto para ações utilitárias (auth, navegação secundária). */
+.nf-textlink {
+  color: var(--nf-primary-text);
+  font: 500 var(--nf-fs-13) / 1.4 var(--nf-font);
+  text-decoration: none;
+  border-radius: var(--nf-r-sm);
+  transition: color var(--nf-t-fast) var(--nf-ease);
+}
+.nf-textlink:hover { color: var(--nf-primary-hover); text-decoration: underline; text-underline-offset: 3px; }
+.nf-textlink:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+/* Em formulário em coluna (flex), o link se alinha sem wrapper extra. */
+.nf-textlink--start { align-self: flex-start; }
+.nf-textlink--center { align-self: center; }
+.nf-textlink--end { align-self: flex-end; }
+@media (prefers-reduced-motion: reduce) { .nf-textlink { transition: none; } }
