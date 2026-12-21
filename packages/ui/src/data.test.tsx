@@ -35,7 +35,8 @@ describe('DataTable — texto longo trunca, nunca quebra (regra 39)', () => {
       ]} />)
     const table = screen.getByRole('table', { name: 'Jobs' })
     expect(table).toHaveAttribute('data-layout', 'fixed')
-    expect(screen.getByRole('columnheader', { name: 'Job' })).toHaveStyle('width: 12rem')
+    // jsdom serializa rem em px na CSSOM — o px aqui é a forma normalizada do 12rem de entrada, não estilo de UI // nf-lint-ignore
+    expect(screen.getByRole('columnheader', { name: 'Job' })).toHaveStyle('width: 192px') // nf-lint-ignore
     expect(screen.getByRole('columnheader', { name: 'Descrição' })).not.toHaveAttribute('style')
     expect(await axe(document.body)).toHaveNoViolations()
   })
