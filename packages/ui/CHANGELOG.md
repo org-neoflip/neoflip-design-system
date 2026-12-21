@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 4.7.0
+
+### Minor Changes
+
+- edbdb5e: ErrorMessage, ErrorPage e mapApiError: erro de API com o texto do catálogo de mensagens (RFC 9457), botão "Tentar novamente" quando transitório e código de referência copiável para o suporte (regra 50 da norma). Sem breaking changes — ErrorState continua igual.
+
 ## 4.6.1
 
 ### Patch Changes
