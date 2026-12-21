@@ -8,8 +8,9 @@
 }
 .nf-textlink:hover { color: var(--nf-primary-hover); text-decoration: underline; text-underline-offset: 3px; }
 .nf-textlink:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
-/* Em formulário em coluna (flex), o link se alinha sem wrapper extra. */
-.nf-textlink--start { align-self: flex-start; }
-.nf-textlink--center { align-self: center; }
-.nf-textlink--end { align-self: flex-end; }
+/* Alinhamento horizontal em formulários: align-self cobre flex em coluna,
+   justify-self cobre grid e as margens auto cobrem flex em linha. */
+.nf-textlink--start { align-self: flex-start; justify-self: start; margin-inline-end: auto; }
+.nf-textlink--center { align-self: center; justify-self: center; margin-inline: auto; }
+.nf-textlink--end { align-self: flex-end; justify-self: end; margin-inline-start: auto; }
 @media (prefers-reduced-motion: reduce) { .nf-textlink { transition: none; } }
