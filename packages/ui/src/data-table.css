@@ -81,6 +81,13 @@
 }
 .nf-table__trunc:focus-visible { outline: 2px solid var(--nf-focus); outline-offset: 2px; border-radius: var(--nf-r-sm); }
 
+/* Layout fixo (alguma coluna declarou `width`): as colunas com largura ficam reservadas e as
+   demais dividem o espaço restante. O truncamento passa a acontecer na borda real da célula —
+   a coluna de texto longo usa o espaço disponível em vez do teto fixo de 36ch (regra 39). */
+.nf-table[data-layout='fixed'] { table-layout: fixed; }
+.nf-table[data-layout='fixed'] .nf-table__trunc,
+.nf-table[data-layout='fixed'] .nf-table__sub { max-width: 100%; }
+
 /* Célula de duas linhas (regra 40): principal trunca, complemento miúdo e apagado. */
 .nf-table__twoline { display: block; }
 .nf-table__sub { display: block; margin-top: var(--nf-s1); color: var(--nf-text2); font: 400 var(--nf-fs-11) / 1.4 var(--nf-font); max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

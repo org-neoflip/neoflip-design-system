@@ -26,6 +26,24 @@ describe('DataTable — texto longo trunca, nunca quebra (regra 39)', () => {
     expect(screen.getByText(/payment-instrument/)).toBeInTheDocument()
     expect(await axe(document.body)).toHaveNoViolations()
   })
+
+  it('coluna com width ativa layout fixo e aplica a largura no cabeçalho', async () => {
+    render(<DataTable caption="Jobs" rows={[{ id: 1, nome: 'ai-sync', desc: 'Sincroniza as fontes' }]} rowKey={(r) => r.id}
+      columns={[
+        { key: 'nome', header: 'Job', width: '160px' },
+        { key: 'desc', header: 'Descrição' },
+      ]} />)
+    const table = screen.getByRole('table', { name: 'Jobs' })
+    expect(table).toHaveAttribute('data-layout', 'fixed')
+    expect(screen.getByRole('columnheader', { name: 'Job' })).toHaveStyle('width: 160px')
+    expect(screen.getByRole('columnheader', { name: 'Descrição' })).not.toHaveAttribute('style')
+    expect(await axe(document.body)).toHaveNoViolations()
+  })
+
+  it('sem width em nenhuma coluna a tabela fica em layout automático', () => {
+    render(<DataTable caption="Clientes" columns={COLS} rows={ROWS} rowKey={(r) => r.id} />)
+    expect(screen.getByRole('table', { name: 'Clientes' })).not.toHaveAttribute('data-layout')
+  })
 })
 
 describe('DataTable', () => {

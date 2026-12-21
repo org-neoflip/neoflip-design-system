@@ -25,6 +25,12 @@ export interface DataTableColumn<Row> {
   /** Texto trunca com reticências e se revela completo no tooltip (mouse ou foco de teclado).
    *  Padrão: true para valores de texto simples; false em colunas de número/data/badge. */
   truncate?: boolean
+  /** Largura fixa da coluna (ex.: '160px', '12rem'). Ao declarar em qualquer coluna, a tabela
+   *  inteira passa a layout fixo: as colunas com largura ficam reservadas e as demais dividem
+   *  o espaço restante — o truncamento com reticências acontece na borda real da célula, usando
+   *  o espaço disponível em vez do teto de 36ch. Padrão para coluna de texto longo principal
+   *  (descrição, resumo): dê largura às colunas estreitas e deixe-a sem, para flexar. */
+  width?: string
 }
 
 export interface DataTableProps<Row> {
@@ -167,7 +173,7 @@ export function DataTable<Row>({
         </div>
       ) : null}
     <div className={['nf-table__scroll', className].filter(Boolean).join(' ')} role="region" aria-label={caption} tabIndex={0}>
-      <table className="nf-table" data-density={density}>
+      <table className="nf-table" data-density={density} data-layout={columns.some((c) => c.width) ? 'fixed' : undefined}>
         <caption className="nf-sr-only">{caption}</caption>
         <thead>
           <tr>
@@ -190,6 +196,7 @@ export function DataTable<Row>({
                   key={c.key}
                   scope="col"
                   data-align={c.align}
+                  style={c.width ? { width: c.width } : undefined}
                   aria-sort={active ? (sort?.direction === 'asc' ? 'ascending' : 'descending') : c.sortKey ? 'none' : undefined}
                 >
                   {c.sortKey && onSortChange ? (

@@ -220,3 +220,33 @@ export const CartaoSimples: S = {
     </Card>
   ),
 }
+
+export const ColunaDeTextoLongoFlexivel: S = {
+  name: 'Coluna de texto longo flexível (layout fixo)',
+  parameters: {
+    docs: {
+      description: {
+        story: 'Coluna com `width` na definição liga o layout fixo da tabela: as colunas estreitas ficam reservadas e a de texto longo — deixada sem largura — usa todo o espaço disponível. As reticências passam a acontecer na borda real da célula (não no teto de 36 ch) e o texto completo continua no tooltip. Redimensione a janela: a descrição acompanha a largura.',
+      },
+    },
+  },
+  render: () => {
+    const jobs = [
+      { name: 'ai-sync', description: 'Sincroniza todas as fontes ativas (GitHub e MCP) do catálogo de IA' },
+      { name: 'platform-sync', description: 'Sincroniza o catálogo de plataforma (stacks, ADRs, aderência e ecossistema) do repositório de standards' },
+      { name: 'docs-sync', description: 'Registra as ADRs e normas do repositório de standards na Biblioteca Normativa (categorias ADR e Norma)' },
+    ]
+    return (
+      <TablePanel
+        caption="Jobs"
+        rows={jobs}
+        rowKey={(j) => j.name}
+        columns={[
+          { key: 'name', header: 'Job', width: '168px', mono: true },
+          { key: 'description', header: 'Descrição' },
+          { key: '_run', header: '', width: '168px', cell: () => <Button size="sm" variant="ghost"><span>Executar agora</span></Button> },
+        ]}
+      />
+    )
+  },
+}
