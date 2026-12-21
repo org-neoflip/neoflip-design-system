@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/brands
 
+## 0.4.0
+
+### Minor Changes
+
+- 4910015: Adiciona o kit oficial do NeoFlip Intelligence: lockups para fundo claro e escuro, versões vertical/editorial/mono, símbolo, favicon, ícones de aplicativo, paleta, fonte licenciada e animações de abertura. Inclui o produto `neoflip-intelligence` no catálogo de marcas e seu gradiente de assinatura.
+
 ## 0.3.3
 
 ### Patch Changes
