@@ -25,7 +25,7 @@ export interface DataTableColumn<Row> {
   /** Texto trunca com reticências e se revela completo no tooltip (mouse ou foco de teclado).
    *  Padrão: true para valores de texto simples; false em colunas de número/data/badge. */
   truncate?: boolean
-  /** Largura fixa da coluna (ex.: '160px', '12rem'). Ao declarar em qualquer coluna, a tabela
+  /** Largura fixa da coluna em tokens (ex.: 'calc(var(--nf-s12) * 3.5)'). Ao declarar em qualquer coluna, a tabela
    *  inteira passa a layout fixo: as colunas com largura ficam reservadas e as demais dividem
    *  o espaço restante — o truncamento com reticências acontece na borda real da célula, usando
    *  o espaço disponível em vez do teto de 36ch. Padrão para coluna de texto longo principal

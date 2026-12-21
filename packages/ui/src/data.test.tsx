@@ -30,12 +30,12 @@ describe('DataTable — texto longo trunca, nunca quebra (regra 39)', () => {
   it('coluna com width ativa layout fixo e aplica a largura no cabeçalho', async () => {
     render(<DataTable caption="Jobs" rows={[{ id: 1, nome: 'ai-sync', desc: 'Sincroniza as fontes' }]} rowKey={(r) => r.id}
       columns={[
-        { key: 'nome', header: 'Job', width: '160px' },
+        { key: 'nome', header: 'Job', width: '12rem' },
         { key: 'desc', header: 'Descrição' },
       ]} />)
     const table = screen.getByRole('table', { name: 'Jobs' })
     expect(table).toHaveAttribute('data-layout', 'fixed')
-    expect(screen.getByRole('columnheader', { name: 'Job' })).toHaveStyle('width: 160px')
+    expect(screen.getByRole('columnheader', { name: 'Job' })).toHaveStyle('width: 12rem')
     expect(screen.getByRole('columnheader', { name: 'Descrição' })).not.toHaveAttribute('style')
     expect(await axe(document.body)).toHaveNoViolations()
   })
