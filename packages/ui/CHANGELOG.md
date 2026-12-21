@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 4.6.1
+
+### Patch Changes
+
+- 6aae965: Corrige o alinhamento do `TextLink` (`align`): `align-self` + `justify-self` + margens auto, para centralizar/alinhar tanto em formulários flex em coluna quanto em grids.
+
 ## 4.6.0
 
 ### Minor Changes
