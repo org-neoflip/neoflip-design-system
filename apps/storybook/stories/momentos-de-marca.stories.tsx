@@ -28,7 +28,7 @@ export const Login: Story = {
       logo={<span style={{ font: '800 var(--nf-fs-20) var(--nf-font-display)', color: 'var(--nf-on-dark)' }}>NeoFlip◆</span>}
       headline="Todo o ecossistema NeoFlip no"
       headlineAccent="NeoFlip ONE."
-      sub="FlipOps, FlipGuard e FlipMine como workspaces dentro de uma plataforma única — com licenças, auditoria e acessos sob controle."
+      sub="FlipOps, FlipGuard, FlipMine e NeoFlip Intelligence como workspaces dentro de uma plataforma única — com licenças, auditoria e acessos sob controle."
       bullets={['SSO unificado', 'Licenças transparentes', 'LGPD by design']}
       showcase={
         <div>
