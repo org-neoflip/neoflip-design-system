@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/ui
 
+## 4.6.0
+
+### Minor Changes
+
+- f6bc660: Adiciona `TextLink` — link de texto para ações utilitárias ("Esqueci minha senha", "Voltar ao login", "Cadastre-se"): cor `primary-text`, peso 500, sem sublinhado em repouso (sublinha no hover), foco visível, `align` para formulários em coluna e `renderLink` para uso com router. Substitui os links de auth com estilo inline nos produtos.
+
 ## 4.5.0
 
 ### Minor Changes
