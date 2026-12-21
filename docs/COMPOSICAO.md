@@ -179,3 +179,33 @@ Texto livre de uma linha (`help="texto"`) só para o autoevidente. Ressalvas e l
 - [ ] Testada nos três temas (auto/claro/escuro) e com teclado
 - [ ] Mobile: menu em gaveta via `SidebarMenuButton` + `mobileOpen`; conteúdo legível em 375 px
 - [ ] Atalhos da tela registrados com `useHotkey` e descritos no painel "?" 
+
+## Erros de API (regra 50 — texto do catálogo, nunca erro cru)
+
+Tela que falha ao chamar a API mostra `ErrorMessage` (bloco) ou `ErrorPage` (página inteira), alimentado pelo helper `mapApiError`, que traduz a resposta RFC 9457 no texto curado do catálogo de mensagens do repositório de standards:
+
+```tsx
+import { ErrorMessage, ErrorPage, mapApiError } from '@org-neoflip/ui'
+
+// no fluxo de dados da tela:
+try {
+  const r = await fetch('/api/relatorios')
+  if (!r.ok) throw await erroDeResposta(r)   // helper do produto: { status, body }
+  ...
+} catch (falha) {
+  // fetch sem resposta: { kind: 'offline' }; abort por tempo: { kind: 'timeout' }
+  setErro(mapApiError(falha))
+}
+
+// na tela:
+if (erro) return <ErrorMessage error={erro} onRetry={() => carregar()} />
+// erro que derruba a página inteira:
+if (erroFatal) return <ErrorPage error={erroFatal} onRetry={recarregar}><a href="/">Voltar ao início</a></ErrorPage>
+```
+
+Regras:
+- **Nunca** `error.message` de exceção JavaScript, `detail` de code desconhecido nem texto técnico do servidor na tela — o texto vem do catálogo via `mapApiError` (`detail` só entra quando o `code` é conhecido, porque aí é texto curado em pt-BR).
+- O `request_id` do corpo de erro aparece como código de referência copiável — é a ponte com o suporte e com os logs do backend.
+- "Tentar novamente" só aparece quando o catálogo marca o erro como transitório (`retryable`) e a tela passa `onRetry`.
+- `ErrorState` continua para estados simples sem contrato RFC 9457 (ex.: fallback de boundary); erro de API usa sempre `ErrorMessage`/`ErrorPage`.
+- Os valores digitados pelo usuário nunca aparecem nos itens de validação 422 — só os campos.

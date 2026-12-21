@@ -16,7 +16,8 @@
     "tokens:check": "node scripts/check-tokens.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "changeset:check": "node scripts/check-changeset.mjs"
+    "changeset:check": "node scripts/check-changeset.mjs",
+    "errors:sync": "node scripts/sync-error-messages.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.9"
