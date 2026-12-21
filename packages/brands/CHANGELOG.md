@@ -1,5 +1,11 @@
 # Changelog — @org-neoflip/brands
 
+## 0.3.2
+
+### Patch Changes
+
+- Atualiza os assets do NeoFlip ONE para o novo kit oficial (logo horizontal SVG, lockup PNG 2048, ícone e favicon vetoriais).
+
 ## 0.3.1
 
 ### Patch Changes
