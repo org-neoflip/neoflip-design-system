@@ -13,6 +13,7 @@ export const ERROR_MESSAGES = {
     "409": "resource.conflict",
     "413": "request.too_large",
     "422": "validation.invalid_input",
+    "423": "auth.locked",
     "429": "rate.limited",
     "500": "server.internal",
     "502": "upstream.unavailable",
@@ -72,6 +73,16 @@ export const ERROR_MESSAGES = {
       "mensagem": "Por segurança, esta ação precisa de uma página atualizada.",
       "acao": "Recarregue a página e repita a ação.",
       "retryable": false
+    },
+    {
+      "code": "auth.locked",
+      "origem": "api",
+      "status": 423,
+      "variante": "forbidden",
+      "titulo": "Conta bloqueada temporariamente",
+      "mensagem": "Depois de várias tentativas de senha errada, sua conta ficou bloqueada por alguns minutos.",
+      "acao": "Aguarde o tempo indicado e tente de novo, ou use \"Esqueci minha senha\".",
+      "retryable": true
     },
     {
       "code": "resource.not_found",
@@ -140,7 +151,7 @@ export const ERROR_MESSAGES = {
       "variante": "server",
       "titulo": "Algo deu errado",
       "mensagem": "Tivemos um problema do nosso lado ao concluir esta ação.",
-      "acao": "Tente novamente. Se continuar, informe o código de referência ao suporte.",
+      "acao": "Tente novamente. Se continuar, fale com o suporte.",
       "retryable": true
     },
     {
@@ -170,7 +181,7 @@ export const ERROR_MESSAGES = {
       "variante": "timeout",
       "titulo": "Tempo esgotado",
       "mensagem": "Um serviço necessário demorou demais para responder.",
-      "acao": "Tente novamente. Se repetir, informe o código de referência ao suporte.",
+      "acao": "Tente novamente. Se repetir, fale com o suporte.",
       "retryable": true
     },
     {
@@ -200,7 +211,7 @@ export const ERROR_MESSAGES = {
       "variante": "server",
       "titulo": "Algo deu errado",
       "mensagem": "Não foi possível concluir esta ação.",
-      "acao": "Tente novamente. Se continuar, informe o código de referência ao suporte.",
+      "acao": "Tente novamente. Se continuar, fale com o suporte.",
       "retryable": true
     },
     {

@@ -94,7 +94,7 @@ export function ErrorMessage({ error, onRetry, retryLabel = 'Tentar novamente', 
         ) : null}
         {error.requestId ? (
           <p className="nf-error-message__ref">
-            Código de referência:{' '}
+            Informe este código ao suporte:{' '}
             <code className="nf-error-message__ref-code">{error.requestId}</code>{' '}
             <button
               type="button"
