@@ -45,6 +45,45 @@ describe('FormField + Input', () => {
     expect(screen.getByLabelText(/Nome/)).toBeRequired()
   })
 
+  it('campo de senha revela e volta a ocultar o texto pelo botão de olho', async () => {
+    render(
+      <FormField label="Senha">
+        <Input type="password" defaultValue="segredo" />
+      </FormField>,
+    )
+    const input = screen.getByLabelText('Senha')
+    expect(input).toHaveAttribute('type', 'password')
+    const show = screen.getByRole('button', { name: 'Mostrar senha' })
+    expect(show).toHaveAttribute('type', 'button')
+    expect(show).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(show)
+    expect(input).toHaveAttribute('type', 'text')
+    const hide = screen.getByRole('button', { name: 'Ocultar senha' })
+    expect(hide).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(hide)
+    expect(input).toHaveAttribute('type', 'password')
+  })
+
+  it('desliga o botão de olho quando o campo de senha está desabilitado', () => {
+    render(
+      <FormField label="Senha">
+        <Input type="password" disabled />
+      </FormField>,
+    )
+    expect(screen.getByLabelText('Senha')).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Mostrar senha' })).toBeDisabled()
+  })
+
+  it('não adiciona botão de olho fora de type password ou quando desligado', () => {
+    render(
+      <div>
+        <Input aria-label="Texto" />
+        <Input aria-label="Senha sem toggle" type="password" passwordVisibilityToggle={false} />
+      </div>,
+    )
+    expect(screen.queryByRole('button', { name: /senha/ })).not.toBeInTheDocument()
+  })
+
   it('Textarea tem o mesmo rótulo e é uma textarea', () => {
     render(
       <FormField label="Observações">
@@ -62,6 +101,9 @@ describe('FormField + Input', () => {
         </FormField>
         <FormField label="Obs">
           <Textarea />
+        </FormField>
+        <FormField label="Senha">
+          <Input type="password" defaultValue="segredo" />
         </FormField>
       </div>,
     )
