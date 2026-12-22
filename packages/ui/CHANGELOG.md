@@ -1,5 +1,15 @@
 # Changelog — @org-neoflip/ui
 
+## 4.9.0
+
+### Minor Changes
+
+- 75d392c: Adiciona alternância de visibilidade com ícone de olho aos `Input type="password"`: a senha continua mascarada por padrão e o botão "Mostrar senha"/"Ocultar senha" usa Lucide, foco visível, alvo mínimo e `aria-pressed`. A opção pode ser desligada por campo com `passwordVisibilityToggle={false}`.
+
+### Patch Changes
+
+- 26715c1: Corrige pendências de acessibilidade/robustez apontadas pelas stories em navegador: a busca da `Topbar` passa a ter nome acessível derivado do texto visível (incluindo o atalho exibido) e a cópia do código de referência do `ErrorMessage` ganha fallback para contextos em que a Clipboard API é negada.
+
 ## 4.8.1
 
 ### Patch Changes
