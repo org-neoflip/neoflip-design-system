@@ -108,6 +108,21 @@ describe('ErrorMessage', () => {
     expect(screen.getByRole('alert')).toHaveFocus()
   })
 
+  it('com requestId a instrução aparece junto ao código', () => {
+    render(<ErrorMessage error={erro} />)
+    expect(screen.getByText(/Informe este código ao suporte/)).toBeInTheDocument()
+    expect(screen.getByText(PROBLEMA_404.request_id)).toBeInTheDocument()
+  })
+
+  it('sem requestId nada promete código de referência — texto honesto', () => {
+    const semRef = mapApiError({ status: 500 })
+    expect(semRef.requestId).toBeUndefined()
+    const { container } = render(<ErrorMessage error={semRef} />)
+    expect(container.textContent).not.toMatch(/código de referência/i)
+    expect(container.textContent).not.toMatch(/informe este código/i)
+    expect(screen.queryByRole('button', { name: /copiar/i })).not.toBeInTheDocument()
+  })
+
   it('botão de copiar o código de referência', async () => {
     const escrito: string[] = []
     Object.assign(navigator, { clipboard: { writeText: (t: string) => (escrito.push(t), Promise.resolve()) } })
