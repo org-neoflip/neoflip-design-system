@@ -244,7 +244,7 @@ export const ColunaDeTextoLongoFlexivel: S = {
         columns={[
           { key: 'name', header: 'Job', width: 'calc(var(--nf-s12) * 3.5)', mono: true },
           { key: 'description', header: 'Descrição' },
-          { key: '_run', header: '', width: 'calc(var(--nf-s12) * 3.5)', cell: () => <Button size="sm" variant="ghost"><span>Executar agora</span></Button> },
+          { key: '_run', header: <span className="nf-sr-only">Ações</span>, width: 'calc(var(--nf-s12) * 3.5)', cell: () => <Button size="sm" variant="ghost"><span>Executar agora</span></Button> },
         ]}
       />
     )
