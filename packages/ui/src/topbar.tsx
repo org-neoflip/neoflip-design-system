@@ -24,10 +24,10 @@ export function Topbar({ onSearch, searchPlaceholder = 'Buscar…', leading, chi
     <header className="nf-topbar">
       {leading}
       {onSearch ? (
-        <button type="button" className="nf-topbar__search" onClick={onSearch} aria-label={searchPlaceholder}>
+        <button type="button" className="nf-topbar__search" onClick={onSearch}>
           <Search size={15} aria-hidden="true" />
           <span className="nf-topbar__search-label">{searchPlaceholder}</span>
-          <kbd className="nf-topbar__kbd" aria-hidden="true">Ctrl K</kbd>
+          <kbd className="nf-topbar__kbd">Ctrl K</kbd>
         </button>
       ) : <span className="nf-topbar__spacer" />}
       {children ? <div className="nf-topbar__actions">{children}</div> : null}

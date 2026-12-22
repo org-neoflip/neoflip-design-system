@@ -132,6 +132,18 @@ describe('ErrorMessage', () => {
     expect(await screen.findByRole('button', { name: 'Código copiado' })).toBeInTheDocument()
   })
 
+  it('copia por fallback quando a Clipboard API é negada', async () => {
+    Object.assign(navigator, { clipboard: { writeText: () => Promise.reject(new DOMException('negado', 'NotAllowedError')) } })
+    const original = document.execCommand
+    const exec = vi.fn().mockReturnValue(true)
+    Object.assign(document, { execCommand: exec })
+    render(<ErrorMessage error={erro} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Copiar código de referência' }))
+    expect(exec).toHaveBeenCalledWith('copy')
+    expect(await screen.findByRole('button', { name: 'Código copiado' })).toBeInTheDocument()
+    Object.assign(document, { execCommand: original })
+  })
+
   it('sem violações de acessibilidade (axe)', async () => {
     const { container } = render(<ErrorMessage error={mapApiError({ status: 500, body: PROBLEMA_404 })} onRetry={() => {}} />)
     expect(await axe(container)).toHaveNoViolations()
