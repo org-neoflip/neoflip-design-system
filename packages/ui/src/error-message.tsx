@@ -15,6 +15,25 @@ import { useEffect, useRef, useState } from 'react'
 import type { ErroResolvido, VarianteErro } from './api-error.js'
 import { Button } from './button.js'
 
+function copyWithFallback(text: string) {
+  const area = document.createElement('textarea')
+  area.value = text
+  area.setAttribute('readonly', '')
+  area.style.position = 'fixed'
+  area.style.opacity = '0'
+  area.style.pointerEvents = 'none'
+  document.body.appendChild(area)
+  area.select()
+  let copied = false
+  try {
+    copied = document.execCommand('copy')
+  } catch {
+    copied = false
+  }
+  area.remove()
+  return copied
+}
+
 const ICONES: Record<VarianteErro, typeof CircleX> = {
   unauthorized: Lock,
   forbidden: ShieldX,
@@ -54,12 +73,19 @@ export function ErrorMessage({ error, onRetry, retryLabel = 'Tentar novamente', 
 
   async function copiarReferencia() {
     if (!error.requestId) return
+    let copied = false
     try {
-      await navigator.clipboard.writeText(error.requestId)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(error.requestId)
+        copied = true
+      }
+    } catch {
+      copied = false
+    }
+    if (!copied) copied = copyWithFallback(error.requestId)
+    if (copied) {
       setCopiado(true)
       setTimeout(() => setCopiado(false), 2000)
-    } catch {
-      // clipboard indisponível (permissão): o código continua visível para copiar à mão
     }
   }
 
@@ -94,7 +120,7 @@ export function ErrorMessage({ error, onRetry, retryLabel = 'Tentar novamente', 
         ) : null}
         {error.requestId ? (
           <p className="nf-error-message__ref">
-            Código de referência:{' '}
+            Informe este código ao suporte:{' '}
             <code className="nf-error-message__ref-code">{error.requestId}</code>{' '}
             <button
               type="button"

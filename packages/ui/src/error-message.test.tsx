@@ -108,6 +108,21 @@ describe('ErrorMessage', () => {
     expect(screen.getByRole('alert')).toHaveFocus()
   })
 
+  it('com requestId a instrução aparece junto ao código', () => {
+    render(<ErrorMessage error={erro} />)
+    expect(screen.getByText(/Informe este código ao suporte/)).toBeInTheDocument()
+    expect(screen.getByText(PROBLEMA_404.request_id)).toBeInTheDocument()
+  })
+
+  it('sem requestId nada promete código de referência — texto honesto', () => {
+    const semRef = mapApiError({ status: 500 })
+    expect(semRef.requestId).toBeUndefined()
+    const { container } = render(<ErrorMessage error={semRef} />)
+    expect(container.textContent).not.toMatch(/código de referência/i)
+    expect(container.textContent).not.toMatch(/informe este código/i)
+    expect(screen.queryByRole('button', { name: /copiar/i })).not.toBeInTheDocument()
+  })
+
   it('botão de copiar o código de referência', async () => {
     const escrito: string[] = []
     Object.assign(navigator, { clipboard: { writeText: (t: string) => (escrito.push(t), Promise.resolve()) } })
@@ -115,6 +130,18 @@ describe('ErrorMessage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Copiar código de referência' }))
     expect(escrito).toEqual([PROBLEMA_404.request_id])
     expect(await screen.findByRole('button', { name: 'Código copiado' })).toBeInTheDocument()
+  })
+
+  it('copia por fallback quando a Clipboard API é negada', async () => {
+    Object.assign(navigator, { clipboard: { writeText: () => Promise.reject(new DOMException('negado', 'NotAllowedError')) } })
+    const original = document.execCommand
+    const exec = vi.fn().mockReturnValue(true)
+    Object.assign(document, { execCommand: exec })
+    render(<ErrorMessage error={erro} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Copiar código de referência' }))
+    expect(exec).toHaveBeenCalledWith('copy')
+    expect(await screen.findByRole('button', { name: 'Código copiado' })).toBeInTheDocument()
+    Object.assign(document, { execCommand: original })
   })
 
   it('sem violações de acessibilidade (axe)', async () => {

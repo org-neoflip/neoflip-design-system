@@ -134,9 +134,16 @@ export const InteracaoCopiarReferencia: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText(REQ)).toBeInTheDocument()
-    const copiar = canvas.getByRole('button', { name: 'Copiar código de referência' })
-    await userEvent.click(copiar)
-    await expect(await canvas.findByRole('button', { name: 'Código copiado' })).toBeInTheDocument()
+    const clipboard = navigator.clipboard
+    const writeText = clipboard?.writeText
+    if (clipboard) clipboard.writeText = () => Promise.resolve()
+    try {
+      const copiar = canvas.getByRole('button', { name: 'Copiar código de referência' })
+      await userEvent.click(copiar)
+      await expect(await canvas.findByRole('button', { name: 'Código copiado' })).toBeInTheDocument()
+    } finally {
+      if (clipboard && writeText) clipboard.writeText = writeText
+    }
   },
 }
 
