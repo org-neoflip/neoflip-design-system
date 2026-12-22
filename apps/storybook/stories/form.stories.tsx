@@ -29,6 +29,7 @@ export const Densidade: S = {
     </div>
   ),
 }
+export const Senha: S = { args: { label: 'Senha', required: true, children: <Input type="password" autoComplete="current-password" defaultValue="demo1234" /> } }
 export const VariasLinhas: S = { args: { label: 'Observações', children: <Textarea /> } }
 export const ListaSuspensa: S = {
   args: {
