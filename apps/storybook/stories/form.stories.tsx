@@ -8,7 +8,7 @@ const meta = {
       description: {
         component: `FormField + Input/Textarea/Select/Checkbox/Switch: rótulo sempre visível, obrigatório com asterisco, erro em texto com ícone (regra 23).
 
-**Use:** validação no blur e no submit; mensagens específicas.
+**Use:** validação no blur e no submit; mensagens específicas. Em lista curta e previsível, \`Select width="fit"\` mede pelo conteúdo; o padrão continua sendo preencher o campo.
 
 **Não use:** placeholder como rótulo; erro só em vermelho sem texto.`,
       },
@@ -41,6 +41,23 @@ export const ListaSuspensa: S = {
           { value: 'ativo', label: 'Ativo' },
           { value: 'pausado', label: 'Pausado' },
           { value: 'encerrado', label: 'Encerrado' },
+        ]}
+      />
+    ),
+  },
+}
+export const ListaSuspensaCompacta: S = {
+  args: {
+    label: 'Expira em',
+    hint: 'Recomendado: 90 dias',
+    children: (
+      <Select
+        width="fit"
+        defaultValue="90"
+        options={[
+          { value: '30', label: '30 dias' },
+          { value: '90', label: '90 dias (recomendado)' },
+          { value: '180', label: '180 dias' },
         ]}
       />
     ),

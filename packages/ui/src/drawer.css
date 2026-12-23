@@ -23,7 +23,7 @@
 .nf-drawer__close:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 .nf-drawer__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--nf-s5) var(--nf-s6); }
 .nf-drawer__foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--nf-s3); padding: var(--nf-s3) var(--nf-s6); border-top: 1px solid var(--nf-border-subtle); background: var(--nf-surface2); }
-.nf-drawer__foot-start { display: flex; align-items: center; gap: var(--nf-s3); min-width: 0; }
+.nf-drawer__foot-start { display: flex; align-items: center; gap: var(--nf-s3); min-width: 0; color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
 .nf-drawer__foot-actions { display: flex; gap: var(--nf-s3); margin-left: auto; }
 .nf-drawer__required-note { font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); color: var(--nf-text2); }
 @media (prefers-reduced-motion: reduce) { .nf-drawer, .nf-drawer__backdrop { animation: none; } }
