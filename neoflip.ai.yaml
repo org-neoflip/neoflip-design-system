@@ -1,0 +1,19 @@
+# Manifesto do design system (schema de ativos do ecossistema NeoFlip)
+version: 1
+assets:
+  - slug: design-system-storybook
+    type: app
+    name: Storybook do Design System
+    description: Documentação viva, validação visual e acessibilidade dos componentes do design system NeoFlip
+    owner: adriano
+    team: plataforma
+    status: beta
+    tags: [design-system, documentacao, dx]
+    data_classification: interno
+    metadata:
+      audience: interno
+      application_kind: ferramenta_dev
+      stack: React + TypeScript + Storybook/Vite
+      environment: prod
+      url: "https://org-neoflip.github.io/neoflip-design-system/"
+      deploy: Build estático publicado no GitHub Pages pelo workflow storybook-pages
