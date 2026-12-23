@@ -1,5 +1,4 @@
 /* DataTable do design system NeoFlip. */
-.nf-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .nf-table__scroll { overflow-x: auto; }
 .nf-table__scroll:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: -3px; }
 .nf-table { width: 100%; border-collapse: collapse; color: var(--nf-text); font: 400 var(--nf-fs-13) / 1.5 var(--nf-font); }

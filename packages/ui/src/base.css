@@ -19,3 +19,6 @@
   background: color-mix(in srgb, var(--nf-text2) 55%, transparent);
   background-clip: padding-box;
 }
+
+/* Texto só para leitor de tela (avisos de links, cabeçalhos visuais de tabela). */
+.nf-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
