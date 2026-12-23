@@ -11,7 +11,7 @@ export interface LinkProps extends Omit<ComponentProps<'a'>, 'children'> {
   external?: boolean
   /** Link indisponível: sem href, aria-disabled, fora da ordem de tabulação, sem hover. */
   disabled?: boolean
-  /** Ícone customizado à direita (padrão: seta na variante action, ícone externo na external). */
+  /** Ícone customizado à direita (padrão: seta na variante action, ícone externo na external). `null` desliga o ícone. */
   icon?: ReactNode
   /** Texto do aviso de nova aba para leitor de tela. Padrão: "(abre em nova aba)". */
   newTabLabel?: string
@@ -41,12 +41,13 @@ export function Link({
   const cls = ['nf-link', `nf-link--${variant}`, className].filter(Boolean).join(' ')
 
   const trailing =
-    icon ??
-    (variant === 'action' ? (
-      <ArrowRight size={14} className="nf-link__icon" aria-hidden="true" />
-    ) : isExternal ? (
-      <ExternalLink size={14} aria-hidden="true" />
-    ) : null)
+    icon !== undefined
+      ? icon
+      : variant === 'action' ? (
+          <ArrowRight size={14} className="nf-link__icon" aria-hidden="true" />
+        ) : isExternal ? (
+          <ExternalLink size={14} aria-hidden="true" />
+        ) : null
 
   const content = (
     <>
