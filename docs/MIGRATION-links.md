@@ -6,7 +6,7 @@ Guia para migrar os produtos dos estilos antigos de link para o componente `Link
 
 | Antigo | Novo | O que muda visualmente |
 | --- | --- | --- |
-| `<TextLink>` | `<Link variant="nav">` | mesma anatomia (sem sublinhado em repouso, sublinha no hover); o sublinhado do hover ganha offset 4px e a cor passa pelos tokens `--nf-link*` (mesmos valores do azul atual) |
+| `<TextLink>` | `<Link variant="nav">` | mesma anatomia (sem sublinhado em nenhum estado, peso 400, um degrau tipográfico abaixo do corpo — ações auxiliares ficam em segundo plano visual); a cor passa pelos tokens `--nf-link*` (mesmos valores do azul atual) |
 | `TextLink` com `align` | `<Link variant="nav" className="nf-link-align--start|center|end">` | o alinhamento virou utilitário permanente; as classes `nf-textlink--*` são aliases depreciados |
 | `renderLink` do TextLink | prop `render` do Link (estilo Base UI): `render={<RouterLink to="/x" />}` | o elemento do roteador recebe as classes e as props de acessibilidade mescladas |
 | `<ActionLink>` | `<Link variant="action">` | a seta se desloca **3px** (antes 2px) no hover em 140ms; o peso passa a 500 e o tamanho é herdado do contexto (antes 600/12px fixos) |

@@ -20,8 +20,8 @@ export interface TextLinkProps {
 }
 
 /**
- * @deprecated Use `Link` com `variant="nav"` — mesma anatomia (sem sublinhado em repouso,
- * peso 500, sublinha no hover) no padrão novo de links. `TextLink` continua funcional por
+ * @deprecated Use `Link` com `variant="nav"` — mesma anatomia (sem sublinhado em
+ * nenhum estado, peso 400, um degrau tipográfico abaixo do corpo) no padrão novo de links. `TextLink` continua funcional por
  * no mínimo 2 minors (política de depreciação) e será removido depois. A prop `align`
  * continua aplicando as classes legadas `nf-textlink--*`; no `Link` novo o alinhamento
  * vem do layout do contêiner. Veja docs/MIGRATION-links.md.

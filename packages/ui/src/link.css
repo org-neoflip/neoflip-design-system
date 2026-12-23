@@ -31,7 +31,9 @@
   text-decoration-color: currentColor;
 }
 
-/* nav — menus, listas e cabeçalhos: sem sublinhado em repouso, sublinha no hover. */
+/* nav — menus, listas, cabeçalhos e ações auxiliares discretas (ex.: "Esqueci minha senha"):
+   sem sublinhado em nenhum estado — o hover sinaliza só pela cor; peso normal e um degrau
+   tipográfico abaixo do corpo (regra 45) mantêm o link auxiliar em segundo plano visual. */
 .nf-link--nav,
 .nf-link--action,
 .nf-link--external,
@@ -44,15 +46,10 @@
   min-block-size: var(--nf-target-min);
   text-decoration: none;
 }
-.nf-link--nav,
 .nf-link--action,
-.nf-textlink,
 .nf-actionlink { font-weight: 500; }
-.nf-link--nav:hover,
-.nf-textlink:hover {
-  text-decoration-line: underline;
-  text-underline-offset: var(--nf-s1);
-}
+.nf-link--nav,
+.nf-textlink { font-weight: 400; font-size: var(--nf-fs-12); }
 .nf-link--external:hover { text-decoration-line: underline; text-underline-offset: 3px; }
 
 /* action — chamadas tipo "Ver detalhes": a seta se desloca 3px no hover (140ms). */
