@@ -65,6 +65,6 @@
   border-top: 1px solid var(--nf-border-subtle);
   background: var(--nf-surface2);
 }
-.nf-dialog__foot-start { display: flex; align-items: center; gap: var(--nf-s3); min-width: 0; }
+.nf-dialog__foot-start { display: flex; align-items: center; gap: var(--nf-s3); min-width: 0; color: var(--nf-text2); font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); }
 .nf-dialog__foot-actions { display: flex; gap: var(--nf-s2); margin-left: auto; }
 .nf-dialog__required-note { font: 400 var(--nf-fs-12) / 1.4 var(--nf-font); color: var(--nf-text2); }

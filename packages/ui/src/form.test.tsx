@@ -123,6 +123,15 @@ describe('Select', () => {
     expect(trigger).toHaveTextContent('Beta')
   })
 
+  it('aceita largura ajustada ao conteúdo em formulário', () => {
+    render(
+      <FormField label="Expira em">
+        <Select options={OPTIONS} defaultValue="a" width="fit" />
+      </FormField>,
+    )
+    expect(screen.getByRole('combobox')).toHaveAttribute('data-width', 'fit')
+  })
+
   it('dentro de FormField herda o rótulo', () => {
     render(
       <FormField label="Tipo">

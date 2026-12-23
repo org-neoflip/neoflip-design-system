@@ -1,0 +1,32 @@
+/* CheckboxCard do design system NeoFlip. */
+.nf-checkbox-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--nf-s3); }
+.nf-checkbox-cards[data-columns='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 35em) { .nf-checkbox-cards[data-columns='2'] { grid-template-columns: minmax(0, 1fr); } }
+.nf-checkbox-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nf-s3);
+  min-height: var(--nf-size-control-md);
+  padding: var(--nf-s4);
+  border: 1px solid var(--nf-border-subtle);
+  border-radius: var(--nf-r-lg);
+  background: var(--nf-surface);
+  color: var(--nf-text);
+  box-shadow: var(--nf-shadow-sm);
+  cursor: pointer;
+  transition: background var(--nf-t-fast) var(--nf-ease), box-shadow var(--nf-t-fast) var(--nf-ease), border-color var(--nf-t-fast) var(--nf-ease);
+}
+.nf-checkbox-card:hover { box-shadow: var(--nf-shadow-md); border-color: color-mix(in srgb, var(--nf-primary) 32%, var(--nf-border-subtle)); }
+.nf-checkbox-card[data-disabled] { opacity: 0.55; cursor: not-allowed; }
+.nf-checkbox-card[data-disabled]:hover { box-shadow: var(--nf-shadow-sm); border-color: var(--nf-border-subtle); }
+.nf-checkbox-card__texts { display: flex; flex-direction: column; gap: var(--nf-s1); min-width: 0; }
+.nf-checkbox-card__heading { display: flex; align-items: center; flex-wrap: wrap; gap: var(--nf-s2); }
+.nf-checkbox-card__label { font: 600 var(--nf-fs-13) / 1.35 var(--nf-font); }
+.nf-checkbox-card__description { font: 400 var(--nf-fs-11) / 1.45 var(--nf-font); color: var(--nf-text2); }
+/* Seleção por fundo tingido e peso/cor do conteúdo; a cor da borda não carrega o estado. */
+.nf-checkbox-card:has(> .nf-check__box[data-checked]) { background: color-mix(in srgb, var(--nf-primary) 7%, var(--nf-surface)); border-color: var(--nf-border-subtle); }
+.nf-checkbox-card:has(> .nf-check__box[data-checked]) .nf-checkbox-card__label { color: var(--nf-primary-text); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .nf-checkbox-card { transition: none; } }
+@media (forced-colors: active) {
+  .nf-checkbox-card:has(> .nf-check__box[data-checked]) { outline: 2px solid ButtonText; outline-offset: -2px; }
+}

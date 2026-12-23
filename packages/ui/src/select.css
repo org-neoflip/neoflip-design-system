@@ -57,3 +57,4 @@
 
 /* Em formulário o select preenche o campo; em toolbar/filtro ele mede pelo conteúdo (wireframe ONE). */
 .nf-field .nf-select { width: 100%; }
+.nf-field .nf-select[data-width='fit'] { width: fit-content; max-width: 100%; }

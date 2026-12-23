@@ -22,6 +22,8 @@ export interface SelectProps {
   disabled?: boolean
   /** Altura: sm 32 px ou md 40 px. */
   size?: 'sm' | 'md'
+  /** Em formulário: `fill` acompanha o campo (padrão); `fit` mede pelo conteúdo, para listas curtas. */
+  width?: 'fill' | 'fit'
   /** Obrigatório fora de um `FormField` (que já dá o rótulo). */
   'aria-label'?: string
   className?: string
@@ -35,6 +37,7 @@ export function Select({
   options,
   placeholder,
   size = 'md',
+  width = 'fill',
   className,
   'aria-label': ariaLabel,
   ...root
@@ -44,6 +47,7 @@ export function Select({
       <BaseSelect.Trigger
         aria-label={ariaLabel}
         data-size={size}
+        data-width={width}
         className={['nf-select', className].filter(Boolean).join(' ')}
       >
         <BaseSelect.Value placeholder={placeholder} className="nf-select__value" />
