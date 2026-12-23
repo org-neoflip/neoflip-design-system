@@ -151,9 +151,13 @@ export const InteracaoTeclado: S = {
     await expect(canvas.getByRole('link', { name: 'Primeiro link' })).toHaveFocus()
     await userEvent.tab()
     await expect(canvas.getByRole('link', { name: 'Segundo link' })).toHaveFocus()
-    const hashAntes = window.location.hash
+    // Enter dispara a ativação nativa da âncora; o listener cancela a navegação
+    // para não derrubar a sessão do browser de teste, mas registra que o click ocorreu.
+    const segundo = canvas.getByRole('link', { name: 'Segundo link' })
+    let ativacoes = 0
+    segundo.addEventListener('click', (e) => { e.preventDefault(); ativacoes += 1 })
     await userEvent.keyboard('{Enter}')
-    await expect(window.location.hash).not.toBe(hashAntes)
+    await expect(ativacoes).toBe(1)
   },
 }
 
