@@ -3,6 +3,7 @@
   display: flex;
   gap: var(--nf-s1);
   width: 100%;
+  margin-block-end: var(--nf-s4);
   border-bottom: 1px solid var(--nf-border-subtle);
 }
 .nf-tabs__tab {
@@ -26,7 +27,7 @@
 .nf-tabs__tab:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: -3px; }
 .nf-tabs__tab[aria-disabled='true'],
 .nf-tabs__tab[data-disabled] { opacity: 0.5; cursor: not-allowed; }
-.nf-tabs__panel { padding-top: var(--nf-s4); }
+.nf-tabs__panel { padding-top: 0; }
 .nf-tabs__panel:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {

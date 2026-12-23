@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Alert, Button, Dialog, FormField, Input, ToastProvider, Tooltip, useToast } from '@org-neoflip/ui'
+import { Alert, Button, Card, Dialog, FormField, Input, Tab, Tabs, TabsList, ToastProvider, Tooltip, useToast } from '@org-neoflip/ui'
 
 const meta = {
   tags: ['autodocs'],
@@ -22,6 +22,22 @@ export const AvisoInfo: S = { args: { status: 'info', title: 'Sincronização ag
 export const AvisoSucesso: S = { args: { status: 'ok', children: 'Cliente salvo.' } }
 export const AvisoAtencao: S = { args: { status: 'warn', title: 'Revise antes de continuar', children: 'Três ativos estão sem responsável.' } }
 export const AvisoErro: S = { args: { status: 'err', title: 'Não foi possível salvar', children: 'Verifique sua conexão e tente de novo.', onDismiss: () => {} } }
+
+export const AlertaNoFluxoDaPagina: S = {
+  name: 'Alerta no fluxo da página',
+  render: () => (
+    <div>
+      <Tabs defaultValue="geral">
+        <TabsList aria-label="Seções de exemplo">
+          <Tab value="geral">Visão geral</Tab>
+          <Tab value="detalhe">Detalhe</Tab>
+        </TabsList>
+      </Tabs>
+      <Alert status="ok">36 execuções em 30 dias, dentro do custo estimado.</Alert>
+      <Card title="Indicadores">O aviso fica separado das abas e do próximo bloco pelo ritmo vertical do design system.</Card>
+    </div>
+  ),
+}
 
 export const DicaDeFerramenta: S = {
   render: () => (

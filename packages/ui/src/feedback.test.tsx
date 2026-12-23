@@ -1,5 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { axe } from 'vitest-axe'
 import { Alert } from './alert'
 import { Dialog } from './dialog'
@@ -41,6 +43,18 @@ describe('Alert', () => {
       </Alert>,
     )
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('reserva espaço depois do aviso quando há conteúdo seguinte no fluxo da página', () => {
+    const css = readFileSync(resolve(process.cwd(), 'src/alert.css'), 'utf8')
+    expect(css).toMatch(/\.nf-alert:not\(:last-child\)\s*\{\s*margin-block-end: var\(--nf-s4\);\s*\}/)
+    expect(css).toMatch(/\.nf-dialog \.nf-alert,[\s\S]*\.nf-form-grid \.nf-alert\s*\{\s*margin-block-end: 0;\s*\}/)
+  })
+
+  it('separa a lista de abas do conteúdo mesmo sem TabPanel', () => {
+    const css = readFileSync(resolve(process.cwd(), 'src/tabs.css'), 'utf8')
+    expect(css).toMatch(/\.nf-tabs__list\s*\{[\s\S]*?margin-block-end: var\(--nf-s4\);[\s\S]*?\}/)
+    expect(css).toMatch(/\.nf-tabs__panel\s*\{\s*padding-top: 0;\s*\}/)
   })
 })
 
