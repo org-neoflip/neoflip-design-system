@@ -12,6 +12,13 @@
 .nf-alert[data-status='warn'] { background: var(--nf-warn-bg); color: var(--nf-warn); }
 .nf-alert[data-status='err'] { background: var(--nf-err-bg); color: var(--nf-err); }
 .nf-alert[data-status='info'] { background: var(--nf-info-bg); color: var(--nf-info); }
+.nf-alert:not(:last-child) { margin-block-end: var(--nf-s4); }
+.nf-dialog .nf-alert,
+.nf-drawer .nf-alert,
+.nf-login .nf-alert,
+.nf-authstate .nf-alert,
+.nf-formsection .nf-alert,
+.nf-form-grid .nf-alert { margin-block-end: 0; }
 .nf-alert__icon { flex: none; margin-top: 2px; }
 .nf-alert__body { flex: 1; min-width: 0; color: var(--nf-text); }
 .nf-alert__title { margin: 0 0 var(--nf-s1); font-weight: 600; }
