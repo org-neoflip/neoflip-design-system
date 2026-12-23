@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Button, Card, FormField, ForbiddenState, ImpersonationBanner, Input, InviteDoneState, OtpInput, PasswordStrength, RecoverySentState, SessionExpiredScreen, TextLink } from '@org-neoflip/ui'
+import { Button, Card, FormField, ForbiddenState, ImpersonationBanner, Input, InviteDoneState, Link, OtpInput, PasswordStrength, RecoverySentState, SessionExpiredScreen } from '@org-neoflip/ui'
 
 /**
  * Padrões do ciclo de identidade (regras 28, 33 e 34).
@@ -85,7 +85,7 @@ function FormularioLogin() {
         <FormField label="Senha" required>
           <Input type="password" autoComplete="current-password" />
         </FormField>
-        <TextLink href="/recuperar-senha" align="end">Esqueci minha senha</TextLink>
+        <Link href="/recuperar-senha" variant="nav" className="nf-link-align--end">Esqueci minha senha</Link>
         <Button variant="primary" size="lg">Entrar</Button>
       </div>
     </Card>
@@ -96,8 +96,8 @@ export const LinksDeAuth: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--nf-s6)', justifyItems: 'start' }}>
       <FormularioLogin />
-      <TextLink href="/" align="center">Voltar ao login</TextLink>
-      <TextLink href="/cadastro">Não tem conta? Cadastre-se</TextLink>
+      <Link href="/" variant="nav" className="nf-link-align--center">Voltar ao login</Link>
+      <Link href="/cadastro" variant="nav">Não tem conta? Cadastre-se</Link>
     </div>
   ),
 }

@@ -1,15 +1,23 @@
 /* Link do design system NeoFlip — padrão único de links (variantes inline, nav, action, external, subtle).
    Cores pelos tokens --nf-link* (L1); espessuras 1–3px e offsets <=3px são estruturais (isentos do lint de px). */
 
-.nf-link {
+.nf-link,
+.nf-textlink,
+.nf-actionlink {
   color: var(--nf-link);
   cursor: pointer;
   border-radius: var(--nf-r-sm);
   transition: color var(--nf-t-fast) var(--nf-ease), text-decoration-color var(--nf-t-fast) var(--nf-ease);
 }
-.nf-link:hover { color: var(--nf-link-hover); }
-.nf-link:active { color: var(--nf-link-active); }
-.nf-link:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
+.nf-link:hover,
+.nf-textlink:hover,
+.nf-actionlink:hover { color: var(--nf-link-hover); }
+.nf-link:active,
+.nf-textlink:active,
+.nf-actionlink:active { color: var(--nf-link-active); }
+.nf-link:focus-visible,
+.nf-textlink:focus-visible,
+.nf-actionlink:focus-visible { outline: 3px solid var(--nf-focus); outline-offset: 2px; }
 
 /* inline — texto corrido: SEMPRE sublinhado (não depende só de cor). */
 .nf-link--inline {
@@ -27,24 +35,31 @@
 .nf-link--nav,
 .nf-link--action,
 .nf-link--external,
-.nf-link--subtle {
+.nf-link--subtle,
+.nf-textlink,
+.nf-actionlink {
   display: inline-flex;
   align-items: center;
   gap: var(--nf-s1);
-  min-block-size: 24px;
+  min-block-size: var(--nf-target-min);
   text-decoration: none;
 }
 .nf-link--nav,
-.nf-link--action { font-weight: 500; }
-.nf-link--nav:hover {
+.nf-link--action,
+.nf-textlink,
+.nf-actionlink { font-weight: 500; }
+.nf-link--nav:hover,
+.nf-textlink:hover {
   text-decoration-line: underline;
   text-underline-offset: var(--nf-s1);
 }
 .nf-link--external:hover { text-decoration-line: underline; text-underline-offset: 3px; }
 
 /* action — chamadas tipo "Ver detalhes": a seta se desloca 3px no hover (140ms). */
-.nf-link--action .nf-link__icon { transition: transform 140ms var(--nf-ease); }
-.nf-link--action:hover .nf-link__icon { transform: translateX(3px); }
+.nf-link--action .nf-link__icon,
+.nf-actionlink svg { transition: transform 140ms var(--nf-ease); }
+.nf-link--action:hover .nf-link__icon,
+.nf-actionlink:hover svg { transform: translateX(3px); }
 
 /* subtle — tabelas e listas densas: cor de texto primária, sublinhado discreto; hover na cor de acento. */
 .nf-link--subtle {
@@ -64,10 +79,17 @@
   pointer-events: none;
 }
 
+/* Alinhamento de links isolados em formulários e colunas (flex/grid). */
+.nf-link-align--start { align-self: flex-start; justify-self: start; margin-inline-end: auto; }
+.nf-link-align--center { align-self: center; justify-self: center; margin-inline: auto; }
+.nf-link-align--end { align-self: flex-end; justify-self: end; margin-inline-start: auto; }
+
 @media (prefers-reduced-motion: reduce) {
   .nf-link,
-  .nf-link--action .nf-link__icon { transition: none; }
-  .nf-link--action:hover .nf-link__icon { transform: none; }
+  .nf-link--action .nf-link__icon,
+  .nf-actionlink svg { transition: none; }
+  .nf-link--action:hover .nf-link__icon,
+  .nf-actionlink:hover svg { transform: none; }
 }
 
 /* Alto contraste do Windows: link sempre visível e sublinhado, sem depender das cores do tema. */

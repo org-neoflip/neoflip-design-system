@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FolderOpen } from 'lucide-react'
-import { ActionLink, Button, Card, EmptyState, Kpi, PageHeader, Skeleton, Spinner } from '@org-neoflip/ui'
+import { Button, Card, EmptyState, Kpi, Link, PageHeader, Skeleton, Spinner } from '@org-neoflip/ui'
 
 const meta = {
   tags: ['autodocs'],
@@ -111,7 +111,7 @@ export const LinkDeAcaoNoPainel: S = {
   name: 'Painel com "Ver detalhes" (regra 42)',
   render: () => (
     <div style={{ maxWidth: 560 }}>
-      <Card title="Gasto por provedor" action={<ActionLink href="#detalhes">Ver detalhes</ActionLink>}>
+      <Card title="Gasto por provedor" action={<Link href="/detalhes" variant="action">Ver detalhes</Link>}>
         <p style={{ color: 'var(--nf-text2)', fontSize: 'var(--nf-fs-14)', margin: 0 }}>
           Painel resume o essencial; o detalhe completo fica na tela de Custos. O link azul com seta fica no canto
           superior direito do cabeçalho — nunca botão primário, porque é navegação e não ação.

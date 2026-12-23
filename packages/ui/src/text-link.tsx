@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { devWarnOnce } from './dev-warning.js'
+import { Link } from './link.js'
 
 export interface TextLinkRenderProps {
   href: string
@@ -18,16 +20,26 @@ export interface TextLinkProps {
 }
 
 /**
- * Link de texto para ações utilitárias — "Esqueci minha senha", "Voltar ao login",
- * "Não tem conta? Cadastre-se". Sem sublinhado em repouso, sublinha no hover,
- * foco visível e cor de texto acessível. Nunca botão: é navegação, não ação.
+ * @deprecated Use `Link` com `variant="nav"` — mesma anatomia (sem sublinhado em repouso,
+ * peso 500, sublinha no hover) no padrão novo de links. `TextLink` continua funcional por
+ * no mínimo 2 minors (política de depreciação) e será removido depois. A prop `align`
+ * continua aplicando as classes legadas `nf-textlink--*`; no `Link` novo o alinhamento
+ * vem do layout do contêiner. Veja docs/MIGRATION-links.md.
  */
-export function TextLink({ children, href = '#', renderLink, align, className }: TextLinkProps) {
-  const cls = ['nf-textlink', align ? `nf-textlink--${align}` : null, className].filter(Boolean).join(' ')
-  if (renderLink) return <>{renderLink({ href, className: cls, children })}</>
+export function TextLink({ children, href = '', renderLink, align, className }: TextLinkProps) {
+  devWarnOnce(
+    'textlink',
+    '[neoflip] TextLink está depreciado: use Link com variant="nav". ' +
+      'Veja docs/MIGRATION-links.md. Remoção após 2 minors.',
+  )
+  const extra = [align ? `nf-textlink--${align}` : null, className].filter(Boolean).join(' ')
+  if (renderLink) {
+    const cls = ['nf-link', 'nf-link--nav', extra].filter(Boolean).join(' ')
+    return <>{renderLink({ href, className: cls, children })}</>
+  }
   return (
-    <a href={href} className={cls}>
+    <Link variant="nav" href={href} className={extra || undefined}>
       {children}
-    </a>
+    </Link>
   )
 }
