@@ -1,5 +1,17 @@
 # Changelog — @org-neoflip/ui
 
+## 5.0.0
+
+### Minor Changes
+
+- 9985eb2: `TextLink` e `ActionLink` depreciados: continuam funcionais por no mínimo 2 minors, agora como aliases do `Link` novo (variantes `nav` e `action`), com `@deprecated` na tipagem e aviso único no console em desenvolvimento. **Mudança visual intencional**: a seta do action-link se desloca 3px (antes 2px) e o peso/tamanho passam a 500/herdado; as classes `nf-textlink`/`nf-actionlink` usadas diretamente também passam a renderizar o padrão novo. Alinhamentos de formulário viraram os utilitários permanentes `nf-link-align--start/center/end` (nomes antigos seguem como aliases depreciados). Breadcrumb adota os tokens `--nf-link*` e o hover do padrão nav. Guia completo em `docs/MIGRATION-links.md`.
+- 840d448: Componente `Link` novo com as variantes `inline`, `nav`, `action`, `external` e `subtle` — o padrão único de links do design system. Inline sempre sublinhado (1px, offset 3px, sublinhado a 40% via color-mix; hover com 2px em cor cheia); nav sem sublinhado em repouso; action com seta que se desloca 3px no hover (140ms); external com ícone, `target="_blank" rel="noopener noreferrer"` e aviso oculto "(abre em nova aba)" configurável por `newTabLabel`; subtle na cor de texto com sublinhado discreto. Estados hover/focus-visible/active/disabled em todas, transição de 120ms, `prefers-reduced-motion` e `forced-colors` cobertos. Composição com roteadores pela prop `render` (estilo Base UI). A classe utilitária `.nf-sr-only` moveu de `data-table.css` para `base.css` com a mesma declaração — sem mudança visual.
+
+### Patch Changes
+
+- Updated dependencies [e208989]
+  - @org-neoflip/tokens@0.9.0
+
 ## 4.9.0
 
 ### Minor Changes
