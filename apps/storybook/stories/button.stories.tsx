@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Download, Printer } from 'lucide-react'
+import { Download, Pencil, Printer, Trash2 } from 'lucide-react'
 import { Button } from '@org-neoflip/ui'
 
 const meta = {
@@ -33,4 +33,20 @@ export const Tamanhos: S = {
       <Button variant="primary" size="lg">48 px</Button>
     </div>
   ),
+}
+
+export const AcoesDeLinha: S = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--nf-s2)', alignItems: 'center' }}>
+      <Button variant="ghost" size="sm" icon={<Pencil size={16} aria-hidden="true" />} aria-label="Editar" />
+      <Button variant="ghost" size="sm" tone="danger" icon={<Trash2 size={16} aria-hidden="true" />} aria-label="Excluir" />
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Padrão único de editar/excluir em linha, cartão e lista: botão `ghost` só de ícone, quadrado compacto, `aria-label` e `tone="danger"` na ação destrutiva. Em repouso os dois são discretos; o vermelho da exclusão aparece no hover.',
+      },
+    },
+  },
 }
